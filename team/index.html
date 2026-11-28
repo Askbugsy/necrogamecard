@@ -725,6 +725,7 @@
       <h1 id="gangTitle">Gang Tracker</h1>
       <p id="gangSub">Load a Munda Manager PDF to start</p>
       <button id="refBtn" class="btn btn-sm" onclick="openGangRef()" disabled style="margin-top:6px">📚 Gang reference</button>
+      <button id="glossBtn" class="btn btn-sm" onclick="openGlossary()" style="margin-top:6px">📖 Rules glossary</button>
     </div>
   </div>
   <div class="controls-group" id="controls" class="hidden">
@@ -1373,6 +1374,65 @@ function closeGangRef() {
   document.getElementById("refFrame").src = "about:blank";
 }
 
+/* ---------- Rules glossary (our own summaries; check the official rulebook) ---------- */
+const GLOSSARY = [
+  ["Skills", "Combat Virtuoso", `Chainswords, fighting knives, power knives or swords and stilettos gain Versatile, with Long range equal to the fighter's Strength.`],
+  ["Skills", "Overseer", `When Standing and Active, Order (Double): take a Leadership test for this fighter. If passed, a friendly fighter within 6" can make 2 actions straight away without losing its Ready marker.`],
+  ["Skills", "Spring Up", `When Prone and Pinned, pass an Initiative test to stand up for free. If it fails, standing up costs one action as normal.`],
+  ["Fighter rules", "Fast Learner", `Ignores the +2 XP penalty for improving a characteristic that has already been improved. Always pays the basic XP cost until maxed out.`],
+  ["Fighter rules", "Gang Fighter (X)", `Fighters with this rule must be at least as many as fighters without it, not counting Hangers-on or Hired Guns.`],
+  ["Fighter rules", "Gang Hierarchy (Champion)", `After a Bottle test, if this fighter passes its Cool check, friendly fighters within 6" pass automatically and do not flee. Can perform post-battle actions in campaign play.`],
+  ["Fighter rules", "Gang Hierarchy (Leader)", `As Champion, but the range is 12".`],
+  ["Fighter rules", "Gang Leader", `Must be included in the gang and cannot retire. If removed or killed, another fighter must be promoted to Leader.`],
+  ["Fighter rules", "Group Activation (X)", `Can activate up to X extra Ready friendly fighters within 3". Fighters activate one at a time, and the extra fighters cannot use Group Activation during this chain.`],
+  ["Fighter rules", "Poison Blood", `When using a Toxin weapon, re-roll natural 1s against the target's Toughness.`],
+  ["Weapon traits", "Blast (3\"/5\"/*)", `The weapon uses a Blast marker.`],
+  ["Weapon traits", "Grenade", `Wargear rather than a weapon, but treated as a special ranged weapon that can be thrown as a Shoot (Basic) action.`],
+  ["Weapon traits", "Melee", `Applies to weapons with range E (Engaged). Can be used in close combat attacks.`],
+  ["Weapon traits", "Parry", `In close combat, the defender can make the attacker re-roll one successful hit. With two Parry weapons, two hits can be re-rolled.`],
+  ["Weapon traits", "Plentiful", `Ammo tests are passed automatically when reloading, with no roll needed.`],
+  ["Weapon traits", "Rapid Fire (X)", `A successful hit scores a number of hits equal to the bullet holes on the Firepower dice.`],
+  ["Weapon traits", "Scarce", `Cannot be reloaded. Once Out of Ammo, it cannot be used again during the battle.`],
+  ["Weapon traits", "Shock", `If the hit roll is a 6 before modifiers, the attack automatically wounds.`],
+  ["Weapon traits", "Sidearm", `Can be used for both ranged and close combat attacks.`],
+  ["Weapon traits", "Silent", `Sneak Attack (scenario rule): no test to see whether the alarm is raised. Pitch Black (scenario rule): a Hidden fighter is not Revealed when this weapon is used.`],
+  ["Weapon traits", "Smoke", `Mark the hit location with a counter. The smoke extends 2.5" vertically and horizontally from the centre and blocks line of sight.`],
+  ["Weapon traits", "Toxin", `Instead of a wound roll, roll equal to or higher than the target's Toughness to make an Injury roll, regardless of Wounds.`],
+  ["Weapon traits", "Unwieldy", `Ranged: a Shoot action counts as Double instead of Basic. Melee: needs two hands, so it cannot be dual-wielded.`],
+  ["Weapon traits", "Versatile", `The fighter does not need to be base-to-base with an enemy to Engage and attack in melee.`],
+  ["Armour", "Mesh armour", `Gives a 5+ save.`],
+  ["Field armour", "Displacer field", `Roll a D6 for each hit. On a 4+ the hit is ignored and the wearer moves a distance equal to the attack's Strength in a random direction. The move cannot end in terrain or hazards, or within 1" of an enemy.`],
+  ["Personal equipment", "Armoured undersuit", `Improves the save by 1. Can be worn with any armour except armoured bodyglove. Gives a 6+ save if there is no other save.`],
+  ["Personal equipment", "Chem-synth", `At the start of an activation, pass an Intelligence test to reduce the target's Toughness by 1 against Gas or Toxin weapons until the end of the activation.`],
+  ["Personal equipment", "Drop rig", `Allows the Descend (Basic) action: move 3" horizontally and 12" vertically downward.`],
+  ["Personal equipment", "Grapnel launcher", `Grapnel (Double): move 12" in a straight line in any direction, including between different levels.`],
+  ["Weapon accessories", "Suspensors (Unwieldy weapons only)", `Ranged: the Shoot action becomes Basic. Melee: can be used one-handed.`],
+  ["Lasting injuries", "Old Battle Wound", `At the end of each battle this fighter takes part in, roll a D6. On a 1, the fighter goes into Convalescence.`]
+];
+function openGlossary() {
+  document.getElementById("glossModal").style.display = "block";
+  const box = document.getElementById("glossSearch");
+  box.value = "";
+  renderGlossary();
+  box.focus();
+}
+function closeGlossary() {
+  document.getElementById("glossModal").style.display = "none";
+}
+function renderGlossary() {
+  const q = document.getElementById("glossSearch").value.trim().toLowerCase();
+  const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const hits = GLOSSARY.filter(([sec, name, text]) =>
+    !q || (name + " " + text + " " + sec).toLowerCase().includes(q));
+  const sections = [...new Set(hits.map(h => h[0]))];
+  document.getElementById("glossList").innerHTML = hits.length
+    ? sections.map(sec => `
+        <h3 style="margin:14px 0 6px;font-size:14px;text-transform:uppercase;letter-spacing:.05em;color:#555">${esc(sec)}</h3>
+        ${hits.filter(h => h[0] === sec).map(([, name, text]) =>
+          `<div style="margin-bottom:10px"><strong>${esc(name)}</strong><p style="margin:2px 0 0;line-height:1.4">${esc(text)}</p></div>`).join("")}`).join("")
+    : `<p style="color:#555">No rules match "${esc(q)}".</p>`;
+}
+
 /* ---------- Munda Manager API: campaign -> gang -> fighters ---------- */
 const MM_API = "https://www.mundamanager.com/api";
 const MM_GAP_MS = 6000;           // the API allows 10 requests a minute per IP
@@ -1563,6 +1623,15 @@ if (loadAll()) {
   openImport();
 }
 </script>
+<div id="glossModal" style="display:none;position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(0,0,0,.75);z-index:999;padding:16px">
+  <div style="position:relative;height:100%;max-width:720px;margin:0 auto;background:#fff;color:#111;border-radius:6px;overflow:hidden;display:flex;flex-direction:column">
+    <div style="display:flex;gap:8px;align-items:center;padding:12px;border-bottom:1px solid #ddd">
+      <input id="glossSearch" type="search" placeholder="Search rules, traits, skills…" oninput="renderGlossary()" style="flex:1;padding:8px;font-size:16px" aria-label="Search rules glossary" />
+      <button onclick="closeGlossary()" class="btn btn-sm">✕ Close</button>
+    </div>
+    <div id="glossList" style="overflow:auto;padding:12px;flex:1"></div>
+  </div>
+</div>
 <div id="refModal" style="display:none;position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(0,0,0,.75);z-index:999;padding:16px">
   <div style="position:relative;height:100%;max-width:1100px;margin:0 auto;background:#fff;border-radius:6px;overflow:hidden">
     <button onclick="closeGangRef()" style="position:absolute;right:8px;top:8px;z-index:2" class="btn btn-sm">✕ Close</button>
