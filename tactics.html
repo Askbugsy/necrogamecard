@@ -361,6 +361,46 @@
   }
   .tag-posture { color: #ffd479; }
   .tag-hunter { color: #82e8b8; }
+
+  /* Tab panels (deck, battle plan, matchups, rivals) */
+  [hidden] { display: none !important; }
+  .tab-panel { max-width: 1320px; margin: 0 auto; padding: 16px; }
+  .tab-bar { max-width: 1320px; margin: 0 auto; padding: 14px 16px 0; }
+  .deck-bar {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+    margin-bottom: 13px;
+  }
+  .deck-bar h2 { margin-bottom: 4px; }
+
+  /* Tactic cards: tap to mark used */
+  .tac-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 12px; }
+  .tac {
+    text-align: left; width: 100%; font: inherit; color: var(--text);
+    background: var(--panel); border: 1px solid var(--border); border-radius: 11px;
+    padding: 13px 15px; cursor: pointer; transition: 0.15s;
+  }
+  .tac:hover { border-color: var(--gold-dim); }
+  .tac:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .tac-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 6px; }
+  .tac-name { font-size: 14.5px; font-weight: 800; color: #fff; }
+  .tac-tag { font-size: 10.5px; font-weight: 800; color: var(--gold); text-transform: uppercase; letter-spacing: 0.4px; margin-top: 2px; }
+  .tac-state {
+    font-size: 10.5px; font-weight: 800; padding: 2px 7px; border-radius: 999px;
+    border: 1px solid var(--gold-dim); color: var(--gold); white-space: nowrap;
+  }
+  .tac-timing { font-size: 12px; color: var(--muted); margin-bottom: 5px; }
+  .tac-effect { font-size: 13px; color: #e0d8e8; line-height: 1.45; }
+  .tac[aria-pressed="true"] { opacity: 0.45; border-color: var(--crimson); }
+  .tac[aria-pressed="true"] .tac-name { text-decoration: line-through; }
+  .tac[aria-pressed="true"] .tac-state { border-color: var(--crimson); color: #ff8c99; }
+
+  /* Matchup table: scrolls sideways on phones */
+  .scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .matrix { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 620px; }
+  .matrix th, .matrix td { padding: 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+  .matrix th { font-size: 11px; color: var(--gold); text-transform: uppercase; letter-spacing: 0.4px; }
+  .matrix td { color: #e0d8e8; }
+  .matrix td:first-child { color: #fff; }
 </style>
 </head>
 <body>
@@ -384,6 +424,100 @@
   </div>
 </div>
 
+<div class="tab-bar sub-tabs" role="tablist">
+  <button class="sub-btn active" data-tab="deck" onclick="showTab('deck')">🃏 Lost Dome Deck</button>
+  <button class="sub-btn" data-tab="plan" onclick="showTab('plan')">⚔️ Battle Plan</button>
+  <button class="sub-btn" data-tab="matchups" onclick="showTab('matchups')">🎯 Matchups</button>
+  <button class="sub-btn" data-tab="rivals" onclick="showTab('rivals')">👥 Rivals</button>
+</div>
+
+<section class="tab-panel" id="panel-deck">
+  <div class="card deck-bar">
+    <div>
+      <h2>🃏 Lost Dome 10-Card Escher Tactics Deck</h2>
+      <p style="margin-bottom:0;font-size:12px;color:var(--muted);">Tap a card to mark it used. Marks are saved on this device until you reset.</p>
+    </div>
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+      <span class="pill" id="deckCount">0 / 10 used</span>
+      <button class="btn" onclick="resetDeck()">↺ Reset Deck</button>
+    </div>
+  </div>
+  <div class="tac-grid" id="deckGrid"></div>
+</section>
+
+<section class="tab-panel" id="panel-plan" hidden>
+  <div class="card" style="margin-bottom:13px;">
+    <h2>⚔️ Blades of the Crown — Core Battle Plan</h2>
+    <p style="margin-bottom:0;">Three phases, built around the ten-fighter roster.</p>
+  </div>
+  <div class="card" style="margin-bottom:13px;">
+    <h2>👑 Turn 1 — Overwatch &amp; Pinning Web</h2>
+    <ul>
+      <li>Deploy <strong>Copperhead</strong> (Suspensor Heavy Stubber + Spring Up) on the highest vantage point with sightlines down the main lanes. Even if shot, Spring Up lets her stand for free, Aim (+1), and fire Rapid Fire (2) volleys to pin enemy heavy hitters.</li>
+      <li>Anchor the flanks with <strong>Nightshade</strong>, <strong>Scorpio</strong> and <strong>Mamba</strong> (24″ Lasguns with +1 Short Acc) to keep enemies pinned at 18″.</li>
+    </ul>
+  </div>
+  <div class="card" style="margin-bottom:13px;">
+    <h2>🐍 Turn 2 — The 3″ Versatile Wall &amp; Slingshot</h2>
+    <ul>
+      <li>Keep <strong>Her Majesty</strong> tucked behind obscuring cover with Line of Sight to <strong>Black Widow</strong> and <strong>Miss Whips</strong> (mandatory for The Lost Dome Group Activation rules).</li>
+      <li>Position <strong>Miss Whips</strong> (3″ Versatile Shock Whip) 2.5″ in front of Her Majesty, so any enemy trying to charge her is intercepted by Miss Whips' 3″ Versatile reach.</li>
+    </ul>
+  </div>
+  <div class="card" style="margin-bottom:13px;">
+    <h2>🎯 Turn 3+ — Toxin Execution &amp; Objective Sweep</h2>
+    <ul>
+      <li>Use Her Majesty's Group Activation (2) to activate <strong>Black Widow</strong> (Combat Virtuoso + 3″ Stiletto Sword + Chem-Synth) and a Little Sister (Talon, Vixen or Fang).</li>
+      <li>Have Black Widow strike from 2.5″–3″ away using Versatile. She avoids all melee Reaction Attacks while her Toxin bypasses multi-wound Toughness profiles.</li>
+      <li>Send 6″ M Little Sisters to snatch unguarded caches and coup-de-grâce pinned targets for rapid Fast Learner XP.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="tab-panel" id="panel-matchups" hidden>
+  <div class="card" style="margin-bottom:13px;">
+    <h2>🎯 Campaign Matchup Cheat Sheet</h2>
+    <p style="margin-bottom:10px;">Counter-tactics against the main archetypes in The Lost Dome.</p>
+    <div class="scroll">
+      <table class="matrix">
+        <thead>
+          <tr><th>Rival archetype</th><th>Primary threat</th><th>Blades of the Crown counter-play</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>High-Toughness / Multi-Wound</strong><br><span style="color:var(--muted);">Goliath, Squats, Ogryns</span></td>
+            <td>T4–T5, 2–3 Wounds, heavy melee and bolters</td>
+            <td><strong>Do not trade fair shots.</strong> Pin their heavy gunners with Copperhead and Lasguns. Hunt them with Black Widow (Toxin + Chem-Synth) and Her Majesty's Needle Pistol, which ignore Toughness and Wounds and roll straight on the Injury Dice.</td>
+          </tr>
+          <tr>
+            <td><strong>Horde / Close-Range Swarm</strong><br><span style="color:var(--muted);">Cawdor, Helots, Corpse Grinders</span></td>
+            <td>Numbers, templates and flamers, cheap charges</td>
+            <td><strong>Abuse 3″ Versatile spacing.</strong> Keep Miss Whips and Black Widow spaced 2.5″ apart so chargers cannot reach base contact without eating free Versatile strikes. Focus-fire leaders to force early End Phase Bottle tests.</td>
+          </tr>
+          <tr>
+            <td><strong>Gunline / Tech-Heavy</strong><br><span style="color:var(--muted);">Van Saar, Enforcers</span></td>
+            <td>High BS shooting, Rad, Plasma and Concussion</td>
+            <td><strong>Break sightlines and rush.</strong> Use Upper Dome 3′×3′ dense cover to advance Black Widow (4+ Displacer Field) and 6″ M Little Sisters out of LoS, then strike from blind spots.</td>
+          </tr>
+          <tr>
+            <td><strong>Stealth / Infiltrators</strong><br><span style="color:var(--muted);">Delaque, Genestealer Cults, Spyre Hunters</span></td>
+            <td>Nacht-Ghuls, Webbers, high-mobility ambushers</td>
+            <td><strong>Screen your backline.</strong> Keep Scorpio and Mamba guarding the ladder heads to Copperhead's perch, and keep Miss Whips within 3″ of Her Majesty as a bodyguard.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="card" style="border-color:rgba(212,175,55,0.35);">
+    <h2>🏗️ Terrain Reminders (The Lost Dome)</h2>
+    <ul>
+      <li><strong>Upper Dome (3′ × 3′ dense gantries, Rounds 3 &amp; 4):</strong> Black Widow and Little Sisters dominate here. Keep Black Widow at least 3″ back from open catwalk edges so a D6″ Displacer Field scatter never drops her off a ledge.</li>
+      <li><strong>Ash Wastes / Ring Road Run (Round 2):</strong> Prioritise Copperhead's 40″ Heavy Stubber and Nightshade's 24″ Lasgun to control long open lanes.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="tab-panel" id="panel-rivals" hidden>
 <div class="deck-shell">
   <!-- LEFT SIDEBAR: OPPONENT TEAMS, ALPHABETICALLY BY PLAYER NAME -->
   <aside class="sidebar">
@@ -397,6 +531,7 @@
   <!-- CENTRE CONTENT STAGE -->
   <main class="centre-stage" id="centreStage"></main>
 </div>
+</section>
 
 <script>
 const TEAMS = [
@@ -748,7 +883,72 @@ function selectTeam(id) {
 }
 
 
+/* ---------- Lost Dome 10-card Escher tactics deck ---------- */
+const DECK = [
+  { id: 1, name: "Queen's Favour", tag: 'Escher — Leadership', timing: 'Start of the Action Phase.',
+    effect: 'Choose one friendly fighter within 6″ and Line of Sight of Her Majesty. That fighter may immediately make a free Move (Simple) or Shoot (Basic) action before normal activations begin.' },
+  { id: 2, name: 'Gas Trap / Toxic Surge', tag: 'Escher — Chem-Alchemy', timing: 'When Black Widow or a Little Sister (Talon, Vixen, Fang) makes a Melee attack with a Toxin weapon.',
+    effect: 'Add +1 to your Toxin roll (D6 + Str + 1 vs D6 + T) for the rest of this activation, turning T4 Goliaths and Squats into 50/50 or better injury rolls.' },
+  { id: 3, name: 'Slink Into Darkness', tag: 'Escher — Cunning', timing: 'At the start of any round, before Priority is rolled.',
+    effect: 'Remove up to two friendly fighters (ideal for Black Widow or Vixen) that are in cover and out of enemy LoS, then redeploy them anywhere within 6″ of their previous position, at least 6″ from enemies.' },
+  { id: 4, name: 'Steel-Nerved Volley', tag: 'Escher — Shooting', timing: 'When Copperhead activates.',
+    effect: "Copperhead's Heavy Stubber gains +1 to hit at Long Range (20″–40″) this activation, letting her pin enemy heavy weapons across the dome." },
+  { id: 5, name: 'Counter-Charge', tag: 'Escher — Combat', timing: 'Immediately after an enemy fighter finishes a Charge within 3″ of Miss Whips or Black Widow.',
+    effect: 'If the friendly fighter is Standing & Active, she immediately makes a free Fight (Basic) action against the charger, using her 3″ Versatile reach before the enemy can swing.' },
+  { id: 6, name: 'Quick Recovery', tag: 'Universal — Ferocity', timing: 'Start of the End Phase.',
+    effect: 'Automatically pass one Recovery roll for a Seriously Injured friendly fighter, converting it to a Flesh Wound and Prone & Pinned, without rolling the Injury Dice.' },
+  { id: 7, name: 'Rapid Fire Override', tag: 'Universal — Shooting', timing: 'When Copperhead or Her Majesty fires a Rapid Fire weapon.',
+    effect: 'Re-roll any blank dice on the Firepower Dice roll. Keep any Ammo symbols, which Copperhead can afford if she has backup, or Her Majesty can back up with her Needle Pistol.' },
+  { id: 8, name: 'Sprint for the Hatch', tag: 'Universal — Agility', timing: 'When activating a Little Sister (Talon, Vixen, Fang).',
+    effect: "Add +2″ to the fighter's Movement characteristic (8″ total) for all Move actions this activation. Ideal for grabbing loot caskets in Below the Hatch or Staking Claims." },
+  { id: 9, name: 'Iron Will', tag: 'Universal — Leadership', timing: 'Before making a Bottle Test or a Fleeing Cool check in the End Phase.',
+    effect: 'Automatically pass the Bottle Test, or pass all Fleeing checks for fighters within 12″ of Her Majesty.' },
+  { id: 10, name: 'Seize the Initiative', tag: 'Universal — Cunning', timing: 'Immediately after rolling for Priority.',
+    effect: "Steal the Priority Marker from your opponent for this round. Use it on Round 2 or 3 when Black Widow is staged 7″ away for a lethal charge." }
+];
+const DECK_KEY = 'escher-tactics-used';
+let usedCards = loadUsedCards();
+
+function loadUsedCards() {
+  try { return JSON.parse(localStorage.getItem(DECK_KEY)) || []; } catch (e) { return []; }
+}
+function saveUsedCards() {
+  try { localStorage.setItem(DECK_KEY, JSON.stringify(usedCards)); } catch (e) { /* storage unavailable: marks last this visit only */ }
+}
+function toggleCard(id) {
+  usedCards = usedCards.includes(id) ? usedCards.filter(x => x !== id) : [...usedCards, id];
+  saveUsedCards();
+  renderDeck();
+}
+function resetDeck() {
+  usedCards = [];
+  saveUsedCards();
+  renderDeck();
+}
+function renderDeck() {
+  document.getElementById('deckCount').textContent = `${usedCards.length} / ${DECK.length} used`;
+  document.getElementById('deckGrid').innerHTML = DECK.map(c => {
+    const used = usedCards.includes(c.id);
+    return `
+      <button class="tac" aria-pressed="${used}" onclick="toggleCard(${c.id})">
+        <div class="tac-top">
+          <div><div class="tac-name">${c.name}</div><div class="tac-tag">${c.tag}</div></div>
+          <span class="tac-state">${used ? 'USED' : 'Tap to mark used'}</span>
+        </div>
+        <div class="tac-timing"><strong>Timing:</strong> ${c.timing}</div>
+        <div class="tac-effect"><strong>Effect:</strong> ${c.effect}</div>
+      </button>`;
+  }).join('');
+}
+
+/* ---------- Tabs ---------- */
+function showTab(id) {
+  document.querySelectorAll('.tab-panel').forEach(p => { p.hidden = p.id !== 'panel-' + id; });
+  document.querySelectorAll('.tab-bar .sub-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === id));
+}
+
 // Initial render
+renderDeck();
 renderSidebar();
 renderCentre();
 
