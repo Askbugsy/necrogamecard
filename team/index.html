@@ -743,7 +743,7 @@
   <h2>Load your gang from Munda Manager</h2>
   <p>Paste the campaign ID from your campaign's Munda Manager link, pick your gang, and load it. Fighters fill in a few seconds apart, and the gang is saved on this device.</p>
   <label for="apiCampaignId">Campaign ID</label>
-  <input type="text" id="apiCampaignId" value="d62f4efa-08f9-4ca0-a596-226919f47325" />
+  <input type="text" id="apiCampaignId" value="https://www.mundamanager.com/campaigns/d62f4efa-08f9-4ca0-a596-226919f47325" placeholder="Paste the campaign link from Munda Manager" autocomplete="off" onpaste="setTimeout(apiLoadCampaign, 0)" />
   <button class="btn" id="apiCampaignBtn" onclick="apiLoadCampaign()">Find gangs</button>
   <label for="apiGangSelect">Gang</label>
   <select id="apiGangSelect" disabled></select>
@@ -1487,8 +1487,11 @@ function mmProgress(done, total) {
 async function apiLoadCampaign() {
   const btn = document.getElementById("apiCampaignBtn");
   const msg = document.getElementById("apiStatus");
-  const id = document.getElementById("apiCampaignId").value.trim();
-  if (!id) { msg.className = "import-status error"; msg.textContent = "Paste a campaign ID first."; return; }
+  // Accept the campaign link or the bare ID: take the first ID-shaped code from whatever was pasted
+  const pasted = document.getElementById("apiCampaignId").value;
+  const m = pasted.match(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i);
+  if (!m) { msg.className = "import-status error"; msg.textContent = "Paste the campaign link from Munda Manager."; return; }
+  const id = m[0];
   btn.disabled = true;
   msg.className = "import-status";
   msg.textContent = "Finding gangs…";
