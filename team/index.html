@@ -423,6 +423,10 @@
   .st-btn.active[data-st="ready"] { background: rgba(46, 196, 182, 0.2); border-color: var(--emerald); color: var(--emerald); }
   .st-btn.active[data-st="done"] { background: rgba(148, 163, 184, 0.22); border-color: #cbd5e1; color: #f8fafc; }
   .st-btn.active[data-st="pinned"] { background: rgba(244, 162, 97, 0.22); border-color: var(--amber); color: var(--amber); }
+  .st-btn.active[data-st="broken"] { background: rgba(148, 163, 184, 0.2); border-color: #94a3b8; color: #e2e8f0; }
+  .st-btn.active[data-st="betrayed"] { background: rgba(181, 123, 214, 0.22); border-color: #b57bd6; color: #ecd9f8; }
+  .st-broken { background: rgba(148, 163, 184, 0.18); color: #e2e8f0; border: 1px solid #94a3b8; }
+  .st-betrayed { background: rgba(181, 123, 214, 0.18); color: #ecd9f8; border: 1px solid #b57bd6; }
   .st-btn.active[data-st="injured"] { background: rgba(230, 57, 70, 0.24); border-color: var(--crimson); color: #ff8fa3; }
   .st-btn.active[data-st="unavailable"] { background: rgba(120, 113, 108, 0.3); border-color: #a8a29e; color: #e7e5e4; }
 
@@ -1135,8 +1139,18 @@ function toggleInsane(id) {
   renderAll();
 }
 function rollInsanity(id) {
+  setInsaneRoll(id, 1 + Math.floor(Math.random() * 6));
+}
+// Sets the outcome for a roll. The outcome also sets the fighter's status:
+// Panic -> Broken (a second Panic while Broken -> Unavailable, i.e. fled); Betrayal -> Betrayed; Lucid -> no change.
+function setInsaneRoll(id, n) {
   state.insaneRoll = state.insaneRoll || {};
-  state.insaneRoll[id] = 1 + Math.floor(Math.random() * 6);
+  state.insaneRoll[id] = n;
+  if (n <= 2) {
+    state.statuses[id] = state.statuses[id] === "broken" ? "unavailable" : "broken";
+  } else if (n <= 4) {
+    state.statuses[id] = "betrayed";
+  }
   saveAll();
   renderAll();
 }
@@ -1189,6 +1203,8 @@ function statusMeta(st) {
   switch (st) {
     case "done": return { label: "Done", cls: "st-done" };
     case "pinned": return { label: "Pinned", cls: "st-pinned" };
+    case "broken": return { label: "Broken", cls: "st-broken" };
+    case "betrayed": return { label: "Betrayed", cls: "st-betrayed" };
     case "injured": return { label: "Injured", cls: "st-injured" };
     case "unavailable": return { label: "Unavail.", cls: "st-unavailable" };
     default: return { label: "Ready", cls: "st-ready" };
@@ -1436,6 +1452,8 @@ function renderDetail() {
         <button class="st-btn ${st==='ready'?'active':''}" data-st="ready" onclick="setStatus('${f.id}','ready')">Ready</button>
         <button class="st-btn ${st==='done'?'active':''}" data-st="done" onclick="setStatus('${f.id}','done')">Activated</button>
         <button class="st-btn ${st==='pinned'?'active':''}" data-st="pinned" onclick="setStatus('${f.id}','pinned')">Pinned</button>
+        <button class="st-btn ${st==='broken'?'active':''}" data-st="broken" onclick="setStatus('${f.id}','broken')">Broken</button>
+        <button class="st-btn ${st==='betrayed'?'active':''}" data-st="betrayed" onclick="setStatus('${f.id}','betrayed')">Betrayed</button>
         <button class="st-btn ${st==='injured'?'active':''}" data-st="injured" onclick="setStatus('${f.id}','injured')">Ser. Injured</button>
         <button class="st-btn ${st==='unavailable'?'active':''}" data-st="unavailable" onclick="setStatus('${f.id}','unavailable')">Unavailable</button>
       </div>
