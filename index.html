@@ -825,6 +825,34 @@
       padding: 14px 16px;
       margin-bottom: 11px;
     }
+    /* Quick dice-roll lookup */
+    .dl-drawer { max-width: 1100px; margin: 0 auto 14px; background: var(--panel); border: 1px solid var(--border); border-radius: 10px; }
+    .dl-drawer > summary { cursor: pointer; padding: 12px 16px; color: var(--gold); font-weight: 700; list-style: none; }
+    .dl-drawer > summary::-webkit-details-marker { display: none; }
+    .dl-body { padding: 0 14px 14px; }
+    .dl-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .dl-panel { background: var(--panel-2); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }
+    .dl-panel h3 { font-size: 13px; color: var(--gold); margin-bottom: 6px; }
+    .dl-panel label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+    .dl-panel select { width: 100%; margin-top: 3px; padding: 6px; background: var(--panel); color: var(--text); border: 1px solid var(--gold-dim); border-radius: 6px; font-size: 14px; }
+    .dl-toggles label { display: inline-flex; align-items: center; gap: 4px; margin: 2px 10px 2px 0; font-size: 12px; color: var(--text); }
+    .dl-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin: 6px 0; }
+    .dl-stat { display: flex; justify-content: space-between; align-items: center; background: var(--panel); border: 1px solid var(--border); border-radius: 6px; padding: 4px 6px; font-size: 12px; color: var(--muted); }
+    .dl-stat strong { color: var(--gold); font-size: 14px; }
+    .dl-stat .btn { padding: 0 6px; min-width: 26px; }
+    .dl-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; }
+    .dl-card { background: var(--panel-2); border: 1px solid var(--gold-dim); border-radius: 8px; padding: 10px; text-align: center; }
+    .dl-title { font-size: 11px; letter-spacing: 0.6px; color: var(--muted); }
+    .dl-big { font-size: 24px; font-weight: 800; color: var(--gold); margin: 4px 0; }
+    .dl-sub { font-size: 12px; color: var(--text); }
+    .dl-card small { display: block; color: var(--muted); font-size: 11px; margin-top: 4px; }
+    .dl-badge { display: inline-block; font-size: 11px; color: var(--plum); border: 1px solid var(--plum); border-radius: 10px; padding: 2px 8px; margin: 4px 2px 0; }
+    .dl-reaction { margin-top: 8px; font-size: 12px; color: var(--text); background: var(--panel-2); border: 1px dashed var(--gold-dim); border-radius: 8px; padding: 8px 10px; }
+    .dl-note { font-size: 11px; color: var(--muted); margin-top: 8px; }
+    @media (max-width: 640px) {
+      .dl-cols { grid-template-columns: 1fr; }
+      .dl-cards { grid-template-columns: repeat(2, 1fr); }
+    }
 </style>
 </head>
 <body>
@@ -862,6 +890,39 @@
 </header>
 
 <section class="gang-strip" id="gangMetrics"></section>
+
+<details class="dl-drawer" id="dlDrawer">
+  <summary>🎲 Quick Dice-Roll Lookup</summary>
+  <div class="dl-body">
+    <div class="dl-cols">
+      <div class="dl-panel">
+        <h3>Attacker</h3>
+        <label>Fighter <select id="dlFighter" onchange="dlFighterChanged()"></select></label>
+        <label>Weapon <select id="dlWeapon" onchange="dlWeaponChanged()"></select></label>
+        <div class="dl-toggles" id="dlAtkToggles"></div>
+      </div>
+      <div class="dl-panel">
+        <h3>Defender</h3>
+        <label>Rival preset <select id="dlRival" onchange="dlRivalChanged()"></select></label>
+        <div class="dl-stats" id="dlDefStats"></div>
+        <div class="dl-toggles">
+          <label><input type="checkbox" onchange="dlSetDef('parry', this.checked)"> Defender has Parry</label>
+          <label><input type="checkbox" onchange="dlSetDef('respirator', this.checked)"> Respirator (+1 vs Gas)</label>
+          <label>Field save
+            <select onchange="dlSetDef('field', +this.value)" style="width:auto;margin-left:4px">
+              <option value="0">None</option>
+              <option value="4">Displacer / Field 4+</option>
+              <option value="5">Field 5+</option>
+            </select>
+          </label>
+        </div>
+      </div>
+    </div>
+    <div class="dl-cards" id="dlCards"></div>
+    <div class="dl-reaction" id="dlReaction" hidden></div>
+    <p class="dl-note">Attacker stats and weapons come from the roster on this page. Rival presets are hard-coded. Check results against the rulebook before you roll.</p>
+  </div>
+</details>
 
 <main class="deck-layout">
   <aside class="sidebar">
@@ -1682,9 +1743,206 @@ function renderAll() {
   renderDetail();
 }
 
+/* ---------- Quick dice-roll lookup ---------- */
+const DL_RIVALS = [
+  { name: "Moebian / Outcast Gang Leader", WS: 3, T: 3, W: 2, Sv: 5, A: 1 },
+  { name: "Moebian / Outcast Ganger", WS: 4, T: 3, W: 1, Sv: 6, A: 1 },
+  { name: "Goliath Forge Tyrant / Bruiser", WS: 3, T: 4, W: 2, Sv: 4, A: 1 },
+  { name: "Ironhead Squat Prospector", WS: 4, T: 4, W: 2, Sv: 4, A: 1 },
+  { name: "Van Saar Prime / Tek", WS: 4, T: 3, W: 2, Sv: 4, A: 1 },
+  { name: "Cawdor / Helot Brethren", WS: 4, T: 3, W: 1, Sv: 6, A: 1 },
+  { name: "Delaque Nacht-Ghul / Ghost", WS: 3, T: 3, W: 2, Sv: 5, A: 1 },
+  { name: "Palanite Enforcer / Subjugator", WS: 4, T: 3, W: 1, Sv: 4, A: 1 },
+  { name: "Ogre / Brute / Ambull", WS: 3, T: 5, W: 3, Sv: 4, A: 1 }
+];
+const dl = {
+  fighter: null,
+  weapon: 0,
+  atk: { range: "short", aim: false, cover: 0, charging: false, dual: false, backstab: false, chem: false, assists: 0 },
+  def: Object.assign({}, DL_RIVALS[0]),
+  parry: false,
+  respirator: false,
+  field: 0
+};
+const dlNum = v => { const m = String(v ?? "").match(/-?\d+/); return m ? parseInt(m[0], 10) : 0; };
+const dlHas = (traits, word) => (traits || []).some(t => new RegExp(word, "i").test(t));
+const dlIsMelee = w => dlHas(w.traits, "melee") || String(w.rngS) === "-";
+const dlEsc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+// Hit: base - weapon accuracy - Aim - Assists + Cover
+function dlHitRaw(f, w, melee) {
+  const a = dl.atk;
+  const base = dlNum(melee ? f.stats.WS : f.stats.BS);
+  const acc = dlNum(!melee && a.range === "long" ? w.accL : w.accS);
+  return base - acc - (!melee && a.aim ? 1 : 0) - (melee ? a.assists : 0) + (melee ? 0 : a.cover);
+}
+
+// Strength: fixed value, "S" (fighter's Strength), or "S+n". A "-" means the fighter's Strength.
+function dlStrength(f, w, melee) {
+  const S = dlNum(f.stats.S);
+  const s = String(w.str);
+  let v = S;
+  const plus = s.match(/S\s*\+\s*(\d+)/);
+  if (plus) v = S + parseInt(plus[1], 10);
+  else if (/^\d+$/.test(s)) v = parseInt(s, 10);
+  if (melee && dl.atk.backstab) v += 1;
+  return v;
+}
+
+// Wounding: compare Strength with Toughness.
+function dlWoundTarget(str, t) {
+  if (str >= 2 * t) return 2;
+  if (str > t) return 3;
+  if (str === t) return 4;
+  if (str <= t / 2) return 6;
+  return 5;
+}
+
+function dlRender() {
+  const f = dl.fighter;
+  if (!f) return;
+  const w = f.weapons[dl.weapon] || f.weapons[0];
+  const melee = dlIsMelee(w);
+  const d = dl.def;
+  const a = dl.atk;
+  const toxin = dlHas(w.traits, "toxin");
+  const gas = dlHas(w.traits, "gas");
+  const shock = dlHas(w.traits, "shock");
+  const versatile = dlHas(w.traits, "versatile");
+  const rf = (w.traits || []).map(t => t.match(/Rapid Fire\s*\((\d+)\)/i)).find(Boolean);
+  const effT = d.T - (melee && a.chem && toxin ? 1 : 0);
+  const S = dlStrength(f, w, melee);
+
+  // Card 1: hitting on
+  const raw = dlHitRaw(f, w, melee);
+  const hit = raw < 2 ? "2+" : raw > 6 ? "6+ (Impossible / Natural 6 only)" : raw + "+";
+  const attacks = melee ? dlNum(f.stats.A) + (a.charging ? 1 : 0) + (a.dual ? 1 : 0) : 1;
+  const volume = melee ? `${attacks} Attacks` : `1 BS Die${rf ? ` + Rapid Fire (${rf[1]})` : ""}`;
+  const badges = [];
+  if (versatile) badges.push("Versatile 3″ (No Enemy Reaction Attacks if >1″ away)");
+  if (melee && dl.parry) badges.push("Defender Parry (Re-rolls 1 Hit)");
+
+  // Card 2: wounding on
+  let wound;
+  if (toxin) {
+    wound = { big: `TOXIN ROLL`, small: `D6 + ${S} vs D6 + ${effT}. Attacker ≥ Defender succeeds.${melee && a.chem ? " Chem-Synth on: pass Int check first." : ""}` };
+  } else if (gas) {
+    wound = { big: `GAS CHECK`, small: `Defender rolls D6 > ${effT + (dl.respirator ? 1 : 0)}. Target resists on ≤ T or a natural 1.` };
+  } else {
+    wound = { big: `${dlWoundTarget(S, effT)}+`, small: shock ? "(Hit rolls of 6+ Auto-Wound)" : "" };
+  }
+
+  // Card 3: defender save
+  const sv = d.Sv - dlNum(w.ap);
+  const armour = sv > 6 ? "NO SAVE" : sv + "+";
+  let save;
+  if (gas) save = { big: "NO ARMOUR SAVE", small: "Gas ignores armour" };
+  else if (dl.field) save = { big: `Armour: ${armour}`, small: `Field: ${dl.field}+` };
+  else save = { big: armour, small: "" };
+
+  // Card 4: damage and injury
+  const dice = dlNum(w.d) || 1;
+  const dieWord = dice === 1 ? "Die" : "Dice";
+  let dmg;
+  if (toxin || gas) {
+    dmg = { big: "INSTANT INJURY DIE", small: `Bypasses ${d.W} Wounds!` };
+  } else {
+    dmg = { big: `${dice} Injury ${dieWord}`, small: `per unsaved wound.` + (d.W > 1 ?`. Target has ${d.W} Wounds: first ${d.W - 1} unsaved wound(s) reduce Wounds; next wound rolls ${dice} Injury ${dieWord}.` : "") };
+  }
+  dmg.small += ` Injury: 1–2 Flesh Wound: −1 T &amp; Pinned · 3–5 Serious Injury: Down +1 Flesh Wound · 6 Out of Action.`;
+
+  const card = (title, c) => `<div class="dl-card"><div class="dl-title">${title}</div><div class="dl-big">${c.big}</div><div class="dl-sub">${c.small || ""}</div></div>`;
+  document.getElementById("dlCards").innerHTML =
+    card("DICE &amp; HITTING ON", { big: hit, small: `${volume}${badges.map(b => `<br><span class="dl-badge">${dlEsc(b)}</span>`).join("")}` }) +
+    card("WOUNDING ON", wound) +
+    card("DEFENDER SAVE", save) +
+    card("DAMAGE &amp; INJURY", dmg);
+
+  const reaction = document.getElementById("dlReaction");
+  if (melee) {
+    reaction.hidden = false;
+    reaction.innerHTML = `<strong>↩ Defender reaction attacks:</strong> ${versatile ? "NONE — out of the defender's melee reach" : `defender hits back on ${d.WS}+ (with ${d.A} base attack${d.A === 1 ? "" : "s"})`}`;
+  } else {
+    reaction.hidden = true;
+  }
+
+  // Defender stats with steppers
+  const steps = [["WS", "WS", 2, 6, "+"], ["T", "T", 1, 8, ""], ["W", "W", 1, 5, ""], ["Sv", "Sv", 2, 7, "+"], ["A", "A", 0, 5, ""]];
+  document.getElementById("dlDefStats").innerHTML = steps.map(([label, key, min, max, suffix]) =>
+    `<div class="dl-stat"><span>${label}</span><span><button class="btn btn-sm" onclick="dlStep('${key}', -1)" aria-label="Decrease ${label}">−</button> <strong>${d[key]}${suffix}</strong> <button class="btn btn-sm" onclick="dlStep('${key}', 1)" aria-label="Increase ${label}">+</button></span></div>`
+  ).join("");
+}
+
+function dlRenderToggles() {
+  const f = dl.fighter;
+  const w = f.weapons[dl.weapon] || f.weapons[0];
+  const a = dl.atk;
+  const check = (key, label) => `<label><input type="checkbox" ${a[key] ? "checked" : ""} onchange="dlSetAtk('${key}', this.checked)"> ${label}</label>`;
+  let html;
+  if (dlIsMelee(w)) {
+    html = check("charging", "Charging (+1A)") + check("dual", "Dual Weapons (+1A)") + check("backstab", "Backstab (+1S)") +
+      check("chem", "Chem-Synth Active (−1 Enemy T on Toxin)") +
+      `<label>Assists / Interference <input type="number" min="-2" max="3" value="${a.assists}" style="width:60px" onchange="dlSetAtk('assists', +this.value)"></label>`;
+  } else {
+    html = `<label><input type="radio" name="dlRange" ${a.range === "short" ? "checked" : ""} onchange="dlSetAtk('range', 'short')"> Short Range</label>` +
+      `<label><input type="radio" name="dlRange" ${a.range === "long" ? "checked" : ""} onchange="dlSetAtk('range', 'long')"> Long Range</label>` +
+      check("aim", "Aim (+1)") +
+      `<label>Cover <select onchange="dlSetAtk('cover', +this.value)" style="width:auto;margin-left:4px">
+         <option value="0" ${a.cover === 0 ? "selected" : ""}>Open</option>
+         <option value="1" ${a.cover === 1 ? "selected" : ""}>Partial Cover (-1)</option>
+         <option value="2" ${a.cover === 2 ? "selected" : ""}>Full Cover (-2)</option>
+       </select></label>`;
+  }
+  document.getElementById("dlAtkToggles").innerHTML = html;
+}
+
+function dlInit() {
+  document.getElementById("dlFighter").innerHTML = ROSTER.map(f => `<option value="${dlEsc(f.id)}">${dlEsc(f.name)}</option>`).join("");
+  document.getElementById("dlRival").innerHTML = DL_RIVALS.map((r, i) => `<option value="${i}">${dlEsc(r.name)}</option>`).join("");
+  dlFighterChanged();
+}
+
+function dlFighterChanged() {
+  dl.fighter = ROSTER.find(f => f.id === document.getElementById("dlFighter").value) || ROSTER[0];
+  dl.weapon = 0;
+  document.getElementById("dlWeapon").innerHTML = dl.fighter.weapons.map((w, i) => `<option value="${i}">${dlEsc(w.name)}</option>`).join("");
+  Object.assign(dl.atk, { range: "short", aim: false, cover: 0, charging: false, dual: false, backstab: false, chem: false, assists: 0 });
+  dlRenderToggles();
+  dlRender();
+}
+
+function dlWeaponChanged() {
+  dl.weapon = +document.getElementById("dlWeapon").value;
+  dlRenderToggles();
+  dlRender();
+}
+
+function dlRivalChanged() {
+  dl.def = Object.assign({}, DL_RIVALS[+document.getElementById("dlRival").value]);
+  dlRender();
+}
+
+function dlSetAtk(key, value) {
+  dl.atk[key] = value;
+  dlRender();
+}
+
+function dlSetDef(key, value) {
+  dl[key] = value;
+  dlRender();
+}
+
+function dlStep(key, delta) {
+  const limits = { WS: [2, 6], T: [1, 8], W: [1, 5], Sv: [2, 7], A: [0, 5] };
+  const [min, max] = limits[key];
+  dl.def[key] = Math.min(max, Math.max(min, dl.def[key] + delta));
+  dlRender();
+}
+
 loadState();
 renderAll();
 initPortraits();
+dlInit();
 
 let activeHomeSubTab = 'doctrine';
 function renderHomeDoctrine() {
