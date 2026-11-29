@@ -904,6 +904,13 @@
       <div class="dl-panel">
         <h3>Defender</h3>
         <label>Rival preset <select id="dlRival" onchange="dlRivalChanged()"></select></label>
+        <label>Armour
+          <select id="dlArmour" onchange="dlSetArmour(this.value)">
+            <option value="7">None</option>
+            <option value="4">Mesh armour (4+)</option>
+            <option value="custom" selected>Other (set with +/−)</option>
+          </select>
+        </label>
         <div class="dl-stats" id="dlDefStats"></div>
         <div class="dl-toggles">
           <label><input type="checkbox" onchange="dlSetDef('parry', this.checked)"> Defender has Parry</label>
@@ -1919,6 +1926,14 @@ function dlWeaponChanged() {
 
 function dlRivalChanged() {
   dl.def = Object.assign({}, DL_RIVALS[+document.getElementById("dlRival").value]);
+  // A preset sets its own save, so the armour choice becomes "Other" until the user picks armour again
+  document.getElementById("dlArmour").value = "custom";
+  dlRender();
+}
+
+// Armour sets the defender's save. "Other" leaves the save to the +/− steppers.
+function dlSetArmour(value) {
+  if (value !== "custom") dl.def.Sv = +value;
   dlRender();
 }
 
