@@ -119,6 +119,14 @@
     border-color: var(--gold);
   }
   .btn-gold:hover { filter: brightness(1.08); }
+  .btn:disabled, .btn:disabled:hover, .btn:disabled:active {
+    background: var(--panel-2);
+    color: var(--muted, #8a8594);
+    border-color: var(--border);
+    opacity: 0.55;
+    cursor: not-allowed;
+    filter: grayscale(1);
+  }
   .btn-sm { padding: 4px 8px; font-size: 11px; border-radius: 6px; }
 
   /* Gang Summary Strip */
@@ -766,10 +774,10 @@
   <p>Paste the campaign ID from your campaign's Munda Manager link, pick your gang, and load it. Fighters fill in a few seconds apart, and the gang is saved on this device.</p>
   <label for="apiCampaignId">Campaign ID</label>
   <input type="text" id="apiCampaignId" value="https://www.mundamanager.com/campaigns/d62f4efa-08f9-4ca0-a596-226919f47325" placeholder="Paste the campaign link from Munda Manager" autocomplete="off" onpaste="setTimeout(apiLoadCampaign, 0)" />
-  <button class="btn" id="apiCampaignBtn" onclick="apiLoadCampaign()">Find gangs</button>
+  <button class="btn btn-gold" id="apiCampaignBtn" onclick="apiLoadCampaign()">Find gangs</button>
   <label for="apiGangSelect">Gang</label>
   <select id="apiGangSelect" disabled></select>
-  <button class="btn btn-gold" id="apiGangBtn" onclick="apiLoadGang()" disabled>Load gang</button>
+  <button class="btn" id="apiGangBtn" onclick="apiLoadGang()" disabled>Load gang</button>
   <div class="import-status" id="apiStatus"></div>
   <details>
     <summary>Or load a PDF instead</summary>
@@ -1747,6 +1755,9 @@ async function apiLoadCampaign() {
     });
     sel.disabled = !mmGangs.length;
     document.getElementById("apiGangBtn").disabled = !mmGangs.length;
+    // Yellow shows the next step: Find gangs first, then Load gang once gangs are listed
+    document.getElementById("apiCampaignBtn").classList.toggle("btn-gold", !mmGangs.length);
+    document.getElementById("apiGangBtn").classList.toggle("btn-gold", mmGangs.length > 0);
     if (mmGangs.length) {
       msg.textContent = "Found " + mmGangs.length + " gangs. Pick yours and load it.";
     } else {
