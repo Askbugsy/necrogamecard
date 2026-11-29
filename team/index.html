@@ -722,6 +722,7 @@
     background: rgba(255,255,255,0.04); border: 1px solid var(--border); border-radius: 9px;
   }
   .notes-box:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+  .nav-card.nested { margin-left: 22px; border-left: 2px solid var(--gold-dim); padding-top: 6px; padding-bottom: 6px; }
 </style>
 </head>
 <body>
@@ -1272,7 +1273,7 @@ function renderSidebar() {
     document.getElementById("rosterList").innerHTML = `<div class="nav-card"><div class="nav-info"><span class="nav-sub">No fighters picked yet. Tap + on a fighter.</span></div></div>`;
     return;
   }
-  document.getElementById("rosterList").innerHTML = filtered.map(f => {
+  document.getElementById("rosterList").innerHTML = filtered.filter(f => !ownerOfBeast(f)).map(f => {
     const st = state.statuses[f.id] || "ready";
     const meta = statusMeta(st);
     const picked = !!state.picks[f.id];
@@ -1289,8 +1290,59 @@ function renderSidebar() {
             <span class="status-dot ${meta.cls}">${meta.label}</span>
           </div>
         </div>
-      </div>`;
+      </div>${beastsOf(f).map(nestedBeastRowHtml).join("")}`;
   }).join("");
+}
+
+/* ---------- Exotic beasts: shown under their owner ---------- */
+function beastKey(s) { return String(s || "").trim().toLowerCase(); }
+// A beast is linked to its owner by the owner's wargear list naming the beast (e.g. Ripple: Wargear: Phelynx).
+function ownerOfBeast(b) {
+  if (!b.beast) return null;
+  return ROSTER.find(o => !o.beast && [].concat(o.wargear || []).some(w => beastKey(w) === beastKey(b.name))) || null;
+}
+function beastsOf(owner) {
+  return ROSTER.filter(b => { const o = ownerOfBeast(b); return o && o.id === owner.id; });
+}
+function nestedBeastRowHtml(b) {
+  const owner = ownerOfBeast(b);
+  return `
+      <div class="nav-card nested" onclick="selectFighter('${owner.id}')">
+        <div class="nav-thumb">${initials(b.name)}</div>
+        <div class="nav-info">
+          <div class="nav-name-row"><span class="nav-name">${escText(b.name)}</span></div>
+          <div class="nav-sub"><span>Exotic beast</span></div>
+        </div>
+      </div>`;
+}
+function beastSectionHtml(b) {
+  const order = ["M", "WS", "BS", "S", "T", "W", "I", "A", "Ld", "Cl", "Wil", "Int"];
+  const mental = new Set(["Ld", "Cl", "Wil", "Int"]);
+  const rows = (b.weapons || []).map(w => `
+      <tr>
+        <td class="w-name">${escText(w.name)}</td>
+        <td>${w.rngS}</td><td>${w.rngL}</td><td>${w.accS}</td><td>${w.accL}</td>
+        <td><strong>${w.str}</strong></td><td>${w.ap}</td><td>${w.d}</td><td>${w.am}</td>
+        <td style="text-align:left;">${(w.traits || []).map(t => `<span class="trait-pill">${escText(t)}</span>`).join("")}</td>
+      </tr>`).join("");
+  return `
+    <div>
+      <div class="section-label">${escText(b.name)} (exotic beast)</div>
+      <div class="stats-grid">
+        ${order.map(k => `<div class="stat-cell ${mental.has(k) ? "mental" : ""}"><span>${k}</span><strong>${b.stats[k] || "–"}</strong></div>`).join("")}
+      </div>
+      ${rows ? `
+      <div class="table-wrap">
+        <table>
+          <thead><tr>
+            <th>Weapon</th><th>Rng S</th><th>Rng L</th><th>Acc S</th><th>Acc L</th>
+            <th>Str</th><th>AP</th><th>D</th><th>Am</th><th style="text-align:left;">Traits</th>
+          </tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>` : ""}
+      <p class="ins-note"><strong>Rules:</strong> ${b.rules.length ? b.rules.map(escText).join(", ") : "None"}</p>
+    </div>`;
 }
 
 function pickedFighters() { return ROSTER.filter(f => state.picks[f.id]); }
@@ -1412,6 +1464,8 @@ function renderDetail() {
           </table>
         </div>
       </div>
+
+      ${beastsOf(f).map(beastSectionHtml).join("")}
 
       <div class="info-grid">
         <div class="info-box">
