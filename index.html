@@ -1847,7 +1847,7 @@ function dlRender() {
   if (toxin || gas) {
     dmg = { big: "INSTANT INJURY DIE", small: `Bypasses ${d.W} Wounds!` };
   } else {
-    dmg = { big: `${dice} Injury ${dieWord}`, small: `per unsaved wound.` + (d.W > 1 ?`. Target has ${d.W} Wounds: first ${d.W - 1} unsaved wound(s) reduce Wounds; next wound rolls ${dice} Injury ${dieWord}.` : "") };
+    dmg = { big: `${dice} Injury ${dieWord}`, small: `per unsaved wound.` + (d.W > 1 ? ` Target has ${d.W} Wounds: first ${d.W - 1} unsaved wound(s) reduce Wounds; next wound rolls ${dice} Injury ${dieWord}.` : "") };
   }
   dmg.small += ` Injury: 1–2 Flesh Wound: −1 T &amp; Pinned · 3–5 Serious Injury: Down +1 Flesh Wound · 6 Out of Action.`;
 
