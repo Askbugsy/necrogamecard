@@ -1134,9 +1134,10 @@ function toggleInsane(id) {
   saveAll();
   renderAll();
 }
-function rollInsanity(id) {
+// The number rolled at the table, tapped in the app. Sets the outcome; no random roll is made here.
+function setInsaneRoll(id, n) {
   state.insaneRoll = state.insaneRoll || {};
-  state.insaneRoll[id] = 1 + Math.floor(Math.random() * 6);
+  state.insaneRoll[id] = n;
   saveAll();
   renderAll();
 }
@@ -1163,9 +1164,11 @@ function insanityPanelHtml(f) {
   } else {
     const v = roll ? insanityVerdict(roll) : null;
     body = `
+      <div class="ins-row ins-dice" role="group" aria-label="Activation roll">
+        ${[1, 2, 3, 4, 5, 6].map(n => `<button class="st-btn ${roll === n ? "active" : ""}" aria-pressed="${roll === n}" onclick="setInsaneRoll('${f.id}', ${n})">${n}</button>`).join("")}
+      </div>
       <div class="ins-row">
-        <button class="st-btn" onclick="rollInsanity('${f.id}')">🎲 Roll activation</button>
-        ${v ? `<span class="ins-result">Rolled ${roll}: <strong>${v.name}</strong>. ${v.text}</span>` : `<span class="ins-note">Roll at the start of each activation.</span>`}
+        ${v ? `<span class="ins-result">Rolled ${roll}: <strong>${v.name}</strong>. ${v.text}</span>` : `<span class="ins-note">Roll at the start of each activation, then tap the number you rolled.</span>`}
       </div>
       <div class="ins-row">
         <button class="st-btn" onclick="cureInsanity('${f.id}')">✔ Willpower check passed: cure</button>
