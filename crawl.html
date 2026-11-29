@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Campaign Crawl</title>
+<style>
+  :root { --bg:#0a080d; --panel:#130f1a; --panel-2:#1a1424; --border:#2e243d; --gold:#e2b857; --gold-dim:#9e7e34; --text:#f3effa; --muted:#a69bb8; --crimson:#e63946; }
+  * { box-sizing: border-box; }
+  body { margin:0; background: radial-gradient(circle at top right, #1b1128 0%, var(--bg) 55%); color:var(--text); font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; min-height:100vh; padding:16px; }
+  .wrap { max-width: 960px; margin: 0 auto; }
+  h1 { color: var(--gold); font-size: 20px; margin: 0 0 6px; }
+  p { color: var(--muted); font-size: 13px; line-height: 1.5; }
+  .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin: 12px 0; }
+  label { display:block; font-size:12px; color:var(--muted); margin: 8px 0 4px; }
+  input { width:100%; padding:8px; background:var(--panel-2); color:var(--text); border:1px solid var(--gold-dim); border-radius:6px; font-size:14px; }
+  .row { display:flex; gap:12px; flex-wrap:wrap; align-items:flex-end; }
+  .row > div { flex: 1 1 140px; }
+  .row > .campaign { flex: 3 1 300px; }
+  .btn { background: var(--panel-2); color: var(--gold); border:1px solid var(--gold-dim); border-radius:6px; padding:8px 12px; font-size:14px; cursor:pointer; }
+  .btn:disabled { opacity:.4; cursor:default; }
+  .btn-gold { background: var(--gold); color:#1a1200; font-weight:700; }
+  .bar { height:10px; background:var(--panel-2); border:1px solid var(--border); border-radius:6px; overflow:hidden; margin-top:10px; }
+  .bar > div { height:100%; width:0; background: var(--gold); }
+  #status { font-size:13px; margin-top:8px; min-height:20px; }
+  .err { color: var(--crimson); }
+  table { width:100%; border-collapse: collapse; font-size: 12px; }
+  th, td { padding: 6px; border-bottom: 1px solid var(--border); text-align:left; vertical-align: top; }
+  th { color: var(--gold); }
+  @media print {
+    body { background:#fff; color:#000; padding:0; }
+    .noprint { display:none !important; }
+    .panel { border:none; padding:0; }
+    h1, th { color:#000; }
+    p, td { color:#000; }
+    th, td { border-bottom: 1px solid #999; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1 class="noprint">Campaign Crawl</h1>
+  <p class="noprint">Reads every gang in a Munda Manager campaign, one request at a time, with pauses between batches. Progress is saved in this browser, so you can stop and resume. Check Munda's terms of use before running it.</p>
+
+  <div class="panel noprint">
+    <div class="row">
+      <div class="campaign">
+        <label for="campaignLink">Campaign link</label>
+        <input id="campaignLink" type="text" value="https://www.mundamanager.com/campaigns/d62f4efa-08f9-4ca0-a596-226919f47325" autocomplete="off">
+      </div>
+      <div>
+        <label for="batch">Requests per batch</label>
+        <input id="batch" type="number" min="1" value="10">
+      </div>
+      <div>
+        <label for="pause">Pause between batches (min)</label>
+        <input id="pause" type="number" min="0" step="0.5" value="2">
+      </div>
+      <div>
+        <label for="gap">Gap between requests (sec)</label>
+        <input id="gap" type="number" min="1" step="0.5" value="6">
+      </div>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <button class="btn btn-gold" id="startBtn" onclick="start()">Start crawl</button>
+      <button class="btn" id="stopBtn" onclick="stop()" disabled>Stop</button>
+      <button class="btn" id="downloadBtn" onclick="download()" disabled>Download JSON</button>
+      <button class="btn" onclick="window.print()">Print</button>
+      <button class="btn" onclick="clearStore()">Clear saved data</button>
+    </div>
+    <div class="bar"><div id="bar"></div></div>
+    <div id="status"></div>
+  </div>
+
+  <div class="panel">
+    <table>
+      <thead>
+        <tr><th>Gang</th><th>Owner</th><th>Fighter</th><th>Type</th><th>XP</th><th>WS</th><th>BS</th><th>S</th><th>T</th><th>W</th><th>A</th><th>Wargear</th><th>Weapons</th><th>Injuries</th></tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p id="empty" class="noprint">No data yet.</p>
+  </div>
+</div>
+
+<script>
+const MM_API = "https://www.mundamanager.com/api";
+const STORE_KEY = "mm-crawl-v1";
+const STOP = Symbol("stop");
+
+// store: { campaignId, gangs: [{id,name,type,owner}], fighterIds: {gangId: [fighterId]}, results: {fighterId: record}, crawledAt }
+let store = loadStore() || { campaignId: null, gangs: null, fighterIds: {}, results: {}, crawledAt: null };
+let running = false;
+let stopRequested = false;
+let callCount = 0;
+let lastCall = 0;
+
+const $ = id => document.getElementById(id);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+function loadStore() {
+  try { return JSON.parse(localStorage.getItem(STORE_KEY)); } catch (e) { return null; }
+}
+function saveStore() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); }
+  catch (e) { setStatus("Could not save progress. Browser storage may be full.", true); }
+}
+function setStatus(msg, isErr) {
+  const el = $("status");
+  el.textContent = msg;
+  el.className = isErr ? "err" : "";
+}
+function setButtons() {
+  $("startBtn").disabled = running;
+  $("stopBtn").disabled = !running;
+  $("downloadBtn").disabled = !Object.keys(store.results).length;
+}
+function parseCampaignId(text) {
+  const m = String(text).match(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i);
+  return m ? m[0] : null;
+}
+
+// Every Munda call goes through here: paced, counted, pausing after each batch, and stoppable.
+async function munda(kind, id) {
+  const batch = Math.max(1, parseInt($("batch").value, 10) || 10);
+  const pauseMin = Math.max(0, parseFloat($("pause").value) || 0);
+  const gapMs = Math.max(1, parseFloat($("gap").value) || 6) * 1000;
+
+  if (callCount > 0 && callCount % batch === 0 && pauseMin > 0) {
+    const until = Date.now() + pauseMin * 60000;
+    while (Date.now() < until) {
+      if (stopRequested) throw STOP;
+      const mins = Math.ceil((until - Date.now()) / 60000);
+      setStatus(`Pausing after ${callCount} requests. Resuming in about ${mins} min…`);
+      await sleep(Math.min(1000, until - Date.now()));
+    }
+  }
+  const wait = lastCall + gapMs - Date.now();
+  if (wait > 0) await sleep(wait);
+  if (stopRequested) throw STOP;
+
+  lastCall = Date.now();
+  callCount++;
+  const res = await fetch(`${MM_API}/${kind}/${id}/data?format=json`);
+  if (!res.ok) throw new Error(`Munda returned ${res.status} for ${kind} ${id}`);
+  return res.json();
+}
+
+// Gangs listed under campaign members (every member's gangs, including your own)
+function campaignGangs(c) {
+  const out = [];
+  (c.members || []).forEach(m => (m.gangs || []).forEach(g => out.push({
+    id: g.id, name: g.name, type: g.type, owner: (m.user_info || {}).username || ""
+  })));
+  return out;
+}
+
+// Keep what the lookup needs, plus names and injuries for the table and download
+function summariseFighter(raw, gang) {
+  const f = raw.fighter || raw;
+  const eff = f.effects || [];
+  return {
+    id: f.id,
+    name: f.name,
+    type: f.type,
+    subtypes: f.subtypes || [],
+    cost: f.cost,
+    xp: f.xp,
+    kills: f.kills,
+    status: f.killed ? "killed" : f.retired ? "retired" : f.enslaved ? "enslaved" : f.captured ? "captured" : f.recovery ? "recovery" : "active",
+    stats: f.stats || {},
+    skills: f.skills || [],
+    special_rules: f.special_rules || [],
+    wargear: (f.wargear_items || []).map(w => w.name),
+    weapons: (f.weapons || []).map(w => ({
+      name: w.name,
+      profiles: (w.profiles || []).map(p => ({
+        name: p.name, range_short: p.range_short, range_long: p.range_long,
+        acc_short: p.acc_short, acc_long: p.acc_long, strength: p.strength,
+        ap: p.ap, damage: p.damage, ammo: p.ammo, traits: p.traits
+      }))
+    })),
+    injuries: eff.filter(e => e.category === "injuries").map(e => e.name),
+    advancements: eff.filter(e => e.category === "advancements").map(e => e.name),
+    gang: { id: gang.id, name: gang.name, type: gang.type, owner: gang.owner }
+  };
+}
+
+async function start() {
+  if (running) return;
+  const campaignId = parseCampaignId($("campaignLink").value);
+  if (!campaignId) { setStatus("Paste the campaign link from Munda Manager.", true); return; }
+  if (store.campaignId && store.campaignId !== campaignId) {
+    if (!confirm("This will replace the saved data for the other campaign. Continue?")) return;
+    store = { campaignId: null, gangs: null, fighterIds: {}, results: {}, crawledAt: null };
+  }
+  store.campaignId = campaignId;
+  running = true; stopRequested = false; callCount = 0; lastCall = 0;
+  setButtons();
+  try {
+    if (!store.gangs) {
+      setStatus("Loading campaign…");
+      store.gangs = campaignGangs(await munda("campaigns", campaignId));
+      saveStore();
+    }
+    for (const gang of store.gangs) {
+      if (!store.fighterIds[gang.id]) {
+        setStatus(`Loading gang ${gang.name}…`);
+        const raw = await munda("gangs", gang.id);
+        store.fighterIds[gang.id] = (raw.fighters || []).map(x => x.id);
+        saveStore();
+      }
+      for (const fid of store.fighterIds[gang.id]) {
+        if (store.results[fid]) continue;
+        setStatus(`Fetching ${gang.name}: ${Object.keys(store.results).length} of ${totalFighters()} fighters saved`);
+        store.results[fid] = summariseFighter(await munda("fighters", fid), gang);
+        saveStore();
+        renderRows();
+      }
+    }
+    store.crawledAt = new Date().toISOString();
+    saveStore();
+    setStatus(`Done. ${Object.keys(store.results).length} fighters saved.`);
+  } catch (e) {
+    if (e === STOP) setStatus("Stopped. Progress is saved, so you can resume.");
+    else setStatus("Stopped with an error: " + e.message + ". Progress is saved, so you can resume.", true);
+  } finally {
+    running = false;
+    renderRows();
+    setButtons();
+  }
+}
+
+function stop() { stopRequested = true; }
+
+function totalFighters() {
+  return Object.values(store.fighterIds).reduce((n, ids) => n + ids.length, 0);
+}
+
+function renderRows() {
+  const rows = Object.values(store.results);
+  const bar = $("bar");
+  const total = totalFighters();
+  bar.style.width = total ? Math.round(rows.length / total * 100) + "%" : "0%";
+  $("empty").style.display = rows.length ? "none" : "block";
+  $("rows").innerHTML = rows.map(f => {
+    const s = f.stats;
+    const esc = t => String(t ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    const weapons = f.weapons.map(w => esc(w.name)).join(", ");
+    return `<tr>
+      <td>${esc(f.gang.name)}</td><td>${esc(f.gang.owner)}</td><td>${esc(f.name)}</td><td>${esc(f.type)}</td>
+      <td>${esc(f.xp)}</td><td>${esc(s.weapon_skill)}</td><td>${esc(s.ballistic_skill)}</td><td>${esc(s.strength)}</td>
+      <td>${esc(s.toughness)}</td><td>${esc(s.wounds)}</td><td>${esc(s.attacks)}</td>
+      <td>${esc(f.wargear.join(", "))}</td><td>${weapons}</td><td>${esc(f.injuries.join(", "))}</td>
+    </tr>`;
+  }).join("");
+  setButtons();
+}
+
+function download() {
+  const payload = { campaign_id: store.campaignId, crawled_at: store.crawledAt, gangs: store.gangs, fighters: Object.values(store.results) };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `campaign-${store.campaignId}-fighters.json`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function clearStore() {
+  if (running) return;
+  if (!confirm("Delete all saved crawl data in this browser?")) return;
+  store = { campaignId: null, gangs: null, fighterIds: {}, results: {}, crawledAt: null };
+  localStorage.removeItem(STORE_KEY);
+  setStatus("Cleared.");
+  renderRows();
+}
+
+if (store.campaignId) setStatus(`Saved data: ${Object.keys(store.results).length} fighters. Press Start to resume.`);
+renderRows();
+</script>
+</body>
+</html>
