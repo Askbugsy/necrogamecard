@@ -990,6 +990,7 @@ async function parseMundaPdf(buffer) {
     f.injuries = splitList(f.injuries);
     f.quote = clean(f.note).replace(/^"|"$/g, "");
     f.tactics = "";
+    f.beast = /exotic\s*beast/i.test(f.role || "");
     return f;
   });
 
@@ -1148,17 +1149,22 @@ function tickPanelHtml(f) {
 
 function renderMetrics() {
   document.getElementById("roundDisplay").textContent = `Round ${state.round}`;
+  // Exotic beasts act like fighters but are not counted as fighters; their cost sits in the owner's rating.
+  const fighters = ROSTER.filter(f => !f.beast);
   let active = 0, activeRating = 0;
   ROSTER.forEach(f => {
-    if (state.statuses[f.id] !== "unavailable") { active++; activeRating += f.rating; }
+    if (state.statuses[f.id] !== "unavailable") {
+      activeRating += f.rating;
+      if (!f.beast) active++;
+    }
   });
   document.getElementById("gangMetrics").innerHTML = `
-    <div class="metric-pill"><span>Active Squad</span><strong>${active} / ${ROSTER.length} Fighters</strong></div>
+    <div class="metric-pill"><span>Active Squad</span><strong>${active} / ${fighters.length} Fighters</strong></div>
     <div class="metric-pill"><span>Deployed Rating</span><strong>${activeRating.toLocaleString()} Cr</strong></div>
     <div class="metric-pill"><span>Gang Wealth / Stash</span><strong>${GANG.wealth.toLocaleString()} / ${GANG.credits} Cr</strong></div>
     <div class="metric-pill"><span>Reputation</span><strong>${GANG.reputation}</strong></div>
     `;
-  document.querySelector('.filter-btn[data-filter="all"]').textContent = `All (${ROSTER.length})`;
+  document.querySelector('.filter-btn[data-filter="all"]').textContent = `All (${fighters.length})`;
 }
 
 function renderSidebar() {
@@ -1528,8 +1534,14 @@ function mmMapFighter(f) {
     note: "",
     defaultXp: f.xp ?? 0,
     defaultStatus: status,
+    beast: isExoticBeast(f),
     squad: "all"
   };
+}
+
+// Munda shows a beast with the subtype "Exotic Beast" (e.g. "Phelynx (Exotic Beast)").
+function isExoticBeast(f) {
+  return [f.type, ...(f.subtypes || [])].some(s => /exotic\s*beast/i.test(String(s || "")));
 }
 
 function mmProgress(done, total) {
