@@ -1853,10 +1853,19 @@ function dlArmourFromWargear(names) {
   return { armour, undersuit: has("undersuit"), shield: has("ceramite shield") || has("subjugator shield") };
 }
 
+// Munda does not apply skill effects to weapons. Combat Virtuoso gives Versatile to swords and stilettos,
+// with long range equal to the fighter's Strength, so the lookup adds it here.
+function dlEffectiveWeapon(f, w) {
+  const hasVirtuoso = (f.skills || []).some(s => /combat virtuoso/i.test(s));
+  if (!hasVirtuoso || !dlIsMelee(w) || dlHas(w.traits, "versatile")) return w;
+  if (!/sword|stiletto|chainsword|fighting knife|power knife/i.test(w.name)) return w;
+  return Object.assign({}, w, { traits: [...(w.traits || []), `Versatile ${dlNum(f.stats.S)}″`] });
+}
+
 function dlRender() {
   const f = dl.fighter;
   if (!f) return;
-  const w = f.weapons[dl.weapon] || f.weapons[0];
+  const w = dlEffectiveWeapon(f, f.weapons[dl.weapon] || f.weapons[0]);
   const melee = dlIsMelee(w);
   const d = dl.def;
   const a = dl.atk;
