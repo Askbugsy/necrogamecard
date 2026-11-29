@@ -708,6 +708,21 @@
     border: 1px solid var(--border);
     color: var(--text);
   }
+  .insanity-panel {
+    margin: 10px 18px 0; padding: 10px 12px; border-radius: 9px;
+    border: 1px dashed var(--border); background: rgba(255,255,255,0.03);
+  }
+  .insanity-panel.is-insane { border: 1px solid #b57bd6; background: rgba(181,123,214,0.12); }
+  .ins-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 6px 0; }
+  .ins-result { font-size: 13px; color: #ecd9f8; }
+  .ins-note { font-size: 12px; color: var(--muted); margin: 6px 0 0; }
+  .notes-box {
+    width: 100%; min-height: 110px; resize: vertical; padding: 10px 12px;
+    font: inherit; font-size: 14px; color: var(--text);
+    background: rgba(255,255,255,0.04); border: 1px solid var(--border); border-radius: 9px;
+  }
+  .notes-box:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+  .nav-card.nested { margin-left: 22px; border-left: 2px solid var(--gold-dim); padding-top: 6px; padding-bottom: 6px; }
 </style>
 </head>
 <body>
@@ -794,7 +809,7 @@ const FOOTER_RE = /^(SI|OOA|R\s*\/\s*A|Ld\s*\/\s*Ch|Misc|Participation)\b/;
 
 let GANG = null;      // { title, house, credits, rating, wealth, reputation }
 let ROSTER = [];      // parsed fighters
-let state = { selectedId: null, round: 1, statuses: {}, ticks: {}, picks: {}, pickMax: 0, pickCr: 0 };
+let state = { selectedId: null, round: 1, statuses: {}, ticks: {}, picks: {}, pickMax: 0, pickCr: 0, insane: {}, insaneRoll: {}, notes: {} };
 
 /* ---------- PDF reading ---------- */
 
@@ -990,6 +1005,7 @@ async function parseMundaPdf(buffer) {
     f.injuries = splitList(f.injuries);
     f.quote = clean(f.note).replace(/^"|"$/g, "");
     f.tactics = "";
+    f.beast = /exotic\s*beast/i.test(f.role || "");
     return f;
   });
 
@@ -1012,7 +1028,7 @@ function loadAll() {
     if (!saved || !Array.isArray(saved.roster) || !saved.gang) return false;
     GANG = saved.gang;
     ROSTER = saved.roster;
-    state = Object.assign({ selectedId: null, round: 1, statuses: {}, ticks: {}, picks: {}, pickMax: 0, pickCr: 0 }, saved.state || {});
+    state = Object.assign({ selectedId: null, round: 1, statuses: {}, ticks: {}, picks: {}, pickMax: 0, pickCr: 0, insane: {}, insaneRoll: {}, notes: {} }, saved.state || {});
     return true;
   } catch (e) { return false; }
 }
@@ -1094,6 +1110,79 @@ function newTurnReset() {
   saveAll(); renderAll();
 }
 function setStatus(id, st) { state.statuses[id] = st; saveAll(); renderAll(); }
+
+/* ---------- Insanity (a condition, separate from status) and notes ---------- */
+function escText(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+function hasMentalMastery(f) {
+  return (f.skills || []).some(s => /mental\s*mastery/i.test(s));
+}
+function insanityVerdict(r) {
+  if (r <= 2) return { name: "Panic", text: "Becomes Broken. If already Broken, flees the battlefield." };
+  if (r <= 4) return { name: "Betrayal", text: "The opposing player controls this fighter for the activation." };
+  return { name: "Lucid", text: "Acts normally under its owner." };
+}
+function toggleInsane(id) {
+  const f = ROSTER.find(x => x.id === id);
+  if (!f) return;
+  state.insane = state.insane || {};
+  state.insaneRoll = state.insaneRoll || {};
+  if (!state.insane[id] && hasMentalMastery(f)) return; // Mental Mastery: immune
+  state.insane[id] = !state.insane[id];
+  if (!state.insane[id]) delete state.insaneRoll[id];
+  saveAll();
+  renderAll();
+}
+function rollInsanity(id) {
+  state.insaneRoll = state.insaneRoll || {};
+  state.insaneRoll[id] = 1 + Math.floor(Math.random() * 6);
+  saveAll();
+  renderAll();
+}
+function cureInsanity(id) {
+  state.insane = state.insane || {};
+  state.insane[id] = false;
+  if (state.insaneRoll) delete state.insaneRoll[id];
+  saveAll();
+  renderAll();
+}
+function saveNote(id, text) {
+  state.notes = state.notes || {};
+  state.notes[id] = text;
+  saveAll(); // no re-render here, so the notes box keeps focus while typing
+}
+function insanityPanelHtml(f) {
+  const on = !!(state.insane || {})[f.id];
+  const roll = (state.insaneRoll || {})[f.id];
+  let body;
+  if (hasMentalMastery(f)) {
+    body = `<p class="ins-note">Immune: Mental Mastery prevents the Insane condition.</p>`;
+  } else if (!on) {
+    body = `<div class="ins-row"><button class="st-btn" onclick="toggleInsane('${f.id}')">🌀 Gain Insanity marker</button></div>`;
+  } else {
+    const v = roll ? insanityVerdict(roll) : null;
+    body = `
+      <div class="ins-row">
+        <button class="st-btn" onclick="rollInsanity('${f.id}')">🎲 Roll activation</button>
+        ${v ? `<span class="ins-result">Rolled ${roll}: <strong>${v.name}</strong>. ${v.text}</span>` : `<span class="ins-note">Roll at the start of each activation.</span>`}
+      </div>
+      <div class="ins-row">
+        <button class="st-btn" onclick="cureInsanity('${f.id}')">✔ Willpower check passed: cure</button>
+        <button class="st-btn" onclick="toggleInsane('${f.id}')">Remove marker</button>
+      </div>
+      <p class="ins-note">At the end of the activation (unless they fled or were taken Out of Action), make a Willpower check. If passed, remove the marker.</p>`;
+  }
+  return `<div class="insanity-panel ${on ? "is-insane" : ""}"><div class="section-label">Insanity</div>${body}</div>`;
+}
+function notesHtml(f) {
+  const v = (state.notes || {})[f.id] || "";
+  return `
+    <div>
+      <div class="section-label">Notes</div>
+      <textarea class="notes-box" oninput="saveNote('${f.id}', this.value)" placeholder="Type notes for this fighter…" aria-label="Notes for ${escText(f.name)}">${escText(v)}</textarea>
+    </div>`;
+}
 function selectFighter(id) { state.selectedId = id; saveAll(); renderAll(); }
 
 function statusMeta(st) {
@@ -1148,17 +1237,22 @@ function tickPanelHtml(f) {
 
 function renderMetrics() {
   document.getElementById("roundDisplay").textContent = `Round ${state.round}`;
+  // Exotic beasts act like fighters but are not counted as fighters; their cost sits in the owner's rating.
+  const fighters = ROSTER.filter(f => !f.beast);
   let active = 0, activeRating = 0;
   ROSTER.forEach(f => {
-    if (state.statuses[f.id] !== "unavailable") { active++; activeRating += f.rating; }
+    if (state.statuses[f.id] !== "unavailable") {
+      activeRating += f.rating;
+      if (!f.beast) active++;
+    }
   });
   document.getElementById("gangMetrics").innerHTML = `
-    <div class="metric-pill"><span>Active Squad</span><strong>${active} / ${ROSTER.length} Fighters</strong></div>
+    <div class="metric-pill"><span>Active Squad</span><strong>${active} / ${fighters.length} Fighters</strong></div>
     <div class="metric-pill"><span>Deployed Rating</span><strong>${activeRating.toLocaleString()} Cr</strong></div>
     <div class="metric-pill"><span>Gang Wealth / Stash</span><strong>${GANG.wealth.toLocaleString()} / ${GANG.credits} Cr</strong></div>
     <div class="metric-pill"><span>Reputation</span><strong>${GANG.reputation}</strong></div>
     `;
-  document.querySelector('.filter-btn[data-filter="all"]').textContent = `All (${ROSTER.length})`;
+  document.querySelector('.filter-btn[data-filter="all"]').textContent = `All (${fighters.length})`;
 }
 
 function renderSidebar() {
@@ -1179,7 +1273,7 @@ function renderSidebar() {
     document.getElementById("rosterList").innerHTML = `<div class="nav-card"><div class="nav-info"><span class="nav-sub">No fighters picked yet. Tap + on a fighter.</span></div></div>`;
     return;
   }
-  document.getElementById("rosterList").innerHTML = filtered.map(f => {
+  document.getElementById("rosterList").innerHTML = filtered.filter(f => !ownerOfBeast(f)).map(f => {
     const st = state.statuses[f.id] || "ready";
     const meta = statusMeta(st);
     const picked = !!state.picks[f.id];
@@ -1191,13 +1285,64 @@ function renderSidebar() {
             <span class="nav-name">${f.name}</span>
             <button class="pick-btn ${picked ? "on" : ""}" aria-pressed="${picked}" aria-label="${picked ? "Remove" : "Pick"} ${f.name}" onclick="event.stopPropagation(); togglePick('${f.id}')">+</button>
           </div>
-          <div class="nav-sub">
+          <div class="nav-sub">${(state.insane || {})[f.id] ? '<span title="Insane">🌀</span>' : ""}
             <span>${(f.role.split("•")[0] || "").trim()} • ${f.rating}</span>
             <span class="status-dot ${meta.cls}">${meta.label}</span>
           </div>
         </div>
-      </div>`;
+      </div>${beastsOf(f).map(nestedBeastRowHtml).join("")}`;
   }).join("");
+}
+
+/* ---------- Exotic beasts: shown under their owner ---------- */
+function beastKey(s) { return String(s || "").trim().toLowerCase(); }
+// A beast is linked to its owner by the owner's wargear list naming the beast (e.g. Ripple: Wargear: Phelynx).
+function ownerOfBeast(b) {
+  if (!b.beast) return null;
+  return ROSTER.find(o => !o.beast && [].concat(o.wargear || []).some(w => beastKey(w) === beastKey(b.name))) || null;
+}
+function beastsOf(owner) {
+  return ROSTER.filter(b => { const o = ownerOfBeast(b); return o && o.id === owner.id; });
+}
+function nestedBeastRowHtml(b) {
+  const owner = ownerOfBeast(b);
+  return `
+      <div class="nav-card nested" onclick="selectFighter('${owner.id}')">
+        <div class="nav-thumb">${initials(b.name)}</div>
+        <div class="nav-info">
+          <div class="nav-name-row"><span class="nav-name">${escText(b.name)}</span></div>
+          <div class="nav-sub"><span>Exotic beast</span></div>
+        </div>
+      </div>`;
+}
+function beastSectionHtml(b) {
+  const order = ["M", "WS", "BS", "S", "T", "W", "I", "A", "Ld", "Cl", "Wil", "Int"];
+  const mental = new Set(["Ld", "Cl", "Wil", "Int"]);
+  const rows = (b.weapons || []).map(w => `
+      <tr>
+        <td class="w-name">${escText(w.name)}</td>
+        <td>${w.rngS}</td><td>${w.rngL}</td><td>${w.accS}</td><td>${w.accL}</td>
+        <td><strong>${w.str}</strong></td><td>${w.ap}</td><td>${w.d}</td><td>${w.am}</td>
+        <td style="text-align:left;">${(w.traits || []).map(t => `<span class="trait-pill">${escText(t)}</span>`).join("")}</td>
+      </tr>`).join("");
+  return `
+    <div>
+      <div class="section-label">${escText(b.name)} (exotic beast)</div>
+      <div class="stats-grid">
+        ${order.map(k => `<div class="stat-cell ${mental.has(k) ? "mental" : ""}"><span>${k}</span><strong>${b.stats[k] || "–"}</strong></div>`).join("")}
+      </div>
+      ${rows ? `
+      <div class="table-wrap">
+        <table>
+          <thead><tr>
+            <th>Weapon</th><th>Rng S</th><th>Rng L</th><th>Acc S</th><th>Acc L</th>
+            <th>Str</th><th>AP</th><th>D</th><th>Am</th><th style="text-align:left;">Traits</th>
+          </tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>` : ""}
+      <p class="ins-note"><strong>Rules:</strong> ${b.rules.length ? b.rules.map(escText).join(", ") : "None"}</p>
+    </div>`;
 }
 
 function pickedFighters() { return ROSTER.filter(f => state.picks[f.id]); }
@@ -1297,6 +1442,7 @@ function renderDetail() {
     </div>
 
     ${tickPanelHtml(f)}
+    ${insanityPanelHtml(f)}
 
     <div class="sheet-body">
       <div>
@@ -1319,6 +1465,8 @@ function renderDetail() {
         </div>
       </div>
 
+      ${beastsOf(f).map(beastSectionHtml).join("")}
+
       <div class="info-grid">
         <div class="info-box">
           <h4>🛡️ Wargear & Special Rules</h4>
@@ -1327,6 +1475,8 @@ function renderDetail() {
         </div>
         ${f.injuries.length ? `<div class="info-box injury-alert"><h4>🩹 Lasting Injuries</h4><p><strong>${f.injuries.join(", ")}</strong></p></div>` : ""}
       </div>
+
+      ${notesHtml(f)}
     </div>`;
 }
 
@@ -1528,8 +1678,14 @@ function mmMapFighter(f) {
     note: "",
     defaultXp: f.xp ?? 0,
     defaultStatus: status,
+    beast: isExoticBeast(f),
     squad: "all"
   };
+}
+
+// Munda shows a beast with the subtype "Exotic Beast" (e.g. "Phelynx (Exotic Beast)").
+function isExoticBeast(f) {
+  return [f.type, ...(f.subtypes || [])].some(s => /exotic\s*beast/i.test(String(s || "")));
 }
 
 function mmProgress(done, total) {
