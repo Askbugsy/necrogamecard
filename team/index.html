@@ -756,6 +756,8 @@
     </div>
     <button class="btn" onclick="newTurnReset()" aria-label="New turn">↺ New Turn</button>
     <button class="btn" onclick="openImport()" aria-label="Load another PDF">📄 New PDF</button>
+    <button class="btn hidden" id="refreshBtn" onclick="refreshFromMunda()">🔄 Refresh from Munda</button>
+    <span class="import-status" id="refreshStatus" aria-live="polite"></span>
   </div>
 </header>
 
@@ -811,6 +813,7 @@ const STORAGE_KEY = "munda_play_v1";
 const STAT_KEYS = ["M","WS","BS","S","T","W","I","A","Ld","Cl","Wil","Int"];
 const FOOTER_RE = /^(SI|OOA|R\s*\/\s*A|Ld\s*\/\s*Ch|Misc|Participation)\b/;
 
+let MM_SOURCE = null; // { gangId, updatedAt } when the gang came from the Munda API (not the PDF)
 let GANG = null;      // { title, house, credits, rating, wealth, reputation }
 let ROSTER = [];      // parsed fighters
 let state = { selectedId: null, round: 1, statuses: {}, ticks: {}, picks: {}, pickMax: 0, pickCr: 0, insane: {}, insaneRoll: {}, notes: {} };
@@ -1020,7 +1023,7 @@ async function parseMundaPdf(buffer) {
 
 function saveAll() {
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({ gang: GANG, roster: ROSTER, state }));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ gang: GANG, roster: ROSTER, state, source: MM_SOURCE }));
   } catch (e) {}
 }
 
@@ -1032,6 +1035,7 @@ function loadAll() {
     if (!saved || !Array.isArray(saved.roster) || !saved.gang) return false;
     GANG = saved.gang;
     ROSTER = saved.roster;
+    MM_SOURCE = saved.source && saved.source.gangId ? saved.source : null;
     state = Object.assign({ selectedId: null, round: 1, statuses: {}, ticks: {}, picks: {}, pickMax: 0, pickCr: 0, insane: {}, insaneRoll: {}, notes: {} }, saved.state || {});
     return true;
   } catch (e) { return false; }
@@ -1056,6 +1060,7 @@ function openImport() {
 
 function showPlay() {
   updateRefBtn();
+  updateRefreshBtn();
   document.getElementById("importPanel").classList.add("hidden");
   document.getElementById("controls").classList.remove("hidden");
   document.getElementById("gangMetrics").classList.remove("hidden");
@@ -1088,7 +1093,8 @@ document.getElementById("pdfInput").addEventListener("change", async (e) => {
     const parsed = await parseMundaPdf(buf);
     GANG = parsed.gang;
     ROSTER = parsed.fighters;
-    state = { selectedId: null, round: 1, statuses: {}, ticks: {}, picks: {}, pickMax: 0, pickCr: 0 };
+    MM_SOURCE = null;
+    state = { selectedId: null, round: 1, statuses: {}, ticks: {}, picks: {}, pickMax: 0, pickCr: 0, insane: {}, insaneRoll: {}, notes: {} };
     ensureDefaults();
     saveAll();
     showPlay();
@@ -1608,10 +1614,10 @@ const MM_CACHE_MS = 15 * 60000;   // reuse responses on this device for 15 minut
 let mmLastCall = 0;
 let mmGangs = [];
 
-async function mmGet(kind, id) {
+async function mmGet(kind, id, fresh) {
   const key = "mm-cache:" + kind + "/" + id;
   try {
-    const raw = localStorage.getItem(key);
+    const raw = fresh ? null : localStorage.getItem(key);
     if (raw) {
       const c = JSON.parse(raw);
       if (Date.now() - c.at < MM_CACHE_MS) return c.data;
@@ -1768,8 +1774,9 @@ async function apiLoadGang() {
     const gang = mmUnwrap(raw, "gang");
     const list = Array.isArray(raw.fighters) ? raw.fighters : (Array.isArray(gang.fighters) ? gang.fighters : []);
     GANG = mmMapGang(gang);
+    MM_SOURCE = { gangId: g.id, updatedAt: Date.now() };
     ROSTER = [];
-    state = { selectedId: null, round: 1, statuses: {}, ticks: {}, picks: {}, pickMax: 0, pickCr: 0 };
+    state = { selectedId: null, round: 1, statuses: {}, ticks: {}, picks: {}, pickMax: 0, pickCr: 0, insane: {}, insaneRoll: {}, notes: {} };
     showPlay();
     mmProgress(0, list.length);
     for (let i = 0; i < list.length; i++) {
@@ -1787,6 +1794,65 @@ async function apiLoadGang() {
     document.getElementById("importPanel").classList.remove("hidden");
   } finally {
     btn.disabled = false;
+  }
+}
+
+/* ---------- Refresh a Munda gang in place ---------- */
+const MM_REFRESH_COOLDOWN_MS = 60000; // at most one refresh a minute, on top of the 6-second gap between calls
+let mmRefreshing = false;
+
+// Button visibility and cooldown only. The text is left alone so an error message stays visible.
+function setRefreshButtonState() {
+  const btn = document.getElementById("refreshBtn");
+  if (!btn) return;
+  const wait = MM_SOURCE && MM_SOURCE.updatedAt ? MM_REFRESH_COOLDOWN_MS - (Date.now() - MM_SOURCE.updatedAt) : 0;
+  btn.classList.toggle("hidden", !MM_SOURCE);
+  btn.disabled = mmRefreshing || wait > 0;
+  if (!mmRefreshing && wait > 0) setTimeout(setRefreshButtonState, wait);
+}
+
+function updateRefreshBtn() {
+  setRefreshButtonState();
+  const msg = document.getElementById("refreshStatus");
+  if (msg && MM_SOURCE && MM_SOURCE.updatedAt && !mmRefreshing) {
+    msg.className = "import-status";
+    msg.textContent = "Updated " + new Date(MM_SOURCE.updatedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+  }
+}
+
+async function refreshFromMunda() {
+  if (!MM_SOURCE || mmRefreshing) return;
+  const msg = document.getElementById("refreshStatus");
+  mmRefreshing = true;
+  setRefreshButtonState();
+  msg.className = "import-status";
+  msg.textContent = "Refreshing…";
+  try {
+    const raw = await mmGet("gangs", MM_SOURCE.gangId, true);
+    const gang = mmUnwrap(raw, "gang");
+    const list = Array.isArray(raw.fighters) ? raw.fighters : (Array.isArray(gang.fighters) ? gang.fighters : []);
+    const fresh = [];
+    for (let i = 0; i < list.length; i++) {
+      msg.textContent = "Refreshing " + (i + 1) + " of " + list.length + "…";
+      fresh.push(mmMapFighter(mmUnwrap(await mmGet("fighters", list[i].id, true), "fighter")));
+    }
+    // Swap in the new data only once every fighter has loaded, so a failed request never leaves a half-updated roster.
+    GANG = mmMapGang(gang);
+    ROSTER = fresh;
+    // Local statuses, ticks, Insanity and notes are kept, keyed by fighter ID.
+    // A fighter Munda marks as dead, retired or captured is set to unavailable, so it doesn't stay Ready.
+    fresh.forEach(f => { if (f.defaultStatus === "unavailable") state.statuses[f.id] = "unavailable"; });
+    MM_SOURCE.updatedAt = Date.now();
+    mmRefreshing = false;
+    ensureDefaults();
+    saveAll();
+    showPlay();
+  } catch (e) {
+    msg.className = "import-status error";
+    msg.textContent = "Could not refresh: " + e.message;
+  } finally {
+    mmRefreshing = false;
+    setRefreshButtonState();
   }
 }
 
