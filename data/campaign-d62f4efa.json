@@ -1,0 +1,5239 @@
+{
+  "campaign_id": "d62f4efa-08f9-4ca0-a596-226919f47325",
+  "crawled_at": "2026-11-29T18:48:09.231Z",
+  "gangs": [
+    {
+      "id": "b1c77c53-40a8-4170-be74-adbe312ea941",
+      "name": "Blue Harvest",
+      "type": "Underhive Outcasts",
+      "owner": "AaronRTS"
+    },
+    {
+      "id": "d6c3a548-03b3-4401-b66a-99d41edd8f53",
+      "name": "Moebian 6th",
+      "type": "Helot Chaos Cults",
+      "owner": "Rav"
+    },
+    {
+      "id": "1f88b464-0da3-474f-b21c-6438523ef001",
+      "name": "The Enforcers",
+      "type": "Palanite Enforcers",
+      "owner": "Wats85"
+    },
+    {
+      "id": "ad0e0336-0360-45b0-b326-119bdf656c93",
+      "name": "The Bulgarian Split",
+      "type": "Ironhead Squat Prospectors",
+      "owner": "NifNaf_787"
+    },
+    {
+      "id": "e99dcc6b-39b8-4054-9f8b-c11c552125fd",
+      "name": "Alpha 01 Jr.",
+      "type": "Palanite Enforcers",
+      "owner": "AaronRTS"
+    },
+    {
+      "id": "b83abed2-ed3e-44df-ad51-a1ad5c5b0a2f",
+      "name": "THE SPITE GIRLS",
+      "type": "House Goliath",
+      "owner": "Groot2515"
+    },
+    {
+      "id": "67be136f-26c2-4476-978f-5cd46d4b9394",
+      "name": "Blades of the Crown",
+      "type": "House Escher",
+      "owner": "Askbugsy"
+    },
+    {
+      "id": "26a8d1ca-2689-43af-adfd-fad6cdfeb306",
+      "name": "Spyer Hunting Party",
+      "type": "Spyre Hunting Party",
+      "owner": "Carter13"
+    },
+    {
+      "id": "51230387-8d54-4645-a24f-5264e8807b01",
+      "name": "Chasos hunters 2.0",
+      "type": "House Orlock",
+      "owner": "Viking12"
+    }
+  ],
+  "fighters": [
+    {
+      "id": "f78ccb51-8af7-4d77-909e-80426ef93494",
+      "name": "Vandoth the Fallen",
+      "type": "Vandoth the Fallen",
+      "subtypes": [
+        "Bounty Hunter"
+      ],
+      "cost": 300,
+      "xp": 5,
+      "kills": 3,
+      "status": "active",
+      "stats": {
+        "movement": 6,
+        "weapon_skill": 3,
+        "ballistic_skill": 2,
+        "strength": 4,
+        "toughness": 4,
+        "wounds": 3,
+        "initiative": 4,
+        "attacks": 3,
+        "leadership": 7,
+        "cool": 5,
+        "willpower": 6,
+        "intelligence": 7,
+        "save": null
+      },
+      "skills": [
+        "Crushing Blow",
+        "Hurl",
+        "Spring Up",
+        "Fearsome"
+      ],
+      "special_rules": [
+        "Bounty Hunter",
+        "Outlaw",
+        "Agent of Order"
+      ],
+      "wargear": [
+        "Carapace armour (heavy)",
+        "Respirator",
+        "Stimm-slug stash",
+        "Ablative overlay"
+      ],
+      "weapons": [
+        {
+          "name": "Fighting knife",
+          "profiles": [
+            {
+              "name": "Fighting knife",
+              "range_short": "-",
+              "range_long": "E",
+              "acc_short": "-",
+              "acc_long": "-",
+              "strength": "S",
+              "ap": "-1",
+              "damage": "1",
+              "ammo": "-",
+              "traits": "Backstab, Melee"
+            }
+          ]
+        },
+        {
+          "name": "Boltgun (Vandoth the Fallen)",
+          "profiles": [
+            {
+              "name": "Boltgun",
+              "range_short": "12\"",
+              "range_long": "24\"",
+              "acc_short": "+1",
+              "acc_long": "-",
+              "strength": "4",
+              "ap": "-1",
+              "damage": "2",
+              "ammo": "4+",
+              "traits": "Rapid Fire (1)"
+            }
+          ]
+        }
+      ],
+      "injuries": [],
+      "advancements": [
+        "Ballistic Skill",
+        "Movement"
+      ],
+      "gang": {
+        "id": "b1c77c53-40a8-4170-be74-adbe312ea941",
+        "name": "Blue Harvest",
+        "type": "Underhive Outcasts",
+        "owner": "AaronRTS"
+      }
+    },
+    {
+      "id": "03572f34-33b0-455f-bda8-bdaf511a4100",
+      "name": "Dutch",
+      "type": "Underhive Outcasts Champion",
+      "subtypes": [
+        "Champion"
+      ],
+      "cost": 275,
+      "xp": 4,
+      "kills": 1,
+      "status": "active",
+      "stats": {
+        "movement": 5,
+        "weapon_skill": 3,
+        "ballistic_skill": 3,
+        "strength": 3,
+        "toughness": 3,
+        "wounds": 2,
+        "initiative": 4,
+        "attacks": 1,
+        "leadership": 6,
+        "cool": 7,
+        "willpower": 8,
+        "intelligence": 8,
+        "save": null
+      },
+      "skills": [
+        "Trick Shot"
+      ],
+      "special_rules": [
+        "Gang Hierarchy (Champion)",
+        "Tools of the Trade",
+        "Group Activation (1)"
+      ],
+      "wargear": [
+        "Cameleoline cloak",
+        "Grapnel launcher"
+      ],
+      "weapons": [
+        {
+          "name": "Autocannon*",
+          "profiles": [
+            {
+              "name": "Autocannon*",
+              "range_short": "24\"",
+              "range_long": "48\"",
+              "acc_short": "-",
+              "acc_long": "-",
+              "strength": "7",
+              "ap": "-2",
+              "damage": "2",
+              "ammo": "4+",
+              "traits": "Knockback, Rapid Fire (1), Unwieldy"
+            }
+          ]
+        }
+      ],
+      "injuries": [],
+      "advancements": [
+        "Ballistic Skill"
+      ],
+      "gang": {
+        "id": "b1c77c53-40a8-4170-be74-adbe312ea941",
+        "name": "Blue Harvest",
+        "type": "Underhive Outcasts",
+        "owner": "AaronRTS"
+      }
+    },
+    {
+      "id": "57c7e7c0-4b7e-438f-add6-314b5fb7dfd7",
+      "name": "Quaid",
+      "type": "Underhive Outcasts Champion",
+      "subtypes": [
+        "Champion"
+      ],
+      "cost": 200,
+      "xp": 4,
+      "kills": 1,
+      "status": "active",
+      "stats": {
+        "movement": 5,
+        "weapon_skill": 3,
+        "ballistic_skill": 3,
+        "strength": 3,
+        "toughness": 3,
+        "wounds": 2,
+        "initiative": 4,
+        "attacks": 1,
+        "leadership": 6,
+        "cool": 7,
+        "willpower": 8,
+        "intelligence": 8,
+        "save": null
+      },
+      "skills": [
+        "Gunfighter"
+      ],
+      "special_rules": [
+        "Gang Hierarchy (Champion)",
+        "Tools of the Trade",
+        "Group Activation (1)"
+      ],
+      "wargear": [
+        "Mesh armour",
+        "Armoured undersuit"
+      ],
+      "weapons": [
+        {
+          "name": "Araneus-pattern plasma pistol",
+          "profiles": [
+            {
+              "name": "Araneus-pattern plasma pistol",
+              "range_short": "6\"",
+              "range_long": "12\"",
+              "acc_short": "+1",
+              "acc_long": "-",
+              "strength": "7",
+              "ap": "-2",
+              "damage": "3",
+              "ammo": "5+",
+              "traits": "Sidearm"
+            }
+          ]
+        },
+        {
+          "name": "Autopistol",
+          "profiles": [
+            {
+              "name": "Autopistol",
+              "range_short": "4\"",
+              "range_long": "12\"",
+              "acc_short": "+1",
+              "acc_long": "-",
+              "strength": "3",
+              "ap": "-",
+              "damage": "1",
+              "ammo": "4+",
+              "traits": "Rapid Fire (1), Sidearm"
+            }
+          ]
+        }
+      ],
+      "injuries": [],
+      "advancements": [
+        "Ballistic Skill"
+      ],
+      "gang": {
+        "id": "b1c77c53-40a8-4170-be74-adbe312ea941",
+        "name": "Blue Harvest",
+        "type": "Underhive Outcasts",
+        "owner": "AaronRTS"
+      }
+    },
+    {
+      "id": "73aad932-8870-4dda-98ef-4b495baf6615",
+      "name": "Harry Tasker",
+      "type": "Underhive Outcasts Hive Scum",
+      "subtypes": [
+        "Ganger"
+      ],
+      "cost": 45,
+      "xp": 5,
+      "kills": 0,
+      "status": "active",
+      "stats": {
+        "movement": 5,
+        "weapon_skill": 4,
+        "ballistic_skill": 4,
+        "strength": 3,
+        "toughness": 3,
+        "wounds": 1,
+        "initiative": 4,
+        "attacks": 1,
+        "leadership": 8,
+        "cool": 8,
+        "willpower": 8,
+        "intelligence": 8,
+        "save": null
+      },
+      "skills": [],
+      "special_rules": [
+        "Gang Fighter (Ganger)",
+        "Promotion (Specialist)"
+      ],
+      "wargear": [],
+      "weapons": [
+        {
+          "name": "Lasgun",
+          "profiles": [
+            {
+              "name": "Lasgun",
+              "range_short": "18\"",
+              "range_long": "24\"",
+              "acc_short": "+1",
+              "acc_long": "-",
+              "strength": "3",
+              "ap": "-",
+              "damage": "1",
+              "ammo": "2+",
+              "traits": "Plentiful"
+            }
+          ]
+        }
+      ],
+      "injuries": [],
+      "advancements": [],
+      "gang": {
+        "id": "b1c77c53-40a8-4170-be74-adbe312ea941",
+        "name": "Blue Harvest",
+        "type": "Underhive Outcasts",
+        "owner": "AaronRTS"
+      }
+    },
+    {
+      "id": "542d2321-761e-4ed4-92c9-575999c9f068",
+      "name": "Jack Slater",
+      "type": "Underhive Outcasts Hive Scum",
+      "subtypes": [
+        "Ganger"
+      ],
+      "cost": 45,
+      "xp": 4,
+      "kills": 0,
+      "status": "active",
+      "stats": {
+        "movement": 5,
+        "weapon_skill": 4,
+        "ballistic_skill": 4,
+        "strength": 3,
+        "toughness": 3,
+        "wounds": 1,
+        "initiative": 4,
+        "attacks": 1,
+        "leadership": 8,
+        "cool": 8,
+        "willpower": 8,
+        "intelligence": 8,
+        "save": null
+      },
+      "skills": [],
+      "special_rules": [
+        "Gang Fighter (Ganger)",
+        "Promotion (Specialist)"
+      ],
+      "wargear": [],
+      "weapons": [
+        {
+          "name": "Lasgun",
+          "profiles": [
+            {
+              "name": "Lasgun",
+              "range_short": "18\"",
+              "range_long": "24\"",
+              "acc_short": "+1",
+              "acc_long": "-",
+              "strength": "3",
+              "ap": "-",
+              "damage": "1",
+              "ammo": "2+",
+              "traits": "Plentiful"
+            }
+          ]
+        }
+      ],
+      "injuries": [],
+      "advancements": [],
+      "gang": {
+        "id": "b1c77c53-40a8-4170-be74-adbe312ea941",
+        "name": "Blue Harvest",
+        "type": "Underhive Outcasts",
+        "owner": "AaronRTS"
+      }
+    },
+    {
+      "id": "0ab552c2-1e77-41d6-8093-127a986b2ba5",
+      "name": "Kimble",
+      "type": "Underhive Outcasts Hive Scum",
+      "subtypes": [
+        "Specialist"
+      ],
+      "cost": 60,
+      "xp": 3,
+      "kills": 1,
+      "status": "active",
+      "stats": {
+        "movement": 5,
+        "weapon_skill": 4,
+        "ballistic_skill": 3,
+        "strength": 3,
+        "toughness": 3,
+        "wounds": 1,
+        "initiative": 4,
+        "attacks": 1,
+        "leadership": 8,
+        "cool": 8,
+        "willpower": 8,
+        "intelligence": 8,
+        "save": null
+      },
+      "skills": [],
+      "special_rules": [
+        "Gang Fighter (Ganger)",
+        "Promotion (Specialist)"
+      ],
+      "wargear": [],
+      "weapons": [
+        {
+          "name": "Reclaimed autogun",
+          "profiles": [
+            {
+              "name": "Reclaimed autogun",
+              "range_short": "8\"",
+              "range_long": "24\"",
+              "acc_short": "+1",
+              "acc_long": "-",
+              "strength": "3",
+              "ap": "-",
+              "damage": "1",
+              "ammo": "5+",
+              "traits": "Rapid Fire (1)"
+            }
+          ]
+        }
+      ],
+      "injuries": [],
+      "advancements": [
+        "Ballistic Skill"
+      ],
+      "gang": {
+        "id": "b1c77c53-40a8-4170-be74-adbe312ea941",
+        "name": "Blue Harvest",
+        "type": "Underhive Outcasts",
+        "owner": "AaronRTS"
+      }
+    },
+    {
+      "id": "324315c8-6650-4aef-9390-acd55337806d",
+      "name": "Ben Richards",
+      "type": "Underhive Outcasts Hive Scum",
+      "subtypes": [
+        "Ganger"
+      ],
+      "cost": 45,
+      "xp": 3,
+      "kills": 0,
+      "status": "active",
+      "stats": {
+        "movement": 5,
+        "weapon_skill": 4,
+        "ballistic_skill": 4,
+        "strength": 3,
+        "toughness": 3,
+        "wounds": 1,
+        "initiative": 4,
+        "attacks": 1,
+        "leadership": 8,
+        "cool": 8,
+        "willpower": 8,
+        "intelligence": 8,
+        "save": null
+      },
+      "skills": [],
+      "special_rules": [
+        "Gang Fighter (Ganger)",
+        "Promotion (Specialist)"
+      ],
+      "wargear": [],
+      "weapons": [
+        {
+          "name": "Lasgun",
+          "profiles": [
+            {
+              "name": "Lasgun",
+              "range_short": "18\"",
+              "range_long": "24\"",
+              "acc_short": "+1",
+              "acc_long": "-",
+              "strength": "3",
+              "ap": "-",
+              "damage": "1",
+              "ammo": "2+",
+              "traits": "Plentiful"
+            }
+          ]
+        }
+      ],
+      "injuries": [],
+      "advancements": [],
+      "gang": {
+        "id": "b1c77c53-40a8-4170-be74-adbe312ea941",
+        "name": "Blue Harvest",
+        "type": "Underhive Outcasts",
+        "owner": "AaronRTS"
+      }
+    },
+    {
+      "id": "334e7117-d706-4b26-894b-c57e75a2fc7f",
+      "name": "Kali-dont",
+      "type": "Underhive Outcasts Hive Scum",
+      "subtypes": [
+        "Ganger"
+      ],
+      "cost": 60,
+      "xp": 3,
+      "kills": 0,
+      "status": "active",
+      "stats": {
+        "movement": 5,
+        "weapon_skill": 4,
+        "ballistic_skill": 4,
+        "strength": 3,
+        "toughness": 3,
+        "wounds": 1,
+        "initiative": 4,
+        "attacks": 1,
+        "leadership": 8,
+        "cool": 8,
+        "willpower": 8,
+        "intelligence": 8,
+        "save": null
+      },
+      "skills": [],
+      "special_rules": [
+        "Gang Fighter (Ganger)",
+        "Promotion (Specialist)"
+      ],
+      "wargear": [
+        "Frenzon"
+      ],
+      "weapons": [
+        {
+          "name": "Chainsword",
+          "profiles": [
+            {
+              "name": "Chainsword",
+              "range_short": "-",
+              "range_long": "E",
+              "acc_short": "-",
+              "acc_long": "+1",
+              "strength": "S",
+              "ap": "-1",
+              "damage": "1",
+              "ammo": "-",
+              "traits": "Melee, Parry, Rending"
+            }
+          ]
+        },
+        {
+          "name": "Reclaimed autopistol",
+          "profiles": [
+            {
+              "name": "Reclaimed autopistol",
+              "range_short": "4\"",
+              "range_long": "12\"",
+              "acc_short": "+1",
+              "acc_long": "-",
+              "strength": "3",
+              "ap": "-",
+              "damage": "1",
+              "ammo": "5+",
+              "traits": "Rapid Fire (1), Sidearm"
+            }
+          ]
+        }
+      ],
+      "injuries": [],
+      "advancements": [],
+      "gang": {
+        "id": "b1c77c53-40a8-4170-be74-adbe312ea941",
+        "name": "Blue Harvest",
+        "type": "Underhive Outcasts",
+        "owner": "AaronRTS"
+      }
+    },
+    {
+      "id": "050e99f9-5856-484c-929b-25c82bfe42b3",
+      "name": "Kalidor",
+      "type": "Underhive Outcasts Hive Scum",
+      "subtypes": [
+        "Ganger"
+      ],
+      "cost": 30,
+      "xp": 4,
+      "kills": 0,
+      "status": "killed",
+      "stats": {
+        "movement": 5,
+        "weapon_skill": 4,
+        "ballistic_skill": 4,
+        "strength": 3,
+        "toughness": 3,
+        "wounds": 1,
+        "initiative": 4,
+        "attacks": 1,
+        "leadership": 8,
+        "cool": 8,
+        "willpower": 8,
+        "intelligence": 8,
+        "save": null
+      },
+      "skills": [],
+      "special_rules": [
+        "Gang Fighter (Ganger)",
+        "Promotion (Specialist)"
+      ],
+      "wargear": [],
+      "weapons": [],
+      "injuries": [],
+      "advancements": [],
+      "gang": {
+        "id": "b1c77c53-40a8-4170-be74-adbe312ea941",
+        "name": "Blue Harvest",
+        "type": "Underhive Outcasts",
+        "owner": "AaronRTS"
+      }
+    },
+    {
+      "id": "7e3ccd23-5aeb-4c75-a946-c7e6b038936a",
+      "name": "Kaminski",
+      "type": "Underhive Outcasts Hive Scum",
+      "subtypes": [
+        "Ganger"
+      ],
+      "cost": 30,
+      "xp": 0,
+      "kills": 0,
+      "status": "killed",
+      "stats": {
+        "movement": 5,
+        "weapon_skill": 4,
+        "ballistic_skill": 4,
+        "strength": 3,
+        "toughness": 3,
+        "wounds": 1,
+        "initiative": 4,
+        "attacks": 1,
+        "leadership": 8,
+        "cool": 8,
+        "willpower": 8,
+        "intelligence": 8,
+        "save": null
+      },
+      "skills": [],
+      "special_rules": [
+        "Gang Fighter (Ganger)",
+        "Promotion (Specialist)"
+      ],
+      "wargear": [],
+      "weapons": [],
+      "injuries": [],
+      "advancements": [],
+      "gang": {
+        "id": "b1c77c53-40a8-4170-be74-adbe312ea941",
+        "name": "Blue Harvest",
+        "type": "Underhive Outcasts",
+        "owner": "AaronRTS"
+      }
+    },
+    {
+      "id": "86fd2798-9ad3-4a7b-9c12-a6845c50a84d",
+      "name": "Rahwane",
+      "type": "Whisper Merchant",
+      "subtypes": [
+        "Hanger-on"
+      ],
+      "cost": 60,
+      "xp": 0,
+      "kills": 0,
+      "status": "active",
+      "stats": {
+        "movement": 5,
+        "weapon_skill": 5,
+        "ballistic_skill": 4,
+        "strength": 3,
+        "toughness": 3,
+        "wounds": 1,
+        "initiative": 4,
+        "attacks": 1,
+        "leadership": 9,
+        "cool": 7,
+        "willpower": 8,
+        "intelligence": 5,
+        "save": null
+      },
+      "skills": [
+        "Lie Low"
+      ],
+      "special_rules": [
+        "Useful Lies"
+      ],
+      "wargear": [],
+      "weapons": [],
+      "injuries": [],
+      "advancements": [],
+      "gang": {
+        "id": "b1c77c53-40a8-4170-be74-adbe312ea941",
+        "name": "Blue Harvest",
+        "type": "Underhive Outcasts",
+        "owner": "AaronRTS"
+      }
+    },
+    {
+      "id": "8da26591-c650-4db2-8823-190a226ee299",
+      "name": "Captain Wolfer, Moebian 6th Hero",
+      "type": "Cult Demagogue",
+      "subtypes": [
+        "Leader"
+      ],
+      "cost": 250,
+      "xp": 5,
+      "kills": 0,
+      "status": "active",
+      "stats": {
+        "movement": 5,
+        "weapon_skill": 3,
+        "ballistic_skill": 3,
+        "strength": 3,
+        "toughness": 3,
+        "wounds": 2,
+        "initiative": 3,
+        "attacks": 2,
+        "leadership": 6,
+        "cool": 5,
+        "willpower": 6,
+        "intelligence": 7,
+        "save": null
+      },
+      "skills": [
+        "Nerves of Steel"
+      ],
+      "special_rules": [
+        "Devotion",
+        "Inured to Insanity"
+      ],
+      "wargear": [
+        "Reflec shroud",
+        "Armoured undersuit"
+      ],
+      "weapons": [
+        {
+          "name": "Power sword",
+          "profiles": [
+            {
+              "name": "Power sword",
+              "range_short": "-",
+              "range_long": "E",
+              "acc_short": "-",
+              "acc_long": "-",
+              "strength": "S+1",
+              "ap": "-2",
+              "damage": "1",
+              "ammo": "-",
+              "traits": "Melee, Parry, Power"
+            }
+          ]
+        },
+        {
+          "name": "Bolt pistol",
+          "profiles": [
+            {
+              "name": "Bolt pistol",
+              "range_short": "6”",
+              "range_long": "12”",
+              "acc_short": "+1",
+              "acc_long": "-",
+              "strength": "4",
+              "ap": "-1",
+              "damage": "2",
+              "ammo": "6+",
+              "traits": "Sidearm"
+            }
+          ]
+        }
+      ],
+      "injuries": [],
+      "advancements": [],
+      "gang": {
+        "id": "d6c3a548-03b3-4401-b66a-99d41edd8f53",
+        "name": "Moebian 6th",
+        "type": "Helot Chaos Cults",
+        "owner": "Rav"
+      }
+    },
+    {
+      "id": "00bda7b3-1484-4f4f-8d06-0c056e2df359",
+      "name": "Witch Mathalda",
+      "type": "Cult Witch",
+      "subtypes": [
+        "Champion"
+      ],
+      "cost": 110,
+      "xp": 0,
+      "kills": 0,
+      "status": "active",
+      "stats": {
+        "movement": 5,
+        "weapon_skill": 5,
+        "ballistic_skill": 5,
+        "strength": 3,
+        "toughness": 3,
+        "wounds": 2,
+        "initiative": 4,
+        "attacks": 1,
+        "leadership": 8,
+        "cool": 7,
+        "willpower": 6,
+        "intelligence": 6,
+        "save": null
+      },
+      "skills": [
+        "Hallucinations",
+        "Non-sanctioned Psyker"
+      ],
+      "special_rules": [
+        "Witch",
+        "Inured to Insanity",
+        "Non-sanctioned Psyker"
+      ],
+      "wargear": [
+        "Armoured undersuit",
+        "Mesh armour"
+      ],
+      "weapons": [],
+      "injuries": [],
+      "advancements": [],
+      "gang": {
+        "id": "d6c3a548-03b3-4401-b66a-99d41edd8f53",
+        "name": "Moebian 6th",
+        "type": "Helot Chaos Cults",
+        "owner": "Rav"
+      }
+    },
+    {
+      "id": "11a523ba-689e-4922-93ce-062db36eff54",
+      "name": "Varek Mordane, Heavy Gunner",
+      "type": "Helot Cultist",
+      "subtypes": [
+        "Specialist"
+      ],
+      "cost": 275,
+      "xp": 5,
+      "kills": 0,
+      "status": "active",
+      "stats": {
+        "movement": 5,
+        "weapon_skill": 4,
+        "ballistic_skill": 4,
+        "strength": 3,
+        "toughness": 3,
+        "wounds": 1,
+        "initiative": 3,
+        "attacks": 1,
+        "leadership": 9,
+        "cool": 7,
+        "willpower": 7,
+        "intelligence": 8,
+        "save": null
+      },
+      "skills": [],
+      "special_rules": [
+        "Inured to Insanity"
+      ],
+      "wargear": [
+        "Mesh armour",
+        "Suspensors"
+      ],
+      "weapons": [
+        {
+          "name": "Heavy stubber*",
+          "profiles": [
+            {
+              "name": "Heavy stubber*",
+              "range_short": "20\"",
+              "range_long": "40\"",
+              "acc_short": "-",
+              "acc_long": "-1",
+              "strength": "4",
+              "ap": "-1",
+              "damage": "1",
+              "ammo": "4+",
+              "traits": "Rapid Fire (2), Unwieldy"
+            }
+          ]
+        }
+      ],
+      "injuries": [],
+      "advancements": [],
+      "gang": {
+        "id": "d6c3a548-03b3-4401-b66a-99d41edd8f53",
+        "name": "Moebian 6th",
+        "type": "Helot Chaos Cults",
+        "owner": "Rav"
+      }
+    },
+    {
+      "id": "7eb78db3-5ff2-407b-9c58-468b276ddc34",
+      "name": "Omen & Walec Barclay, LasCan Crew",
+      "type": "Helot Cultist",
+      "subtypes": [
+        "Specialist"
+      ],
+      "cost": 285,
+      "xp": 5,
+      "kills": 0,
+      "status": "active",
+      "stats": {
+        "movement": 5,
+        "weapon_skill": 4,
+        "ballistic_skill": 4,
+        "strength": 3,
+        "toughness": 3,
+        "wounds": 1,
+        "initiative": 3,
+        "attacks": 1,
+        "leadership": 9,
+        "cool": 7,
+        "willpower": 7,
+        "intelligence": 8,
+        "save": null
+      },
+      "skills": [],
+      "special_rules": [
+        "Inured to Insanity"
+      ],
+      "wargear": [
+        "Mono-sight†",
+        "Suspensors"
+      ],
+      "weapons": [
+        {
+          "name": "Lascannon*",
+          "profiles": [
+            {
+              "name": "Lascannon*",
+              "range_short": "24\"",
+              "range_long": "48\"",
+              "acc_short": "-",
+              "acc_long": "+1",
+              "strength": "10",
+              "ap": "-3",
+              "damage": "3",
+              "ammo": "4+",
+              "traits": "Knockback, Unwieldy"
+            }
+          ]
+        }
+      ],
+      "injuries": [],
+      "advancements": [],
+      "gang": {
+        "id": "d6c3a548-03b3-4401-b66a-99d41edd8f53",
+        "name": "Moebian 6th",
+        "type": "Helot Chaos Cults",
+        "owner": "Rav"
+      }
+    },
+    {
+      "id": "337ba8ab-e746-44c3-883b-f459f6585fe8",
+      "name": "Big Pell, Chaos Ogryn",
+      "type": "Helot Cultist",
+      "subtypes": [
+        "Brute"
+      ],
+      "cost": 135,
+      "xp": 0,
+      "kills": 1,
+      "status": "active",
+      "stats": {
+        "movement": 5,
+        "weapon_skill": 4,
+        "ballistic_skill": 4,
+        "strength": 3,
+        "toughness": 4,
+        "wounds": 1,
+        "initiative": 3,
+        "attacks": 1,
+        "leadership": 9,
+        "cool": 7,
+        "willpower": 7,
+        "intelligence": 8,
+        "save": null
+      },
+      "skills": [],
+      "special_rules": [],
+      "wargear": [
+        "Ceramite shield",
+        "Mesh armour"
+      ],
+      "weapons": [
+        {
+          "name": "Heavy club",
+          "profiles": [
+            {
+              "name": "Heavy club",
+              "range_short": "-",
+              "range_long": "E",
+              "acc_short": "-",
+              "acc_long": "-",
+              "strength": "S",
+              "ap": "-",
+              "damage": "2",
+              "ammo": "-",
+              "traits": "Concussion, Melee"
+            }
+          ]
+        }
+      ],
+      "injuries": [],
+      "advancements": [
+        "Toughness"
+      ],
+      "gang": {
+        "id": "d6c3a548-03b3-4401-b66a-99d41edd8f53",
+        "name": "Moebian 6th",
+        "type": "Helot Chaos Cults",
+        "owner": "Rav"
+      }
+    },
+    {
+      "id": "5746dee5-47d7-48e5-900f-c558ea1d658c",
+      "name": "Kellan Voss, Trooper 1",
+      "type": "Helot Cultist",
+      "subtypes": [
+        "Ganger"
+      ],
+      "cost": 65,
+      "xp": 4,
+      "kills": 0,
+      "status": "active",
+      "stats": {
+        "movement": 5,
+        "weapon_skill": 4,
+        "ballistic_skill": 4,
+        "strength": 3,
+        "toughness": 3,
+        "wounds": 1,
+        "initiative": 3,
+        "attacks": 1,
+        "leadership": 9,
+        "cool": 7,
+        "willpower": 7,
+        "intelligence": 8,
+        "save": null
+      },
+      "skills": [],
+      "special_rules": [],
+      "wargear": [],
+      "weapons": [
+        {
+          "name": "Lasgun",
+          "profiles": [
+            {
+              "name": "Lasgun",
+              "range_short": "18\"",
+              "range_long": "24\"",
+              "acc_short": "+1",
+              "acc_long": "-",
+              "strength": "3",
+              "ap": "-",
+              "damage": "1",
+              "ammo": "2+",
+              "traits": "Plentiful"
+            }
+          ]
+        },
+        {
+          "name": "Fighting knife",
+          "profiles": [
+            {
+              "name": "Fighting knife",
+              "range_short": "-",
+              "range_long": "E",
+              "acc_short": "-",
+              "acc_long": "-",
+              "strength": "S",
+              "ap": "-1",
+              "damage": "1",
+              "ammo": "-",
+              "traits": "Backstab, Melee"
+            }
+          ]
+        }
+      ],
+      "injuries": [],
+      "advancements": [],
+      "gang": {
+        "id": "d6c3a548-03b3-4401-b66a-99d41edd8f53",
+        "name": "Moebian 6th",
+        "type": "Helot Chaos Cults",
+        "owner": "Rav"
+      }
+    },
+    {
+      "id": "51d6b7b6-b9e7-4e52-81dc-0749b9c18ba4",
+      "name": "Drevan Kord, Trooper 2",
+      "type": "Helot Cultist",
+      "subtypes": [
+        "Ganger"
+      ],
+      "cost": 65,
+      "xp": 4,
+      "kills": 0,
+      "status": "active",
+      "stats": {
+        "movement": 5,
+        "weapon_skill": 4,
+        "ballistic_skill": 4,
+        "strength": 3,
+        "toughness": 3,
+        "wounds": 1,
+        "initiative": 3,
+        "attacks": 1,
+        "leadership": 9,
+        "cool": 7,
+        "willpower": 7,
+        "intelligence": 8,
+        "save": null
+      },
+      "skills": [],
+      "special_rules": [],
+      "wargear": [],
+      "weapons": [
+        {
+          "name": "Lasgun",
+          "profiles": [
+            {
+              "name": "Lasgun",
+              "range_short": "18\"",
+              "range_long": "24\"",
+              "acc_short": "+1",
+              "acc_long": "-",
+              "strength": "3",
+              "ap": "-",
+              "damage": "1",
+              "ammo": "2+",
+              "traits": "Plentiful"
+            }
+          ]
+        },
+        {
+          "name": "Fighting knife",
+          "profiles": [
+            {
+              "name": "Fighting knife",
+              "range_short": "-",
+              "range_long": "E",
+              "acc_short": "-",
+              "acc_long": "-",
+              "strength": "S",
+              "ap": "-1",
+              "damage": "1",
+              "ammo": "-",
+              "traits": "Backstab, Melee"
+            }
+          ]
+        }
+      ],
+      "injuries": [],
+      "advancements": [],
+      "gang": {
+        "id": "d6c3a548-03b3-4401-b66a-99d41edd8f53",
+        "name": "Moebian 6th",
+        "type": "Helot Chaos Cults",
+        "owner": "Rav"
+      }
+    },
+    {
+      "id": "ef35347e-424e-453f-bfb1-944fcf41f9de",
+      "name": "Lucan Harrow, Trooper 3",
+      "type": "Helot Cultist",
+      "subtypes": [
+        "Ganger"
+      ],
+      "cost": 65,
+      "xp": 7,
+      "kills": 1,
+      "status": "active",
+      "stats": {
+        "movement": 5,
+        "weapon_skill": 4,
+        "ballistic_skill": 4,
+        "strength": 3,
+        "toughness": 3,
+        "wounds": 1,
+        "initiative": 3,
+        "attacks": 1,
+        "leadership": 9,
+        "cool": 7,
+        "willpower": 7,
+        "intelligence": 8,
+        "save": null
+      },
+      "skills": [],
+      "special_rules": [],
+      "wargear": [],
+      "weapons": [
+        {
+          "name": "Fighting knife",
+          "profiles": [
+            {
+              "name": "Fighting knife",
+              "range_short": "-",
+              "range_long": "E",
+              "acc_short": "-",
+              "acc_long": "-",
+              "strength": "S",
+              "ap": "-1",
+              "damage": "1",
+              "ammo": "-",
+              "traits": "Backstab, Melee"
+            }
+          ]
+        },
+        {
+          "name": "Lasgun",
+          "profiles": [
+            {
+              "name": "Lasgun",
+              "range_short": "18\"",
+              "range_long": "24\"",
+              "acc_short": "+1",
+              "acc_long": "-",
+              "strength": "3",
+              "ap": "-",
+              "damage": "1",
+              "ammo": "2+",
+              "traits": "Plentiful"
+            }
+          ]
+        }
+      ],
+      "injuries": [],
+      "advancements": [],
+      "gang": {
+        "id": "d6c3a548-03b3-4401-b66a-99d41edd8f53",
+        "name": "Moebian 6th",
+        "type": "Helot Chaos Cults",
+        "owner": "Rav"
+      }
+    },
+    {
+      "id": "92d5d671-ddf6-49c8-aa83-13dc7213e7cb",
+      "name": "Merek Thane, Trooper 4",
+      "type": "Helot Cultist",
+      "subtypes": [
+        "Ganger"
+      ],
+      "cost": 65,
+      "xp": 9,
+      "kills": 2,
+      "status": "active",
+      "stats": {
+        "movement": 5,
+        "weapon_skill": 4,
+        "ballistic_skill": 4,
+        "strength": 3,
+        "toughness": 3,
+        "wounds": 1,
+        "initiative": 3,
+        "attacks": 1,
+        "leadership": 9,
+        "cool": 7,
+        "willpower": 7,
+        "intelligence": 8,
+        "save": null
+      },
+      "skills": [],
+      "special_rules": [],
+      "wargear": [],
+      "weapons": [
+        {
+          "name": "Fighting knife",
+          "profiles": [
+            {
+              "name": "Fighting knife",
+              "range_short": "-",
+              "range_long": "E",
+              "acc_short": "-",
+              "acc_long": "-",
+              "strength": "S",
+              "ap": "-1",
+              "damage": "1",
+              "ammo": "-",
+              "traits": "Backstab, Melee"
+            }
+          ]
+        },
+        {
+          "name": "Lasgun",
+          "profiles": [
+            {
+              "name": "Lasgun",
+              "range_short": "18\"",
+              "range_long": "24\"",
+              "acc_short": "+1",
+              "acc_long": "-",
+              "strength": "3",
+              "ap": "-",
+              "damage": "1",
+              "ammo": "2+",
+              "traits": "Plentiful"
+            }
+          ]
+        }
+      ],
+      "injuries": [],
+      "advancements": [],
+      "gang": {
+        "id": "d6c3a548-03b3-4401-b66a-99d41edd8f53",
+        "name": "Moebian 6th",
+        "type": "Helot Chaos Cults",
+        "owner": "Rav"
+      }
+    },
+    {
+      "id": "c00f81fe-55d4-4e52-9a75-18c788b1ab77",
+      "name": "Silas Dravik, Trooper 5",
+      "type": "Helot Cultist",
+      "subtypes": [
+        "Ganger"
+      ],
+      "cost": 65,
+      "xp": 5,
+      "kills": 0,
+      "status": "active",
+      "stats": {
+        "movement": 5,
+        "weapon_skill": 4,
+        "ballistic_skill": 4,
+        "strength": 3,
+        "toughness": 3,
+        "wounds": 1,
+        "initiative": 3,
+        "attacks": 1,
+        "leadership": 9,
+        "cool": 7,
+        "willpower": 7,
+        "intelligence": 8,
+        "save": null
+      },
+      "skills": [],
+      "special_rules": [],
+      "wargear": [],
+      "weapons": [
+        {
+          "name": "Fighting knife",
+          "profiles": [
+            {
+              "name": "Fighting knife",
+              "range_short": "-",
+              "range_long": "E",
+              "acc_short": "-",
+              "acc_long": "-",
+              "strength": "S",
+              "ap": "-1",
+              "damage": "1",
+              "ammo": "-",
+              "traits": "Backstab, Melee"
+            }
+          ]
+        },
+        {
+          "name": "Lasgun",
+          "profiles": [
+            {
+              "name": "Lasgun",
+              "range_short": "18\"",
+              "range_long": "24\"",
+              "acc_short": "+1",
+              "acc_long": "-",
+              "strength": "3",
+              "ap": "-",
+              "damage": "1",
+              "ammo": "2+",
+              "traits": "Plentiful"
+            }
+          ]
+        }
+      ],
+      "injuries": [],
+      "advancements": [],
+      "gang": {
+        "id": "d6c3a548-03b3-4401-b66a-99d41edd8f53",
+        "name": "Moebian 6th",
+        "type": "Helot Chaos Cults",
+        "owner": "Rav"
+      }
+    },
+    {
+      "id": "13aa3f31-ac22-4c85-b03d-9c2f358d4d2f",
+      "name": "Oren Malvek, Trooper 6",
+      "type": "Helot Cultist",
+      "subtypes": [
+        "Ganger"
+      ],
+      "cost": 65,
+      "xp": 4,
+      "kills": 0,
+      "status": "active",
+      "stats": {
+        "movement": 5,
+        "weapon_skill": 4,
+        "ballistic_skill": 4,
+        "strength": 3,
+        "toughness": 3,
+        "wounds": 1,
+        "initiative": 3,
+        "attacks": 1,
+        "leadership": 9,
+        "cool": 7,
+        "willpower": 7,
+        "intelligence": 8,
+        "save": null
+      },
+      "skills": [],
+      "special_rules": [],
+      "wargear": [],
+      "weapons": [
+        {
+          "name": "Fighting knife",
+          "profiles": [
+            {
+              "name": "Fighting knife",
+              "range_short": "-",
+              "range_long": "E",
+              "acc_short": "-",
+              "acc_long": "-",
+              "strength": "S",
+              "ap": "-1",
+              "damage": "1",
+              "ammo": "-",
+              "traits": "Backstab, Melee"
+            }
+          ]
+        },
+        {
+          "name": "Lasgun",
+          "profiles": [
+            {
+              "name": "Lasgun",
+              "range_short": "18\"",
+              "range_long": "24\"",
+              "acc_short": "+1",
+              "acc_long": "-",
+              "strength": "3",
+              "ap": "-",
+              "damage": "1",
+              "ammo": "2+",
+              "traits": "Plentiful"
+            }
+          ]
+        }
+      ],
+      "injuries": [],
+      "advancements": [],
+      "gang": {
+        "id": "d6c3a548-03b3-4401-b66a-99d41edd8f53",
+        "name": "Moebian 6th",
+        "type": "Helot Chaos Cults",
+        "owner": "Rav"
+      }
+    },
+    {
+      "id": "f2aa6d14-1b66-489a-bea9-9e7d8b18b674",
+      "name": "W-85",
+      "type": "Captain",
+      "subtypes": [
+        "Leader"
+      ],
+      "cost": 245,
+      "xp": 2,
+      "kills": 1,
+      "status": "active",
+      "stats": {
+        "movement": 5,
+        "weapon_skill": 3,
+        "ballistic_skill": 2,
+        "strength": 3,
+        "toughness": 3,
+        "wounds": 3,
+        "initiative": 3,
+        "attacks": 2,
+        "leadership": 4,
+        "cool": 6,
+        "willpower": 5,
+        "intelligence": 6,
+        "save": null
+      },
+      "skills": [
+        "Got Your Six"
+      ],
+      "special_rules": [
+        "Gang Leader",
+        "Gang Hierarchy (Leader)",
+        "Tools of the Trade",
+        "Group Activation (2)"
+      ],
+      "wargear": [
+        "Magnacles",
+        "Armoured undersuit",
+        "Hardened flak armour"
+      ],
+      "weapons": [
+        {
+          "name": "Enforcer boltgun",
+          "profiles": [
+            {
+              "name": "Enforcer boltgun",
+              "range_short": "12\"",
+              "range_long": "24\"",
+              "acc_short": "+1",
+              "acc_long": "-",
+              "strength": "4",
+              "ap": "-1",
+              "damage": "2",
+              "ammo": "4+",
+              "traits": "Rapid Fire (1)"
+            }
+          ]
+        }
+      ],
+      "injuries": [],
+      "advancements": [
+        "Ballistic Skill"
+      ],
+      "gang": {
+        "id": "1f88b464-0da3-474f-b21c-6438523ef001",
+        "name": "The Enforcers",
+        "type": "Palanite Enforcers",
+        "owner": "Wats85"
+      }
+    },
+    {
+      "id": "4b8ac56a-5310-4bb2-9edb-b29686293759",
+      "name": "Sgt. Sledge",
+      "type": "Subjugator Sergeant",
+      "subtypes": [
+        "Champion"
+      ],
+      "cost": 250,
+      "xp": 1,
+      "kills": 1,
+      "status": "active",
+      "stats": {
+        "movement": 5,
+        "weapon_skill": 2,
+        "ballistic_skill": 4,
+        "strength": 3,
+        "toughness": 3,
+        "wounds": 2,
+        "initiative": 4,
+        "attacks": 2,
+        "leadership": 5,
+        "cool": 6,
+        "willpower": 6,
+        "intelligence": 7,
+        "save": null
+      },
+      "skills": [
+        "Threat Response"
+      ],
+      "special_rules": [
+        "Gang Hierarchy (Champion)",
+        "Tools of the Trade",
+        "Group Activation (1)"
+      ],
+      "wargear": [
+        "Armoured undersuit",
+        "Magnacles",
+        "Hardened layered flak armour"
+      ],
+      "weapons": [
+        {
+          "name": "Vigilance pattern assault shield",
+          "profiles": [
+            {
+              "name": "Vigilance pattern assault shield",
+              "range_short": "-",
+              "range_long": "E",
+              "acc_short": "-",
+              "acc_long": "-",
+              "strength": "S",
+              "ap": "-",
+              "damage": "1",
+              "ammo": "-",
+              "traits": "Assault Shield, Knockback, Melee"
+            }
+          ]
+        },
+        {
+          "name": "Stub gun",
+          "profiles": [
+            {
+              "name": "Stub gun",
+              "range_short": "6\"",
+              "range_long": "12\"",
+              "acc_short": "+2",
+              "acc_long": "-",
+              "strength": "3",
+              "ap": "-",
+              "damage": "1",
+              "ammo": "4+",
+              "traits": "Plentiful, Sidearm"
+            }
+          ]
+        },
+        {
+          "name": "Power maul",
+          "profiles": [
+            {
+              "name": "Power maul",
+              "range_short": "-",
+              "range_long": "E",
+              "acc_short": "-",
+              "acc_long": "-",
+              "strength": "S+2",
+              "ap": "-1",
+              "damage": "1",
+              "ammo": "-",
+              "traits": "Melee, Power"
+            }
+          ]
+        }
+      ],
+      "injuries": [],
+      "advancements": [
+        "Weapon Skill"
+      ],
+      "gang": {
+        "id": "1f88b464-0da3-474f-b21c-6438523ef001",
+        "name": "The Enforcers",
+        "type": "Palanite Enforcers",
+        "owner": "Wats85"
+      }
+    },
+    {
+      "id": "49bcbbfe-2bc1-42ef-af95-0db2b1aff1ce",
+      "name": "Sgt. S-08",
+      "type": "Sergeant",
+      "subtypes": [
+        "Champion"
+      ],
+      "cost": 190,
+      "xp": 5,
+      "kills": 0,
+      "status": "active",
+      "stats": {
+        "movement": 5,
+        "weapon_skill": 4,
+        "ballistic_skill": 3,
+        "strength": 3,
+        "toughness": 3,
+        "wounds": 2,
+        "initiative": 3,
+        "attacks": 1,
+        "leadership": 5,
+        "cool": 6,
+        "willpower": 6,
+        "intelligence": 7,
+        "save": null
+      },
+      "skills": [
+        "Fast Shot"
+      ],
+      "special_rules": [
+        "Gang Hierarchy (Champion)",
+        "Tools of the Trade",
+        "Group Activation (1)"
+      ],
+      "wargear": [
+        "Magnacles",
+        "Infra-sight†",
+        "Flak armour",
+        "Armoured undersuit"
+      ],
+      "weapons": [
+        {
+          "name": "Sniper rifle",
+          "profiles": [
+            {
+              "name": "Sniper rifle",
+              "range_short": "24\"",
+              "range_long": "48\"",
+              "acc_short": "-",
+              "acc_long": "+1",
+              "strength": "4",
+              "ap": "-1",
+              "damage": "1",
+              "ammo": "4+",
+              "traits": "Knockback, Rending"
+            }
+          ]
+        }
+      ],
+      "injuries": [],
+      "advancements": [],
+      "gang": {
+        "id": "1f88b464-0da3-474f-b21c-6438523ef001",
+        "name": "The Enforcers",
+        "type": "Palanite Enforcers",
+        "owner": "Wats85"
+      }
+    },
+    {
+      "id": "a11f2549-44e1-4f3d-9b34-3859c3beac9a",
+      "name": "G-05",
+      "type": "Subjugator Patrolman",
+      "subtypes": [
+        "Specialist"
+      ],
+      "cost": 190,
+      "xp": 0,
+      "kills": 0,
+      "status": "active",
+      "stats": {
+        "movement": 5,
+        "weapon_skill": 4,
+        "ballistic_skill": 3,
+        "strength": 3,
+        "toughness": 3,
+        "wounds": 1,
+        "initiative": 4,
+        "attacks": 2,
+        "leadership": 7,
+        "cool": 7,
+        "willpower": 7,
+        "intelligence": 7,
+        "save": null
+      },
+      "skills": [],
+      "special_rules": [
+        "Gang Fighter (Ganger)",
+        "Promotion (Palanite Enforcer Subjugator Specialist)"
+      ],
+      "wargear": [
+        "Magnacles",
+        "Layered flak armour"
+      ],
+      "weapons": [
+        {
+          "name": "Subjugation pattern grenade launcher",
+          "profiles": [
+            {
+              "name": "Subjugation pattern grenade launcher",
+              "range_short": "",
+              "range_long": "",
+              "acc_short": "",
+              "acc_long": "",
+              "strength": "",
+              "ap": "",
+              "damage": "",
+              "ammo": "",
+              "traits": ""
+            },
+            {
+              "name": "- frag grenades",
+              "range_short": "6\"",
+              "range_long": "24\"",
+              "acc_short": "-1",
+              "acc_long": "-",
+              "strength": "3",
+              "ap": "-",
+              "damage": "1",
+              "ammo": "6+",
+              "traits": "Blast (3\"), Knockback"
+            },
+            {
+              "name": "- stun grenades",
+              "range_short": "6\"",
+              "range_long": "24\"",
+              "acc_short": "-",
+              "acc_long": "-",
+              "strength": "2",
+              "ap": "-1",
+              "damage": "1",
+              "ammo": "4+",
+              "traits": "Concussion"
+            }
+          ]
+        },
+        {
+          "name": "Vigilance pattern assault shield",
+          "profiles": [
+            {
+              "name": "Vigilance pattern assault shield",
+              "range_short": "-",
+              "range_long": "E",
+              "acc_short": "-",
+              "acc_long": "-",
+              "strength": "S",
+              "ap": "-",
+              "damage": "1",
+              "ammo": "-",
+              "traits": "Assault Shield, Knockback, Melee"
+            }
+          ]
+        },
+        {
+          "name": "Stub gun",
+          "profiles": [
+            {
+              "name": "Stub gun",
+              "range_short": "6\"",
+              "range_long": "12\"",
+              "acc_short": "+2",
+              "acc_long": "-",
+              "strength": "3",
+              "ap": "-",
+              "damage": "1",
+              "ammo": "4+",
+              "traits": "Plentiful, Sidearm"
+            }
+          ]
+        }
+      ],
+      "injuries": [],
+      "advancements": [
+        "Ballistic Skill"
+      ],
+      "gang": {
+        "id": "1f88b464-0da3-474f-b21c-6438523ef001",
+        "name": "The Enforcers",
+        "type": "Palanite Enforcers",
+        "owner": "Wats85"
+      }
+    },
+    {
+      "id": "429068d0-346f-46f4-9ff2-ba0631042c0a",
+      "name": "A-24",
+      "type": "Patrolman",
+      "subtypes": [
+        "Ganger"
+      ],
+      "cost": 95,
+      "xp": 4,
+      "kills": 0,
+      "status": "active",
+      "stats": {
+        "movement": 5,
+        "weapon_skill": 5,
+        "ballistic_skill": 4,
+        "strength": 3,
+        "toughness": 3,
+        "wounds": 1,
+        "initiative": 3,
+        "attacks": 1,
+        "leadership": 7,
+        "cool": 7,
+        "willpower": 7,
+        "intelligence": 7,
+        "save": null
+      },
+      "skills": [],
+      "special_rules": [
+        "Gang Fighter (Ganger)",
+        "Promotion (Palanite Enforcer Specialist)"
+      ],
+      "wargear": [
+        "Magnacles"
+      ],
+      "weapons": [
+        {
+          "name": "Enforcer boltgun",
+          "profiles": [
+            {
+              "name": "Enforcer boltgun",
+              "range_short": "12\"",
+              "range_long": "24\"",
+              "acc_short": "+1",
+              "acc_long": "-",
+              "strength": "4",
+              "ap": "-1",
+              "damage": "2",
+              "ammo": "4+",
+              "traits": "Rapid Fire (1)"
+            }
+          ]
+        }
+      ],
+      "injuries": [
+        "Hand Injury"
+      ],
+      "advancements": [],
+      "gang": {
+        "id": "1f88b464-0da3-474f-b21c-6438523ef001",
+        "name": "The Enforcers",
+        "type": "Palanite Enforcers",
+        "owner": "Wats85"
+      }
+    },
+    {
+      "id": "a852d4b5-4f91-49a2-a437-4095af6d147f",
+      "name": "K-01",
+      "type": "Subjugator Patrolman",
+      "subtypes": [
+        "Ganger"
+      ],
+      "cost": 155,
+      "xp": 3,
+      "kills": 0,
+      "status": "active",
+      "stats": {
+        "movement": 5,
+        "weapon_skill": 4,
+        "ballistic_skill": 4,
+        "strength": 3,
+        "toughness": 3,
+        "wounds": 1,
+        "initiative": 4,
+        "attacks": 2,
+        "leadership": 7,
+        "cool": 7,
+        "willpower": 7,
+        "intelligence": 7,
+        "save": null
+      },
+      "skills": [],
+      "special_rules": [
+        "Gang Fighter (Ganger)",
+        "Promotion (Palanite Enforcer Subjugator Specialist)"
+      ],
+      "wargear": [
+        "Layered flak armour",
+        "Magnacles"
+      ],
+      "weapons": [
+        {
+          "name": "Smoke grenades",
+          "profiles": [
+            {
+              "name": "Smoke grenades",
+              "range_short": "-",
+              "range_long": "Sx3",
+              "acc_short": "-",
+              "acc_long": "-",
+              "strength": "-",
+              "ap": "-",
+              "damage": "-",
+              "ammo": "4+",
+              "traits": "Blast (*), Grenade, Smoke"
+            }
+          ]
+        },
+        {
+          "name": "Vigilance pattern assault shield",
+          "profiles": [
+            {
+              "name": "Vigilance pattern assault shield",
+              "range_short": "-",
+              "range_long": "E",
+              "acc_short": "-",
+              "acc_long": "-",
+              "strength": "S",
+              "ap": "-",
+              "damage": "1",
+              "ammo": "-",
+              "traits": "Assault Shield, Knockback, Melee"
+            }
+          ]
+        },
+        {
+          "name": "Power knife",
+          "profiles": [
+            {
+              "name": "Power knife",
+              "range_short": "-",
+              "range_long": "E",
+              "acc_short": "-",
+              "acc_long": "-",
+              "strength": "S+1",
+              "ap": "-2",
+              "damage": "1",
+              "ammo": "-",
+              "traits": "Backstab, Melee, Power"
+            }
+          ]
+        }
+      ],
+      "injuries": [],
+      "advancements": [],
+      "gang": {
+        "id": "1f88b464-0da3-474f-b21c-6438523ef001",
+        "name": "The Enforcers",
+        "type": "Palanite Enforcers",
+        "owner": "Wats85"
+      }
+    },
+    {
+      "id": "27e7b64d-0a22-4cf1-9a2c-d85482ffb7eb",
+      "name": "Bell",
+      "type": "Patrolman",
+      "subtypes": [
+        "Ganger"
+      ],
+      "cost": 95,
+      "xp": 0,
+      "kills": 0,
+      "status": "active",
+      "stats": {
+        "movement": 5,
+        "weapon_skill": 4,
+        "ballistic_skill": 4,
+        "strength": 3,
+        "toughness": 3,
+        "wounds": 1,
+        "initiative": 3,
+        "attacks": 1,
+        "leadership": 7,
+        "cool": 7,
+        "willpower": 7,
+        "intelligence": 7,
+        "save": null
+      },
+      "skills": [],
+      "special_rules": [
+        "Gang Fighter (Ganger)",
+        "Promotion (Palanite Enforcer Specialist)"
+      ],
+      "wargear": [
+        "Magnacles"
+      ],
+      "weapons": [
+        {
+          "name": "Enforcer boltgun",
+          "profiles": [
+            {
+              "name": "Enforcer boltgun",
+              "range_short": "12\"",
+              "range_long": "24\"",
+              "acc_short": "+1",
+              "acc_long": "-",
+              "strength": "4",
+              "ap": "-1",
+              "damage": "2",
+              "ammo": "4+",
+              "traits": "Rapid Fire (1)"
+            }
+          ]
+        }
+      ],
+      "injuries": [],
+      "advancements": [],
+      "gang": {
+        "id": "1f88b464-0da3-474f-b21c-6438523ef001",
+        "name": "The Enforcers",
+        "type": "Palanite Enforcers",
+        "owner": "Wats85"
+      }
+    },
+    {
+      "id": "d336af2e-7559-4175-854e-56114fb70d15",
+      "name": "MC Hammer",
+      "type": "Charter Master",
+      "subtypes": [
+        "Leader"
+      ],
+      "cost": 260,
+      "xp": 7,
+      "kills": 1,
+      "status": "active",
+      "stats": {
+        "movement": 4,
+        "weapon_skill": 3,
+        "ballistic_skill": 3,
+        "strength": 3,
+        "toughness": 4,
+        "wounds": 3,
+        "initiative": 5,
+        "attacks": 2,
+        "leadership": 5,
+        "cool": 5,
+        "willpower": 5,
+        "intelligence": 6,
+        "save": null
+      },
+      "skills": [
+        "Crushing Blow"
+      ],
+      "special_rules": [
+        "Gang Leader",
+        "Gang Hierarchy (Leader)",
+        "Tools of the Trade",
+        "Group Activation (2)"
+      ],
+      "wargear": [
+        "Mesh armour",
+        "Grapnel launcher"
+      ],
+      "weapons": [
+        {
+          "name": "Power hammer",
+          "profiles": [
+            {
+              "name": "Power hammer",
+              "range_short": "-",
+              "range_long": "E",
+              "acc_short": "-",
+              "acc_long": "-",
+              "strength": "S+1",
+              "ap": "-1",
+              "damage": "2",
+              "ammo": "-",
+              "traits": "Melee, Power"
+            }
+          ]
+        },
+        {
+          "name": "Ironhead power fist",
+          "profiles": [
+            {
+              "name": "Ironhead power fist",
+              "range_short": "-",
+              "range_long": "E",
+              "acc_short": "-",
+              "acc_long": "-",
+              "strength": "S+2",
+              "ap": "-2",
+              "damage": "2",
+              "ammo": "-",
+              "traits": "Melee, Power, Pulverise"
+            }
+          ]
+        }
+      ],
+      "injuries": [],
+      "advancements": [],
+      "gang": {
+        "id": "ad0e0336-0360-45b0-b326-119bdf656c93",
+        "name": "The Bulgarian Split",
+        "type": "Ironhead Squat Prospectors",
+        "owner": "NifNaf_787"
+      }
+    },
+    {
+      "id": "b264b9f5-86c5-42c3-9960-fe216d3223b6",
+      "name": "Gunslinger",
+      "type": "Drill Master",
+      "subtypes": [
+        "Champion"
+      ],
+      "cost": 190,
+      "xp": 12,
+      "kills": 2,
+      "status": "active",
+      "stats": {
+        "movement": 4,
+        "weapon_skill": 4,
+        "ballistic_skill": 3,
+        "strength": 3,
+        "toughness": 4,
+        "wounds": 2,
+        "initiative": 5,
+        "attacks": 2,
+        "leadership": 6,
+        "cool": 6,
+        "willpower": 6,
+        "intelligence": 7,
+        "save": null
+      },
+      "skills": [
+        "Gunfighter"
+      ],
+      "special_rules": [
+        "Gang Hierarchy (Champion)",
+        "Tools of the Trade",
+        "Group Activation (1)"
+      ],
+      "wargear": [
+        "Mesh armour"
+      ],
+      "weapons": [
+        {
+          "name": "Ironhead bolt pistol",
+          "profiles": [
+            {
+              "name": "Ironhead bolt pistol",
+              "range_short": "6\"",
+              "range_long": "12\"",
+              "acc_short": "+1",
+              "acc_long": "-",
+              "strength": "4",
+              "ap": "-1",
+              "damage": "2",
+              "ammo": "6+",
+              "traits": "Rapid Fire (1), Sidearm"
+            }
+          ]
+        },
+        {
+          "name": "Ironhead bolt pistol",
+          "profiles": [
+            {
+              "name": "Ironhead bolt pistol",
+              "range_short": "6\"",
+              "range_long": "12\"",
+              "acc_short": "+1",
+              "acc_long": "-",
+              "strength": "4",
+              "ap": "-1",
+              "damage": "2",
+              "ammo": "6+",
+              "traits": "Rapid Fire (1), Sidearm"
+            }
+          ]
+        }
+      ],
+      "injuries": [],
+      "advancements": [],
+      "gang": {
+        "id": "ad0e0336-0360-45b0-b326-119bdf656c93",
+        "name": "The Bulgarian Split",
+        "type": "Ironhead Squat Prospectors",
+        "owner": "NifNaf_787"
+      }
+    },
+    {
+      "id": "b4db7fe5-89c7-401d-9823-2aaf8b8b3515",
+      "name": "The Sprog",
+      "type": "Digger",
+      "subtypes": [
+        "Juve"
+      ],
+      "cost": 55,
+      "xp": 5,
+      "kills": 0,
+      "status": "active",
+      "stats": {
+        "movement": 5,
+        "weapon_skill": 5,
+        "ballistic_skill": 5,
+        "strength": 3,
+        "toughness": 4,
+        "wounds": 1,
+        "initiative": 4,
+        "attacks": 1,
+        "leadership": 8,
+        "cool": 7,
+        "willpower": 6,
+        "intelligence": 7,
+        "save": null
+      },
+      "skills": [
+        "Sprint"
+      ],
+      "special_rules": [
+        "Gang Fighter (Juve)",
+        "Promotion (Specialist)",
+        "Fast Learner"
+      ],
+      "wargear": [],
+      "weapons": [
+        {
+          "name": "Ironhead autopistol",
+          "profiles": [
+            {
+              "name": "Ironhead autopistol",
+              "range_short": "4\"",
+              "range_long": "12\"",
+              "acc_short": "+1",
+              "acc_long": "-",
+              "strength": "3",
+              "ap": "-",
+              "damage": "1",
+              "ammo": "4+",
+              "traits": "Rapid Fire (2), Sidearm"
+            }
+          ]
+        }
+      ],
+      "injuries": [],
+      "advancements": [],
+      "gang": {
+        "id": "ad0e0336-0360-45b0-b326-119bdf656c93",
+        "name": "The Bulgarian Split",
+        "type": "Ironhead Squat Prospectors",
+        "owner": "NifNaf_787"
+      }
+    },
+    {
+      "id": "1453ec68-bda5-45c8-8116-13dd8167d041",
+      "name": "Heavy",
+      "type": "Drill-kyn",
+      "subtypes": [
+        "Specialist"
+      ],
+      "cost": 160,
+      "xp": 3,
+      "kills": 0,
+      "status": "active",
+      "stats": {
+        "movement": 4,
+        "weapon_skill": 4,
+        "ballistic_skill": 4,
+        "strength": 3,
+        "toughness": 4,
+        "wounds": 1,
+        "initiative": 5,
+        "attacks": 1,
+        "leadership": 7,
+        "cool": 6,
+        "willpower": 6,
+        "intelligence": 7,
+        "save": null
+      },
+      "skills": [
+        "Ballistics Expert"
+      ],
+      "special_rules": [
+        "Gang Fighter (Specialist)",
+        "Tools of the Trade"
+      ],
+      "wargear": [
+        "Mesh armour"
+      ],
+      "weapons": [
+        {
+          "name": "Ironhead boltgun",
+          "profiles": [
+            {
+              "name": "Ironhead boltgun",
+              "range_short": "12\"",
+              "range_long": "24\"",
+              "acc_short": "+1",
+              "acc_long": "-",
+              "strength": "4",
+              "ap": "-1",
+              "damage": "2",
+              "ammo": "6+",
+              "traits": "Rapid Fire (2)"
+            }
+          ]
+        }
+      ],
+      "injuries": [],
+      "advancements": [],
+      "gang": {
+        "id": "ad0e0336-0360-45b0-b326-119bdf656c93",
+        "name": "The Bulgarian Split",
+        "type": "Ironhead Squat Prospectors",
+        "owner": "NifNaf_787"
+      }
+    },
+    {
+      "id": "1cecc4b1-6831-40ea-b28a-d6196b3b383e",
+      "name": "Gunner",
+      "type": "Drill-kyn",
+      "subtypes": [
+        "Specialist"
+      ],
+      "cost": 90,
+      "xp": 5,
+      "kills": 0,
+      "status": "active",
+      "stats": {
+        "movement": 4,
+        "weapon_skill": 4,
+        "ballistic_skill": 4,
+        "strength": 3,
+        "toughness": 4,
+        "wounds": 1,
+        "initiative": 5,
+        "attacks": 1,
+        "leadership": 7,
+        "cool": 6,
+        "willpower": 6,
+        "intelligence": 7,
+        "save": null
+      },
+      "skills": [
+        "Precision Shot"
+      ],
+      "special_rules": [
+        "Gang Fighter (Specialist)",
+        "Tools of the Trade"
+      ],
+      "wargear": [
+        "Mesh armour"
+      ],
+      "weapons": [
+        {
+          "name": "Ironhead autogun",
+          "profiles": [
+            {
+              "name": "Ironhead autogun",
+              "range_short": "8\"",
+              "range_long": "24\"",
+              "acc_short": "+1",
+              "acc_long": "-",
+              "strength": "3",
+              "ap": "-",
+              "damage": "1",
+              "ammo": "4+",
+              "traits": "Rapid Fire (2)"
+            }
+          ]
+        }
+      ],
+      "injuries": [],
+      "advancements": [],
+      "gang": {
+        "id": "ad0e0336-0360-45b0-b326-119bdf656c93",
+        "name": "The Bulgarian Split",
+        "type": "Ironhead Squat Prospectors",
+        "owner": "NifNaf_787"
+      }
+    },
+    {
+      "id": "02fd689c-4803-49c7-817c-e33830214443",
+      "name": "Stubby fakefist",
+      "type": "Drill-kyn",
+      "subtypes": [
+        "Specialist"
+      ],
+      "cost": 75,
+      "xp": 3,
+      "kills": 0,
+      "status": "active",
+      "stats": {
+        "movement": 4,
+        "weapon_skill": 4,
+        "ballistic_skill": 4,
+        "strength": 3,
+        "toughness": 4,
+        "wounds": 1,
+        "initiative": 5,
+        "attacks": 1,
+        "leadership": 7,
+        "cool": 6,
+        "willpower": 6,
+        "intelligence": 7,
+        "save": null
+      },
+      "skills": [
+        "Where There's Scrap, There's Creds!"
+      ],
+      "special_rules": [
+        "Gang Fighter (Ganger)",
+        "Promotion (Specialist)"
+      ],
+      "wargear": [
+        "Mesh armour"
+      ],
+      "weapons": [
+        {
+          "name": "Ironhead stub gun",
+          "profiles": [
+            {
+              "name": "Ironhead stub gun",
+              "range_short": "6\"",
+              "range_long": "12\"",
+              "acc_short": "+2",
+              "acc_long": "-",
+              "strength": "3",
+              "ap": "-",
+              "damage": "1",
+              "ammo": "4+",
+              "traits": "Plentiful, Rapid Fire (1), Sidearm"
+            }
+          ]
+        }
+      ],
+      "injuries": [],
+      "advancements": [],
+      "gang": {
+        "id": "ad0e0336-0360-45b0-b326-119bdf656c93",
+        "name": "The Bulgarian Split",
+        "type": "Ironhead Squat Prospectors",
+        "owner": "NifNaf_787"
+      }
+    },
+    {
+      "id": "ddfd93e1-8eca-4727-a166-665d547f630b",
+      "name": "Autogun noob",
+      "type": "Drill-kyn",
+      "subtypes": [
+        "Specialist"
+      ],
+      "cost": 75,
+      "xp": 3,
+      "kills": 0,
+      "status": "active",
+      "stats": {
+        "movement": 5,
+        "weapon_skill": 5,
+        "ballistic_skill": 5,
+        "strength": 3,
+        "toughness": 4,
+        "wounds": 1,
+        "initiative": 4,
+        "attacks": 1,
+        "leadership": 8,
+        "cool": 7,
+        "willpower": 6,
+        "intelligence": 7,
+        "save": null
+      },
+      "skills": [],
+      "special_rules": [
+        "Gang Fighter (Juve)",
+        "Promotion (Specialist)",
+        "Fast Learner"
+      ],
+      "wargear": [
+        "Mesh armour"
+      ],
+      "weapons": [
+        {
+          "name": "Ironhead autogun",
+          "profiles": [
+            {
+              "name": "Ironhead autogun",
+              "range_short": "8\"",
+              "range_long": "24\"",
+              "acc_short": "+1",
+              "acc_long": "-",
+              "strength": "3",
+              "ap": "-",
+              "damage": "1",
+              "ammo": "4+",
+              "traits": "Rapid Fire (2)"
+            }
+          ]
+        }
+      ],
+      "injuries": [],
+      "advancements": [],
+      "gang": {
+        "id": "ad0e0336-0360-45b0-b326-119bdf656c93",
+        "name": "The Bulgarian Split",
+        "type": "Ironhead Squat Prospectors",
+        "owner": "NifNaf_787"
+      }
+    },
+    {
+      "id": "c8d2ae07-354e-4dc2-96ce-43d9198e0f57",
+      "name": "Long Autogun",
+      "type": "Drill-kyn",
+      "subtypes": [
+        "Ganger"
+      ],
+      "cost": 90,
+      "xp": 3,
+      "kills": 0,
+      "status": "active",
+      "stats": {
+        "movement": 4,
+        "weapon_skill": 4,
+        "ballistic_skill": 4,
+        "strength": 3,
+        "toughness": 4,
+        "wounds": 1,
+        "initiative": 5,
+        "attacks": 1,
+        "leadership": 7,
+        "cool": 6,
+        "willpower": 6,
+        "intelligence": 7,
+        "save": null
+      },
+      "skills": [],
+      "special_rules": [
+        "Gang Fighter (Ganger)",
+        "Promotion (Specialist)"
+      ],
+      "wargear": [
+        "Mesh armour"
+      ],
+      "weapons": [
+        {
+          "name": "Ironhead autogun",
+          "profiles": [
+            {
+              "name": "Ironhead autogun",
+              "range_short": "8\"",
+              "range_long": "24\"",
+              "acc_short": "+1",
+              "acc_long": "-",
+              "strength": "3",
+              "ap": "-",
+              "damage": "1",
+              "ammo": "4+",
+              "traits": "Rapid Fire (2)"
+            }
+          ]
+        }
+      ],
+      "injuries": [],
+      "advancements": [],
+      "gang": {
+        "id": "ad0e0336-0360-45b0-b326-119bdf656c93",
+        "name": "The Bulgarian Split",
+        "type": "Ironhead Squat Prospectors",
+        "owner": "NifNaf_787"
+      }
+    },
+    {
+      "id": "71e0675a-eb0c-4ee8-9e72-65b3783231c8",
+      "name": "001",
+      "type": "Captain",
+      "subtypes": [
+        "Leader"
+      ],
+      "cost": 210,
+      "xp": 0,
+      "kills": 0,
+      "status": "active",
+      "stats": {
+        "movement": 5,
+        "weapon_skill": 3,
+        "ballistic_skill": 3,
+        "strength": 3,
+        "toughness": 3,
+        "wounds": 3,
+        "initiative": 3,
+        "attacks": 2,
+        "leadership": 4,
+        "cool": 6,
+        "willpower": 5,
+        "intelligence": 6,
+        "save": null
+      },
+      "skills": [
+        "Got Your Six"
+      ],
+      "special_rules": [
+        "Gang Leader",
+        "Gang Hierarchy (Leader)",
+        "Tools of the Trade",
+        "Group Activation (2)"
+      ],
+      "wargear": [
+        "Mesh armour",
+        "Magnacles",
+        "Armoured undersuit"
+      ],
+      "weapons": [
+        {
+          "name": "Enforcer boltgun",
+          "profiles": [
+            {
+              "name": "Enforcer boltgun",
+              "range_short": "12\"",
+              "range_long": "24\"",
+              "acc_short": "+1",
+              "acc_long": "-",
+              "strength": "4",
+              "ap": "-1",
+              "damage": "2",
+              "ammo": "4+",
+              "traits": "Rapid Fire (1)"
+            }
+          ]
+        }
+      ],
+      "injuries": [],
+      "advancements": [],
+      "gang": {
+        "id": "e99dcc6b-39b8-4054-9f8b-c11c552125fd",
+        "name": "Alpha 01 Jr.",
+        "type": "Palanite Enforcers",
+        "owner": "AaronRTS"
+      }
+    },
+    {
+      "id": "b799cdc1-f8d2-4cae-ad40-c5d3e474d656",
+      "name": "2",
+      "type": "Sergeant",
+      "subtypes": [
+        "Champion"
+      ],
+      "cost": 270,
+      "xp": 0,
+      "kills": 0,
+      "status": "active",
+      "stats": {
+        "movement": 5,
+        "weapon_skill": 4,
+        "ballistic_skill": 3,
+        "strength": 3,
+        "toughness": 3,
+        "wounds": 2,
+        "initiative": 3,
+        "attacks": 1,
+        "leadership": 5,
+        "cool": 6,
+        "willpower": 6,
+        "intelligence": 7,
+        "save": null
+      },
+      "skills": [
+        "Trick Shot"
+      ],
+      "special_rules": [
+        "Gang Hierarchy (Champion)",
+        "Tools of the Trade",
+        "Group Activation (1)"
+      ],
+      "wargear": [
+        "Suspensors",
+        "Magnacles"
+      ],
+      "weapons": [
+        {
+          "name": "Heavy stubber*",
+          "profiles": [
+            {
+              "name": "Heavy stubber*",
+              "range_short": "20\"",
+              "range_long": "40\"",
+              "acc_short": "-",
+              "acc_long": "-1",
+              "strength": "4",
+              "ap": "-1",
+              "damage": "1",
+              "ammo": "4+",
+              "traits": "Rapid Fire (2), Unwieldy"
+            }
+          ]
+        }
+      ],
+      "injuries": [],
+      "advancements": [],
+      "gang": {
+        "id": "e99dcc6b-39b8-4054-9f8b-c11c552125fd",
+        "name": "Alpha 01 Jr.",
+        "type": "Palanite Enforcers",
+        "owner": "AaronRTS"
+      }
+    },
+    {
+      "id": "269979dc-e0b2-4e4b-ba79-493a2a7c9561",
+      "name": "3",
+      "type": "Subjugator Sergeant",
+      "subtypes": [
+        "Champion"
+      ],
+      "cost": 205,
+      "xp": 0,
+      "kills": 0,
+      "status": "active",
+      "stats": {
+        "movement": 5,
+        "weapon_skill": 3,
+        "ballistic_skill": 4,
+        "strength": 3,
+        "toughness": 3,
+        "wounds": 2,
+        "initiative": 4,
+        "attacks": 2,
+        "leadership": 5,
+        "cool": 6,
+        "willpower": 6,
+        "intelligence": 7,
+        "save": null
+      },
+      "skills": [
+        "Threat Response"
+      ],
+      "special_rules": [
+        "Gang Hierarchy (Champion)",
+        "Tools of the Trade",
+        "Group Activation (1)"
+      ],
+      "wargear": [
+        "Magnacles",
+        "Hardened layered flak armour"
+      ],
+      "weapons": [
+        {
+          "name": "Vigilance pattern assault shield",
+          "profiles": [
+            {
+              "name": "Vigilance pattern assault shield",
+              "range_short": "-",
+              "range_long": "E",
+              "acc_short": "-",
+              "acc_long": "-",
+              "strength": "S",
+              "ap": "-",
+              "damage": "1",
+              "ammo": "-",
+              "traits": "Assault Shield, Knockback, Melee"
+            }
+          ]
+        },
+        {
+          "name": "Stub gun",
+          "profiles": [
+            {
+              "name": "Stub gun",
+              "range_short": "6\"",
+              "range_long": "12\"",
+              "acc_short": "+2",
+              "acc_long": "-",
+              "strength": "3",
+              "ap": "-",
+              "damage": "1",
+              "ammo": "4+",
+              "traits": "Plentiful, Sidearm"
+            }
+          ]
+        },
+        {
+          "name": "Power maul",
+          "profiles": [
+            {
+              "name": "Power maul",
+              "range_short": "-",
+              "range_long": "E",
+              "acc_short": "-",
+              "acc_long": "-",
+              "strength": "S+2",
+              "ap": "-1",
+              "damage": "1",
+              "ammo": "-",
+              "traits": "Melee, Power"
+            }
+          ]
+        }
+      ],
+      "injuries": [],
+      "advancements": [],
+      "gang": {
+        "id": "e99dcc6b-39b8-4054-9f8b-c11c552125fd",
+        "name": "Alpha 01 Jr.",
+        "type": "Palanite Enforcers",
+        "owner": "AaronRTS"
+      }
+    },
+    {
+      "id": "a1b12896-850b-4108-b0a0-906eda1465fd",
+      "name": "4",
+      "type": "Subjugator Patrolman",
+      "subtypes": [
+        "Ganger"
+      ],
+      "cost": 125,
+      "xp": 0,
+      "kills": 0,
+      "status": "active",
+      "stats": {
+        "movement": 5,
+        "weapon_skill": 4,
+        "ballistic_skill": 4,
+        "strength": 3,
+        "toughness": 3,
+        "wounds": 1,
+        "initiative": 4,
+        "attacks": 2,
+        "leadership": 7,
+        "cool": 7,
+        "willpower": 7,
+        "intelligence": 7,
+        "save": null
+      },
+      "skills": [],
+      "special_rules": [
+        "Gang Fighter (Ganger)",
+        "Promotion (Palanite Enforcer Subjugator Specialist)"
+      ],
+      "wargear": [
+        "Magnacles"
+      ],
+      "weapons": [
+        {
+          "name": "Power maul",
+          "profiles": [
+            {
+              "name": "Power maul",
+              "range_short": "-",
+              "range_long": "E",
+              "acc_short": "-",
+              "acc_long": "-",
+              "strength": "S+2",
+              "ap": "-1",
+              "damage": "1",
+              "ammo": "-",
+              "traits": "Melee, Power"
+            }
+          ]
+        },
+        {
+          "name": "Vigilance pattern assault shield",
+          "profiles": [
+            {
+              "name": "Vigilance pattern assault shield",
+              "range_short": "-",
+              "range_long": "E",
+              "acc_short": "-",
+              "acc_long": "-",
+              "strength": "S",
+              "ap": "-",
+              "damage": "1",
+              "ammo": "-",
+              "traits": "Assault Shield, Knockback, Melee"
+            }
+          ]
+        }
+      ],
+      "injuries": [],
+      "advancements": [],
+      "gang": {
+        "id": "e99dcc6b-39b8-4054-9f8b-c11c552125fd",
+        "name": "Alpha 01 Jr.",
+        "type": "Palanite Enforcers",
+        "owner": "AaronRTS"
+      }
+    },
+    {
+      "id": "92a610fd-319e-4d4a-af03-233af19c6961",
+      "name": "5",
+      "type": "Patrolman",
+      "subtypes": [
+        "Ganger"
+      ],
+      "cost": 95,
+      "xp": 0,
+      "kills": 0,
+      "status": "active",
+      "stats": {
+        "movement": 5,
+        "weapon_skill": 4,
+        "ballistic_skill": 4,
+        "strength": 3,
+        "toughness": 3,
+        "wounds": 1,
+        "initiative": 3,
+        "attacks": 1,
+        "leadership": 7,
+        "cool": 7,
+        "willpower": 7,
+        "intelligence": 7,
+        "save": null
+      },
+      "skills": [],
+      "special_rules": [
+        "Gang Fighter (Ganger)",
+        "Promotion (Palanite Enforcer Specialist)"
+      ],
+      "wargear": [
+        "Magnacles"
+      ],
+      "weapons": [
+        {
+          "name": "Enforcer boltgun",
+          "profiles": [
+            {
+              "name": "Enforcer boltgun",
+              "range_short": "12\"",
+              "range_long": "24\"",
+              "acc_short": "+1",
+              "acc_long": "-",
+              "strength": "4",
+              "ap": "-1",
+              "damage": "2",
+              "ammo": "4+",
+              "traits": "Rapid Fire (1)"
+            }
+          ]
+        }
+      ],
+      "injuries": [],
+      "advancements": [],
+      "gang": {
+        "id": "e99dcc6b-39b8-4054-9f8b-c11c552125fd",
+        "name": "Alpha 01 Jr.",
+        "type": "Palanite Enforcers",
+        "owner": "AaronRTS"
+      }
+    },
+    {
+      "id": "c213bbd4-ee47-4f05-a7c7-ee782f73f68b",
+      "name": "6",
+      "type": "Patrolman",
+      "subtypes": [
+        "Ganger"
+      ],
+      "cost": 95,
+      "xp": 0,
+      "kills": 0,
+      "status": "active",
+      "stats": {
+        "movement": 5,
+        "weapon_skill": 4,
+        "ballistic_skill": 4,
+        "strength": 3,
+        "toughness": 3,
+        "wounds": 1,
+        "initiative": 3,
+        "attacks": 1,
+        "leadership": 7,
+        "cool": 7,
+        "willpower": 7,
+        "intelligence": 7,
+        "save": null
+      },
+      "skills": [],
+      "special_rules": [
+        "Gang Fighter (Ganger)",
+        "Promotion (Palanite Enforcer Specialist)"
+      ],
+      "wargear": [
+        "Magnacles"
+      ],
+      "weapons": [
+        {
+          "name": "Enforcer boltgun",
+          "profiles": [
+            {
+              "name": "Enforcer boltgun",
+              "range_short": "12\"",
+              "range_long": "24\"",
+              "acc_short": "+1",
+              "acc_long": "-",
+              "strength": "4",
+              "ap": "-1",
+              "damage": "2",
+              "ammo": "4+",
+              "traits": "Rapid Fire (1)"
+            }
+          ]
+        }
+      ],
+      "injuries": [],
+      "advancements": [],
+      "gang": {
+        "id": "e99dcc6b-39b8-4054-9f8b-c11c552125fd",
+        "name": "Alpha 01 Jr.",
+        "type": "Palanite Enforcers",
+        "owner": "AaronRTS"
+      }
+    },
+    {
+      "id": "9cd307e3-70d1-4a5b-89a0-39cf25212426",
+      "name": "PRINCESS",
+      "type": "Forge Tyrant",
+      "subtypes": [
+        "Leader"
+      ],
+      "cost": 335,
+      "xp": 1,
+      "kills": 1,
+      "status": "active",
+      "stats": {
+        "movement": 4,
+        "weapon_skill": 3,
+        "ballistic_skill": 2,
+        "strength": 4,
+        "toughness": 4,
+        "wounds": 2,
+        "initiative": 3,
+        "attacks": 3,
+        "leadership": 5,
+        "cool": 4,
+        "willpower": 8,
+        "intelligence": 7,
+        "save": null
+      },
+      "skills": [
+        "Hurl"
+      ],
+      "special_rules": [
+        "Gang Leader",
+        "Gang Hierarchy (Leader)",
+        "Tools of the Trade",
+        "Group Activation (2)",
+        "Baseline Goliath"
+      ],
+      "wargear": [
+        "Armoured undersuit",
+        "Mesh armour"
+      ],
+      "weapons": [
+        {
+          "name": "Incendiary charges",
+          "profiles": [
+            {
+              "name": "Incendiary charges",
+              "range_short": "-",
+              "range_long": "Sx3",
+              "acc_short": "-",
+              "acc_long": "-",
+              "strength": "3",
+              "ap": "-",
+              "damage": "1",
+              "ammo": "5+",
+              "traits": "Blast (5\"), Blaze, Grenade"
+            }
+          ]
+        },
+        {
+          "name": "Power hammer",
+          "profiles": [
+            {
+              "name": "Power hammer",
+              "range_short": "-",
+              "range_long": "E",
+              "acc_short": "-",
+              "acc_long": "-",
+              "strength": "S+1",
+              "ap": "-1",
+              "damage": "2",
+              "ammo": "-",
+              "traits": "Melee, Power"
+            }
+          ]
+        },
+        {
+          "name": "Boltgun",
+          "profiles": [
+            {
+              "name": "Boltgun",
+              "range_short": "12\"",
+              "range_long": "24\"",
+              "acc_short": "+1",
+              "acc_long": "-",
+              "strength": "4",
+              "ap": "-1",
+              "damage": "2",
+              "ammo": "6+",
+              "traits": "Rapid Fire (1)"
+            }
+          ]
+        }
+      ],
+      "injuries": [],
+      "advancements": [
+        "Ballistic Skill"
+      ],
+      "gang": {
+        "id": "b83abed2-ed3e-44df-ad51-a1ad5c5b0a2f",
+        "name": "THE SPITE GIRLS",
+        "type": "House Goliath",
+        "owner": "Groot2515"
+      }
+    },
+    {
+      "id": "e2a006d2-2bb4-4078-8cd0-df0a4a1587c7",
+      "name": "BIG MCLARGECUNT",
+      "type": "Stimmer",
+      "subtypes": [
+        "Champion"
+      ],
+      "cost": 260,
+      "xp": 6,
+      "kills": 1,
+      "status": "active",
+      "stats": {
+        "movement": 4,
+        "weapon_skill": 2,
+        "ballistic_skill": 4,
+        "strength": 4,
+        "toughness": 4,
+        "wounds": 2,
+        "initiative": 3,
+        "attacks": 3,
+        "leadership": 8,
+        "cool": 4,
+        "willpower": 7,
+        "intelligence": 8,
+        "save": null
+      },
+      "skills": [
+        "Nerves of Steel"
+      ],
+      "special_rules": [
+        "Gang Hierarchy (Champion)",
+        "Tools of the Trade",
+        "Combat Chems Stash",
+        "Baseline Goliath"
+      ],
+      "wargear": [
+        "Frenzon",
+        "Grapnel launcher",
+        "Mesh armour",
+        "Armoured undersuit"
+      ],
+      "weapons": [
+        {
+          "name": "Paired ‘Pulverizers’",
+          "profiles": [
+            {
+              "name": "Paired ‘Pulverizers’",
+              "range_short": "-",
+              "range_long": "E",
+              "acc_short": "-",
+              "acc_long": "-",
+              "strength": "S+1",
+              "ap": "-1",
+              "damage": "1",
+              "ammo": "-",
+              "traits": "Melee, Paired, Pulverise"
+            }
+          ]
+        }
+      ],
+      "injuries": [],
+      "advancements": [],
+      "gang": {
+        "id": "b83abed2-ed3e-44df-ad51-a1ad5c5b0a2f",
+        "name": "THE SPITE GIRLS",
+        "type": "House Goliath",
+        "owner": "Groot2515"
+      }
+    },
+    {
+      "id": "70928acd-7599-4d9a-8d53-5c03a3440f6c",
+      "name": "MOIST GARY",
+      "type": "Bruiser",
+      "subtypes": [
+        "Ganger"
+      ],
+      "cost": 135,
+      "xp": 1,
+      "kills": 1,
+      "status": "active",
+      "stats": {
+        "movement": 4,
+        "weapon_skill": 4,
+        "ballistic_skill": 3,
+        "strength": 4,
+        "toughness": 4,
+        "wounds": 1,
+        "initiative": 4,
+        "attacks": 1,
+        "leadership": 8,
+        "cool": 5,
+        "willpower": 9,
+        "intelligence": 8,
+        "save": null
+      },
+      "skills": [],
+      "special_rules": [
+        "Gang Fighter (Ganger)",
+        "Promotion (Goliath Specialist)",
+        "Baseline Goliath"
+      ],
+      "wargear": [
+        "Furnace plates"
+      ],
+      "weapons": [
+        {
+          "name": "Boltgun",
+          "profiles": [
+            {
+              "name": "Boltgun",
+              "range_short": "12\"",
+              "range_long": "24\"",
+              "acc_short": "+1",
+              "acc_long": "-",
+              "strength": "4",
+              "ap": "-1",
+              "damage": "2",
+              "ammo": "6+",
+              "traits": "Rapid Fire (1)"
+            }
+          ]
+        }
+      ],
+      "injuries": [],
+      "advancements": [
+        "Ballistic Skill"
+      ],
+      "gang": {
+        "id": "b83abed2-ed3e-44df-ad51-a1ad5c5b0a2f",
+        "name": "THE SPITE GIRLS",
+        "type": "House Goliath",
+        "owner": "Groot2515"
+      }
+    },
+    {
+      "id": "0678c707-5fcf-4d07-ba25-e768469c5931",
+      "name": "SWEETUMS",
+      "type": "Bruiser",
+      "subtypes": [
+        "Ganger"
+      ],
+      "cost": 155,
+      "xp": 0,
+      "kills": 1,
+      "status": "active",
+      "stats": {
+        "movement": 4,
+        "weapon_skill": 4,
+        "ballistic_skill": 3,
+        "strength": 4,
+        "toughness": 4,
+        "wounds": 1,
+        "initiative": 4,
+        "attacks": 1,
+        "leadership": 8,
+        "cool": 5,
+        "willpower": 9,
+        "intelligence": 8,
+        "save": null
+      },
+      "skills": [],
+      "special_rules": [
+        "Gang Fighter (Ganger)",
+        "Promotion (Goliath Specialist)",
+        "Baseline Goliath"
+      ],
+      "wargear": [
+        "Furnace plates"
+      ],
+      "weapons": [
+        {
+          "name": "Grenade launcher",
+          "profiles": [
+            {
+              "name": "Grenade launcher",
+              "range_short": "",
+              "range_long": "",
+              "acc_short": "",
+              "acc_long": "",
+              "strength": "",
+              "ap": "",
+              "damage": "",
+              "ammo": "",
+              "traits": ""
+            },
+            {
+              "name": "- frag grenades",
+              "range_short": "6\"",
+              "range_long": "24\"",
+              "acc_short": "-1",
+              "acc_long": "-",
+              "strength": "3",
+              "ap": "-",
+              "damage": "1",
+              "ammo": "6+",
+              "traits": "Blast (3\"), Knockback"
+            },
+            {
+              "name": "- krak grenades",
+              "range_short": "6\"",
+              "range_long": "24\"",
+              "acc_short": "-1",
+              "acc_long": "-",
+              "strength": "6",
+              "ap": "-2",
+              "damage": "2",
+              "ammo": "6+",
+              "traits": "-"
+            }
+          ]
+        },
+        {
+          "name": "Dumdum rounds (Stub gun)",
+          "profiles": [
+            {
+              "name": "- dumdum rounds",
+              "range_short": "5\"",
+              "range_long": "10\"",
+              "acc_short": "+1",
+              "acc_long": "-",
+              "strength": "4",
+              "ap": "-",
+              "damage": "1",
+              "ammo": "4+",
+              "traits": "Limited, Sidearm"
+            }
+          ]
+        },
+        {
+          "name": "Stub gun",
+          "profiles": [
+            {
+              "name": "Stub gun",
+              "range_short": "6\"",
+              "range_long": "12\"",
+              "acc_short": "+2",
+              "acc_long": "-",
+              "strength": "3",
+              "ap": "-",
+              "damage": "1",
+              "ammo": "4+",
+              "traits": "Plentiful, Sidearm"
+            },
+            {
+              "name": "- dumdum rounds",
+              "range_short": "5\"",
+              "range_long": "10\"",
+              "acc_short": "+1",
+              "acc_long": "-",
+              "strength": "4",
+              "ap": "-",
+              "damage": "1",
+              "ammo": "4+",
+              "traits": "Limited, Sidearm"
+            }
+          ]
+        }
+      ],
+      "injuries": [],
+      "advancements": [
+        "Ballistic Skill"
+      ],
+      "gang": {
+        "id": "b83abed2-ed3e-44df-ad51-a1ad5c5b0a2f",
+        "name": "THE SPITE GIRLS",
+        "type": "House Goliath",
+        "owner": "Groot2515"
+      }
+    },
+    {
+      "id": "01f18d47-1d65-44af-b986-01ea937347bb",
+      "name": "SHIRLEY’S  BANE",
+      "type": "Bruiser",
+      "subtypes": [
+        "Ganger"
+      ],
+      "cost": 125,
+      "xp": 2,
+      "kills": 1,
+      "status": "active",
+      "stats": {
+        "movement": 4,
+        "weapon_skill": 4,
+        "ballistic_skill": 3,
+        "strength": 4,
+        "toughness": 4,
+        "wounds": 1,
+        "initiative": 4,
+        "attacks": 1,
+        "leadership": 8,
+        "cool": 5,
+        "willpower": 9,
+        "intelligence": 8,
+        "save": null
+      },
+      "skills": [],
+      "special_rules": [
+        "Gang Fighter (Ganger)",
+        "Promotion (Goliath Specialist)",
+        "Baseline Goliath"
+      ],
+      "wargear": [
+        "Furnace plates"
+      ],
+      "weapons": [
+        {
+          "name": "Two-handed axe*",
+          "profiles": [
+            {
+              "name": "Two-handed axe*",
+              "range_short": "-",
+              "range_long": "E",
+              "acc_short": "-",
+              "acc_long": "-1",
+              "strength": "S+2",
+              "ap": "-",
+              "damage": "2",
+              "ammo": "-",
+              "traits": "Melee, Unwieldy"
+            }
+          ]
+        },
+        {
+          "name": "Stub cannon",
+          "profiles": [
+            {
+              "name": "Stub cannon",
+              "range_short": "9\"",
+              "range_long": "18\"",
+              "acc_short": "-",
+              "acc_long": "-",
+              "strength": "5",
+              "ap": "-",
+              "damage": "1",
+              "ammo": "3+",
+              "traits": "Knockback"
+            }
+          ]
+        }
+      ],
+      "injuries": [],
+      "advancements": [
+        "Ballistic Skill"
+      ],
+      "gang": {
+        "id": "b83abed2-ed3e-44df-ad51-a1ad5c5b0a2f",
+        "name": "THE SPITE GIRLS",
+        "type": "House Goliath",
+        "owner": "Groot2515"
+      }
+    },
+    {
+      "id": "da9853b9-e51c-4922-8c7f-c07093c5ae0e",
+      "name": "FUZZY BUNS",
+      "type": "Bruiser",
+      "subtypes": [
+        "Ganger"
+      ],
+      "cost": 95,
+      "xp": 4,
+      "kills": 0,
+      "status": "active",
+      "stats": {
+        "movement": 4,
+        "weapon_skill": 4,
+        "ballistic_skill": 4,
+        "strength": 4,
+        "toughness": 4,
+        "wounds": 1,
+        "initiative": 4,
+        "attacks": 1,
+        "leadership": 8,
+        "cool": 5,
+        "willpower": 9,
+        "intelligence": 8,
+        "save": null
+      },
+      "skills": [],
+      "special_rules": [
+        "Gang Fighter (Ganger)",
+        "Promotion (Goliath Specialist)",
+        "Baseline Goliath"
+      ],
+      "wargear": [
+        "Furnace plates"
+      ],
+      "weapons": [
+        {
+          "name": "Spud-jacker",
+          "profiles": [
+            {
+              "name": "Spud-jacker",
+              "range_short": "-",
+              "range_long": "E",
+              "acc_short": "-",
+              "acc_long": "-",
+              "strength": "S+1",
+              "ap": "-",
+              "damage": "1",
+              "ammo": "-",
+              "traits": "Knockback, Melee"
+            }
+          ]
+        },
+        {
+          "name": "Stub cannon",
+          "profiles": [
+            {
+              "name": "Stub cannon",
+              "range_short": "9\"",
+              "range_long": "18\"",
+              "acc_short": "-",
+              "acc_long": "-",
+              "strength": "5",
+              "ap": "-",
+              "damage": "1",
+              "ammo": "3+",
+              "traits": "Knockback"
+            }
+          ]
+        }
+      ],
+      "injuries": [],
+      "advancements": [],
+      "gang": {
+        "id": "b83abed2-ed3e-44df-ad51-a1ad5c5b0a2f",
+        "name": "THE SPITE GIRLS",
+        "type": "House Goliath",
+        "owner": "Groot2515"
+      }
+    },
+    {
+      "id": "6914d0b9-6a17-4528-8693-88ed19795fbd",
+      "name": "Her Majesty",
+      "type": "Gang Queen",
+      "subtypes": [
+        "Leader"
+      ],
+      "cost": 265,
+      "xp": 2,
+      "kills": 0,
+      "status": "active",
+      "stats": {
+        "movement": 6,
+        "weapon_skill": 3,
+        "ballistic_skill": 3,
+        "strength": 3,
+        "toughness": 3,
+        "wounds": 2,
+        "initiative": 2,
+        "attacks": 3,
+        "leadership": 5,
+        "cool": 5,
+        "willpower": 6,
+        "intelligence": 7,
+        "save": null
+      },
+      "skills": [
+        "Overseer"
+      ],
+      "special_rules": [
+        "Gang Leader",
+        "Tools of the Trade",
+        "Gang Hierarchy (Leader)",
+        "Group Activation (2)"
+      ],
+      "wargear": [
+        "Drop rig",
+        "Armoured undersuit",
+        "Mesh armour"
+      ],
+      "weapons": [
+        {
+          "name": "Boltgun",
+          "profiles": [
+            {
+              "name": "Boltgun",
+              "range_short": "12\"",
+              "range_long": "24\"",
+              "acc_short": "+1",
+              "acc_long": "-",
+              "strength": "4",
+              "ap": "-1",
+              "damage": "2",
+              "ammo": "6+",
+              "traits": "Rapid Fire (1)"
+            }
+          ]
+        },
+        {
+          "name": "Needle pistol",
+          "profiles": [
+            {
+              "name": "Needle pistol",
+              "range_short": "4\"",
+              "range_long": "9\"",
+              "acc_short": "+2",
+              "acc_long": "-",
+              "strength": "-",
+              "ap": "-1",
+              "damage": "-",
+              "ammo": "6+",
+              "traits": "Scarce, Sidearm, Silent, Toxin"
+            }
+          ]
+        }
+      ],
+      "injuries": [
+        "Old Battle Wound"
+      ],
+      "advancements": [
+        "Movement"
+      ],
+      "gang": {
+        "id": "67be136f-26c2-4476-978f-5cd46d4b9394",
+        "name": "Blades of the Crown",
+        "type": "House Escher",
+        "owner": "Askbugsy"
+      }
+    },
+    {
+      "id": "bc92cd7f-c31e-4311-a38b-0d869c92a134",
+      "name": "Black Widow",
+      "type": "Death-Maiden",
+      "subtypes": [
+        "Champion"
+      ],
+      "cost": 330,
+      "xp": 2,
+      "kills": 1,
+      "status": "active",
+      "stats": {
+        "movement": 7,
+        "weapon_skill": 2,
+        "ballistic_skill": 3,
+        "strength": 3,
+        "toughness": 4,
+        "wounds": 2,
+        "initiative": 2,
+        "attacks": 3,
+        "leadership": 8,
+        "cool": 4,
+        "willpower": 7,
+        "intelligence": 7,
+        "save": null
+      },
+      "skills": [
+        "Combat Virtuoso"
+      ],
+      "special_rules": [
+        "Gang Hierarchy (Champion)",
+        "Tools of the Trade",
+        "Poison Blood"
+      ],
+      "wargear": [
+        "Grapnel launcher",
+        "Chem-synth",
+        "Armoured undersuit",
+        "Mesh armour",
+        "Displacer field"
+      ],
+      "weapons": [
+        {
+          "name": "Stiletto sword",
+          "profiles": [
+            {
+              "name": "Stiletto sword",
+              "range_short": "-",
+              "range_long": "E",
+              "acc_short": "-",
+              "acc_long": "-",
+              "strength": "-",
+              "ap": "-1",
+              "damage": "-",
+              "ammo": "-",
+              "traits": "Melee, Parry, Toxin"
+            }
+          ]
+        },
+        {
+          "name": "Needle pistol",
+          "profiles": [
+            {
+              "name": "Needle pistol",
+              "range_short": "4\"",
+              "range_long": "9\"",
+              "acc_short": "+2",
+              "acc_long": "-",
+              "strength": "-",
+              "ap": "-1",
+              "damage": "-",
+              "ammo": "6+",
+              "traits": "Scarce, Sidearm, Silent, Toxin"
+            }
+          ]
+        }
+      ],
+      "injuries": [
+        "Out Cold"
+      ],
+      "advancements": [
+        "Movement"
+      ],
+      "gang": {
+        "id": "67be136f-26c2-4476-978f-5cd46d4b9394",
+        "name": "Blades of the Crown",
+        "type": "House Escher",
+        "owner": "Askbugsy"
+      }
+    },
+    {
+      "id": "e7c728f1-ab91-429b-85f3-8a961daff553",
+      "name": "Copperhead",
+      "type": "Gang Matriarch",
+      "subtypes": [
+        "Champion"
+      ],
+      "cost": 380,
+      "xp": 2,
+      "kills": 1,
+      "status": "active",
+      "stats": {
+        "movement": 5,
+        "weapon_skill": 3,
+        "ballistic_skill": 2,
+        "strength": 3,
+        "toughness": 3,
+        "wounds": 2,
+        "initiative": 2,
+        "attacks": 2,
+        "leadership": 6,
+        "cool": 6,
+        "willpower": 6,
+        "intelligence": 6,
+        "save": null
+      },
+      "skills": [
+        "Spring Up"
+      ],
+      "special_rules": [
+        "Gang Hierarchy (Champion)",
+        "Tools of the Trade",
+        "Group Activation (1)"
+      ],
+      "wargear": [
+        "Grapnel launcher",
+        "Mesh armour",
+        "Suspensors",
+        "Armoured undersuit"
+      ],
+      "weapons": [
+        {
+          "name": "Heavy stubber*",
+          "profiles": [
+            {
+              "name": "Heavy stubber*",
+              "range_short": "20\"",
+              "range_long": "40\"",
+              "acc_short": "-",
+              "acc_long": "-1",
+              "strength": "4",
+              "ap": "-1",
+              "damage": "1",
+              "ammo": "4+",
+              "traits": "Rapid Fire (2), Unwieldy"
+            }
+          ]
+        },
+        {
+          "name": "Lasgun",
+          "profiles": [
+            {
+              "name": "Lasgun",
+              "range_short": "18\"",
+              "range_long": "24\"",
+              "acc_short": "+1",
+              "acc_long": "-",
+              "strength": "3",
+              "ap": "-",
+              "damage": "1",
+              "ammo": "2+",
+              "traits": "Plentiful"
+            }
+          ]
+        }
+      ],
+      "injuries": [],
+      "advancements": [
+        "Ballistic Skill"
+      ],
+      "gang": {
+        "id": "67be136f-26c2-4476-978f-5cd46d4b9394",
+        "name": "Blades of the Crown",
+        "type": "House Escher",
+        "owner": "Askbugsy"
+      }
+    },
+    {
+      "id": "f74baba0-3e2f-4068-bbac-deb0211de492",
+      "name": "Nightshade",
+      "type": "Gang Sister",
+      "subtypes": [
+        "Specialist"
+      ],
+      "cost": 115,
+      "xp": 5,
+      "kills": 0,
+      "status": "active",
+      "stats": {
+        "movement": 5,
+        "weapon_skill": 4,
+        "ballistic_skill": 4,
+        "strength": 3,
+        "toughness": 3,
+        "wounds": 1,
+        "initiative": 3,
+        "attacks": 1,
+        "leadership": 7,
+        "cool": 7,
+        "willpower": 7,
+        "intelligence": 7,
+        "save": null
+      },
+      "skills": [],
+      "special_rules": [
+        "Gang Fighter (Specialist)",
+        "Tools of the Trade"
+      ],
+      "wargear": [
+        "Grapnel launcher"
+      ],
+      "weapons": [
+        {
+          "name": "Needle rifle",
+          "profiles": [
+            {
+              "name": "Needle rifle",
+              "range_short": "9\"",
+              "range_long": "18\"",
+              "acc_short": "+2",
+              "acc_long": "-",
+              "strength": "-",
+              "ap": "-2",
+              "damage": "-",
+              "ammo": "6+",
+              "traits": "Scarce, Silent, Toxin"
+            }
+          ]
+        },
+        {
+          "name": "Lasgun",
+          "profiles": [
+            {
+              "name": "Lasgun",
+              "range_short": "18\"",
+              "range_long": "24\"",
+              "acc_short": "+1",
+              "acc_long": "-",
+              "strength": "3",
+              "ap": "-",
+              "damage": "1",
+              "ammo": "2+",
+              "traits": "Plentiful"
+            }
+          ]
+        }
+      ],
+      "injuries": [],
+      "advancements": [],
+      "gang": {
+        "id": "67be136f-26c2-4476-978f-5cd46d4b9394",
+        "name": "Blades of the Crown",
+        "type": "House Escher",
+        "owner": "Askbugsy"
+      }
+    },
+    {
+      "id": "23169ca4-8913-4d08-9e46-b1502ebf3315",
+      "name": "Mamba",
+      "type": "Gang Sister",
+      "subtypes": [
+        "Ganger"
+      ],
+      "cost": 55,
+      "xp": 5,
+      "kills": 0,
+      "status": "active",
+      "stats": {
+        "movement": 5,
+        "weapon_skill": 4,
+        "ballistic_skill": 4,
+        "strength": 3,
+        "toughness": 3,
+        "wounds": 1,
+        "initiative": 3,
+        "attacks": 1,
+        "leadership": 7,
+        "cool": 7,
+        "willpower": 7,
+        "intelligence": 7,
+        "save": null
+      },
+      "skills": [],
+      "special_rules": [
+        "Gang Fighter (Ganger)",
+        "Promotion (Escher Specialist)"
+      ],
+      "wargear": [],
+      "weapons": [
+        {
+          "name": "Lasgun",
+          "profiles": [
+            {
+              "name": "Lasgun",
+              "range_short": "18\"",
+              "range_long": "24\"",
+              "acc_short": "+1",
+              "acc_long": "-",
+              "strength": "3",
+              "ap": "-",
+              "damage": "1",
+              "ammo": "2+",
+              "traits": "Plentiful"
+            }
+          ]
+        }
+      ],
+      "injuries": [],
+      "advancements": [],
+      "gang": {
+        "id": "67be136f-26c2-4476-978f-5cd46d4b9394",
+        "name": "Blades of the Crown",
+        "type": "House Escher",
+        "owner": "Askbugsy"
+      }
+    },
+    {
+      "id": "a54433d9-a878-4515-beda-5dfbe39d503e",
+      "name": "Scorpio",
+      "type": "Gang Sister",
+      "subtypes": [
+        "Ganger"
+      ],
+      "cost": 70,
+      "xp": 4,
+      "kills": 0,
+      "status": "active",
+      "stats": {
+        "movement": 5,
+        "weapon_skill": 4,
+        "ballistic_skill": 4,
+        "strength": 3,
+        "toughness": 3,
+        "wounds": 1,
+        "initiative": 3,
+        "attacks": 1,
+        "leadership": 7,
+        "cool": 7,
+        "willpower": 7,
+        "intelligence": 7,
+        "save": null
+      },
+      "skills": [],
+      "special_rules": [
+        "Gang Fighter (Ganger)",
+        "Promotion (Escher Specialist)"
+      ],
+      "wargear": [],
+      "weapons": [
+        {
+          "name": "Smoke grenades",
+          "profiles": [
+            {
+              "name": "Smoke grenades",
+              "range_short": "-",
+              "range_long": "Sx3",
+              "acc_short": "-",
+              "acc_long": "-",
+              "strength": "-",
+              "ap": "-",
+              "damage": "-",
+              "ammo": "4+",
+              "traits": "Blast (*), Grenade, Smoke"
+            }
+          ]
+        },
+        {
+          "name": "Lasgun",
+          "profiles": [
+            {
+              "name": "Lasgun",
+              "range_short": "18\"",
+              "range_long": "24\"",
+              "acc_short": "+1",
+              "acc_long": "-",
+              "strength": "3",
+              "ap": "-",
+              "damage": "1",
+              "ammo": "2+",
+              "traits": "Plentiful"
+            }
+          ]
+        }
+      ],
+      "injuries": [],
+      "advancements": [],
+      "gang": {
+        "id": "67be136f-26c2-4476-978f-5cd46d4b9394",
+        "name": "Blades of the Crown",
+        "type": "House Escher",
+        "owner": "Askbugsy"
+      }
+    },
+    {
+      "id": "c951d33a-9873-4a46-b0dd-b2fbadedb745",
+      "name": "Miss Whips",
+      "type": "Gang Sister",
+      "subtypes": [
+        "Ganger"
+      ],
+      "cost": 75,
+      "xp": 4,
+      "kills": 0,
+      "status": "active",
+      "stats": {
+        "movement": 5,
+        "weapon_skill": 4,
+        "ballistic_skill": 4,
+        "strength": 3,
+        "toughness": 3,
+        "wounds": 1,
+        "initiative": 3,
+        "attacks": 1,
+        "leadership": 7,
+        "cool": 7,
+        "willpower": 7,
+        "intelligence": 7,
+        "save": null
+      },
+      "skills": [],
+      "special_rules": [
+        "Gang Fighter (Ganger)",
+        "Promotion (Escher Specialist)"
+      ],
+      "wargear": [],
+      "weapons": [
+        {
+          "name": "Shock whip",
+          "profiles": [
+            {
+              "name": "Shock whip",
+              "range_short": "E",
+              "range_long": "3\"",
+              "acc_short": "-1",
+              "acc_long": "-",
+              "strength": "S+1",
+              "ap": "-",
+              "damage": "1",
+              "ammo": "-",
+              "traits": "Melee, Shock, Versatile"
+            }
+          ]
+        }
+      ],
+      "injuries": [
+        "Critical Injury"
+      ],
+      "advancements": [],
+      "gang": {
+        "id": "67be136f-26c2-4476-978f-5cd46d4b9394",
+        "name": "Blades of the Crown",
+        "type": "House Escher",
+        "owner": "Askbugsy"
+      }
+    },
+    {
+      "id": "3ba5de58-a38e-47f0-a090-2dc73dd3ae74",
+      "name": "Vixen",
+      "type": "Little Sister",
+      "subtypes": [
+        "Juve"
+      ],
+      "cost": 45,
+      "xp": 1,
+      "kills": 0,
+      "status": "active",
+      "stats": {
+        "movement": 5,
+        "weapon_skill": 4,
+        "ballistic_skill": 5,
+        "strength": 3,
+        "toughness": 3,
+        "wounds": 1,
+        "initiative": 3,
+        "attacks": 1,
+        "leadership": 8,
+        "cool": 8,
+        "willpower": 8,
+        "intelligence": 8,
+        "save": null
+      },
+      "skills": [],
+      "special_rules": [
+        "Gang Fighter (Juve)",
+        "Promotion (Escher Specialist)",
+        "Fast Learner"
+      ],
+      "wargear": [],
+      "weapons": [
+        {
+          "name": "Stub gun",
+          "profiles": [
+            {
+              "name": "Stub gun",
+              "range_short": "6\"",
+              "range_long": "12\"",
+              "acc_short": "+2",
+              "acc_long": "-",
+              "strength": "3",
+              "ap": "-",
+              "damage": "1",
+              "ammo": "4+",
+              "traits": "Plentiful, Sidearm"
+            }
+          ]
+        },
+        {
+          "name": "Stiletto knife",
+          "profiles": [
+            {
+              "name": "Stiletto knife",
+              "range_short": "-",
+              "range_long": "E",
+              "acc_short": "-",
+              "acc_long": "-",
+              "strength": "-",
+              "ap": "-",
+              "damage": "-",
+              "ammo": "-",
+              "traits": "Melee, Toxin"
+            }
+          ]
+        }
+      ],
+      "injuries": [],
+      "advancements": [],
+      "gang": {
+        "id": "67be136f-26c2-4476-978f-5cd46d4b9394",
+        "name": "Blades of the Crown",
+        "type": "House Escher",
+        "owner": "Askbugsy"
+      }
+    },
+    {
+      "id": "e1d6e326-da56-4b9d-ae44-c599a0011d21",
+      "name": "Fang",
+      "type": "Little Sister",
+      "subtypes": [
+        "Juve"
+      ],
+      "cost": 60,
+      "xp": 1,
+      "kills": 0,
+      "status": "active",
+      "stats": {
+        "movement": 5,
+        "weapon_skill": 4,
+        "ballistic_skill": 5,
+        "strength": 3,
+        "toughness": 3,
+        "wounds": 1,
+        "initiative": 3,
+        "attacks": 1,
+        "leadership": 8,
+        "cool": 8,
+        "willpower": 8,
+        "intelligence": 8,
+        "save": null
+      },
+      "skills": [],
+      "special_rules": [
+        "Gang Fighter (Juve)",
+        "Promotion (Escher Specialist)",
+        "Fast Learner"
+      ],
+      "wargear": [],
+      "weapons": [
+        {
+          "name": "Smoke grenades",
+          "profiles": [
+            {
+              "name": "Smoke grenades",
+              "range_short": "-",
+              "range_long": "Sx3",
+              "acc_short": "-",
+              "acc_long": "-",
+              "strength": "-",
+              "ap": "-",
+              "damage": "-",
+              "ammo": "4+",
+              "traits": "Blast (*), Grenade, Smoke"
+            }
+          ]
+        },
+        {
+          "name": "Stiletto knife",
+          "profiles": [
+            {
+              "name": "Stiletto knife",
+              "range_short": "-",
+              "range_long": "E",
+              "acc_short": "-",
+              "acc_long": "-",
+              "strength": "-",
+              "ap": "-",
+              "damage": "-",
+              "ammo": "-",
+              "traits": "Melee, Toxin"
+            }
+          ]
+        },
+        {
+          "name": "Stub gun",
+          "profiles": [
+            {
+              "name": "Stub gun",
+              "range_short": "6\"",
+              "range_long": "12\"",
+              "acc_short": "+2",
+              "acc_long": "-",
+              "strength": "3",
+              "ap": "-",
+              "damage": "1",
+              "ammo": "4+",
+              "traits": "Plentiful, Sidearm"
+            }
+          ]
+        }
+      ],
+      "injuries": [],
+      "advancements": [],
+      "gang": {
+        "id": "67be136f-26c2-4476-978f-5cd46d4b9394",
+        "name": "Blades of the Crown",
+        "type": "House Escher",
+        "owner": "Askbugsy"
+      }
+    },
+    {
+      "id": "ebf500d5-2883-471f-9f6c-ac52440561ed",
+      "name": "Talon",
+      "type": "Little Sister",
+      "subtypes": [
+        "Juve"
+      ],
+      "cost": 45,
+      "xp": 1,
+      "kills": 0,
+      "status": "active",
+      "stats": {
+        "movement": 5,
+        "weapon_skill": 4,
+        "ballistic_skill": 5,
+        "strength": 3,
+        "toughness": 3,
+        "wounds": 1,
+        "initiative": 3,
+        "attacks": 1,
+        "leadership": 8,
+        "cool": 8,
+        "willpower": 8,
+        "intelligence": 8,
+        "save": null
+      },
+      "skills": [],
+      "special_rules": [
+        "Gang Fighter (Juve)",
+        "Promotion (Escher Specialist)",
+        "Fast Learner"
+      ],
+      "wargear": [],
+      "weapons": [
+        {
+          "name": "Stiletto knife",
+          "profiles": [
+            {
+              "name": "Stiletto knife",
+              "range_short": "-",
+              "range_long": "E",
+              "acc_short": "-",
+              "acc_long": "-",
+              "strength": "-",
+              "ap": "-",
+              "damage": "-",
+              "ammo": "-",
+              "traits": "Melee, Toxin"
+            }
+          ]
+        },
+        {
+          "name": "Stub gun",
+          "profiles": [
+            {
+              "name": "Stub gun",
+              "range_short": "6\"",
+              "range_long": "12\"",
+              "acc_short": "+2",
+              "acc_long": "-",
+              "strength": "3",
+              "ap": "-",
+              "damage": "1",
+              "ammo": "4+",
+              "traits": "Plentiful, Sidearm"
+            }
+          ]
+        }
+      ],
+      "injuries": [],
+      "advancements": [],
+      "gang": {
+        "id": "67be136f-26c2-4476-978f-5cd46d4b9394",
+        "name": "Blades of the Crown",
+        "type": "House Escher",
+        "owner": "Askbugsy"
+      }
+    },
+    {
+      "id": "3036e33b-5573-4a41-bf2b-af6cd5dcea0a",
+      "name": "Orrus",
+      "type": "Orrus Spyre Hunter",
+      "subtypes": [
+        "Champion"
+      ],
+      "cost": 350,
+      "xp": 0,
+      "kills": 0,
+      "status": "active",
+      "stats": {
+        "movement": 5,
+        "weapon_skill": 3,
+        "ballistic_skill": 3,
+        "strength": 3,
+        "toughness": 4,
+        "wounds": 3,
+        "initiative": 3,
+        "attacks": 2,
+        "leadership": 7,
+        "cool": 5,
+        "willpower": 6,
+        "intelligence": 6,
+        "save": null
+      },
+      "skills": [
+        "Rain of Blows"
+      ],
+      "special_rules": [
+        "Spyre Hunter"
+      ],
+      "wargear": [
+        "Orrus hunting rig"
+      ],
+      "weapons": [
+        {
+          "name": "Orrus power talons",
+          "profiles": [
+            {
+              "name": "Orrus power talons",
+              "range_short": "-",
+              "range_long": "E",
+              "acc_short": "-",
+              "acc_long": "-",
+              "strength": "S+1",
+              "ap": "-3",
+              "damage": "1",
+              "ammo": "-",
+              "traits": "Melee, Paired, Power"
+            }
+          ]
+        },
+        {
+          "name": "Bolt launcher",
+          "profiles": [
+            {
+              "name": "Bolt launcher",
+              "range_short": "8\"",
+              "range_long": "20\"",
+              "acc_short": "+1",
+              "acc_long": "-",
+              "strength": "4",
+              "ap": "-1",
+              "damage": "1",
+              "ammo": "4+",
+              "traits": "Rapid Fire (1), Sidearm"
+            }
+          ]
+        },
+        {
+          "name": "Bolt launcher",
+          "profiles": [
+            {
+              "name": "Bolt launcher",
+              "range_short": "8\"",
+              "range_long": "20\"",
+              "acc_short": "+1",
+              "acc_long": "-",
+              "strength": "4",
+              "ap": "-1",
+              "damage": "1",
+              "ammo": "4+",
+              "traits": "Rapid Fire (1), Sidearm"
+            }
+          ]
+        }
+      ],
+      "injuries": [],
+      "advancements": [],
+      "gang": {
+        "id": "26a8d1ca-2689-43af-adfd-fad6cdfeb306",
+        "name": "Spyer Hunting Party",
+        "type": "Spyre Hunting Party",
+        "owner": "Carter13"
+      }
+    },
+    {
+      "id": "4b0c8bba-4a4a-4895-a47b-a4d6a58db25e",
+      "name": "Yeld",
+      "type": "Yeld Spyre Hunter",
+      "subtypes": [
+        "Champion"
+      ],
+      "cost": 220,
+      "xp": 0,
+      "kills": 0,
+      "status": "active",
+      "stats": {
+        "movement": 7,
+        "weapon_skill": 4,
+        "ballistic_skill": 3,
+        "strength": 3,
+        "toughness": 3,
+        "wounds": 2,
+        "initiative": 3,
+        "attacks": 2,
+        "leadership": 7,
+        "cool": 5,
+        "willpower": 6,
+        "intelligence": 6,
+        "save": null
+      },
+      "skills": [
+        "Mighty Leap"
+      ],
+      "special_rules": [
+        "Spyre Hunter"
+      ],
+      "wargear": [
+        "Yeld hunting rig"
+      ],
+      "weapons": [
+        {
+          "name": "Yeld wings",
+          "profiles": [
+            {
+              "name": "Yeld wings",
+              "range_short": "-",
+              "range_long": "E",
+              "acc_short": "-",
+              "acc_long": "-",
+              "strength": "S+1",
+              "ap": "-1",
+              "damage": "1",
+              "ammo": "-",
+              "traits": "Melee"
+            }
+          ]
+        },
+        {
+          "name": "Paired Yeld missile gauntlets",
+          "profiles": [
+            {
+              "name": "Paired Yeld missile gauntlets",
+              "range_short": "15\"",
+              "range_long": "30\"",
+              "acc_short": "-",
+              "acc_long": "-",
+              "strength": "5",
+              "ap": "-",
+              "damage": "1",
+              "ammo": "4+",
+              "traits": "Knockback, Rapid Fire (1)"
+            }
+          ]
+        }
+      ],
+      "injuries": [],
+      "advancements": [],
+      "gang": {
+        "id": "26a8d1ca-2689-43af-adfd-fad6cdfeb306",
+        "name": "Spyer Hunting Party",
+        "type": "Spyre Hunting Party",
+        "owner": "Carter13"
+      }
+    },
+    {
+      "id": "71a82e5a-2da2-4981-af9a-7d6533c4576c",
+      "name": "Hunt master",
+      "type": "Spyre Hunt Master",
+      "subtypes": [
+        "Leader"
+      ],
+      "cost": 245,
+      "xp": 0,
+      "kills": 0,
+      "status": "active",
+      "stats": {
+        "movement": 6,
+        "weapon_skill": 2,
+        "ballistic_skill": 3,
+        "strength": 3,
+        "toughness": 3,
+        "wounds": 3,
+        "initiative": 3,
+        "attacks": 3,
+        "leadership": 7,
+        "cool": 5,
+        "willpower": 6,
+        "intelligence": 6,
+        "save": null
+      },
+      "skills": [
+        "Commanding Presence"
+      ],
+      "special_rules": [
+        "Gang Leader",
+        "Spyre Hunter",
+        "Experienced Hunter"
+      ],
+      "wargear": [
+        "Sovereign hunting rig"
+      ],
+      "weapons": [
+        {
+          "name": "Mirror shield",
+          "profiles": [
+            {
+              "name": "Mirror shield",
+              "range_short": "4\"",
+              "range_long": "8\"",
+              "acc_short": "-",
+              "acc_long": "-1",
+              "strength": "-",
+              "ap": "-",
+              "damage": "-",
+              "ammo": "3+",
+              "traits": "Energy Shield, Flash"
+            }
+          ]
+        },
+        {
+          "name": "Naga blade",
+          "profiles": [
+            {
+              "name": "Naga blade",
+              "range_short": "E",
+              "range_long": "2\"",
+              "acc_short": "-",
+              "acc_long": "-",
+              "strength": "S+2",
+              "ap": "-1",
+              "damage": "2",
+              "ammo": "-",
+              "traits": "Disarm, Melee, Parry, Versatile"
+            }
+          ]
+        }
+      ],
+      "injuries": [],
+      "advancements": [],
+      "gang": {
+        "id": "26a8d1ca-2689-43af-adfd-fad6cdfeb306",
+        "name": "Spyer Hunting Party",
+        "type": "Spyre Hunting Party",
+        "owner": "Carter13"
+      }
+    },
+    {
+      "id": "2c0af265-960f-457c-805b-90b1b0af51e1",
+      "name": "Princess b",
+      "type": "Road Captain",
+      "subtypes": [
+        "Leader"
+      ],
+      "cost": 205,
+      "xp": 4,
+      "kills": 0,
+      "status": "active",
+      "stats": {
+        "movement": 5,
+        "weapon_skill": 3,
+        "ballistic_skill": 3,
+        "strength": 3,
+        "toughness": 3,
+        "wounds": 3,
+        "initiative": 4,
+        "attacks": 2,
+        "leadership": 4,
+        "cool": 5,
+        "willpower": 5,
+        "intelligence": 5,
+        "save": null
+      },
+      "skills": [
+        "Counter-attack",
+        "Inspirational"
+      ],
+      "special_rules": [
+        "Gang Leader",
+        "Gang Hierarchy (Leader)",
+        "Tools of the Trade",
+        "Group Activation (2)"
+      ],
+      "wargear": [
+        "Mesh armour"
+      ],
+      "weapons": [
+        {
+          "name": "Bolt pistol",
+          "profiles": [
+            {
+              "name": "Bolt pistol",
+              "range_short": "6”",
+              "range_long": "12”",
+              "acc_short": "+1",
+              "acc_long": "-",
+              "strength": "4",
+              "ap": "-1",
+              "damage": "2",
+              "ammo": "6+",
+              "traits": "Sidearm"
+            }
+          ]
+        },
+        {
+          "name": "Chainsword",
+          "profiles": [
+            {
+              "name": "Chainsword",
+              "range_short": "-",
+              "range_long": "E",
+              "acc_short": "-",
+              "acc_long": "+1",
+              "strength": "S",
+              "ap": "-1",
+              "damage": "1",
+              "ammo": "-",
+              "traits": "Melee, Parry, Rending"
+            }
+          ]
+        },
+        {
+          "name": "Fighting knife",
+          "profiles": [
+            {
+              "name": "Fighting knife",
+              "range_short": "-",
+              "range_long": "E",
+              "acc_short": "-",
+              "acc_long": "-",
+              "strength": "S",
+              "ap": "-1",
+              "damage": "1",
+              "ammo": "-",
+              "traits": "Backstab, Melee"
+            }
+          ]
+        }
+      ],
+      "injuries": [],
+      "advancements": [],
+      "gang": {
+        "id": "51230387-8d54-4645-a24f-5264e8807b01",
+        "name": "Chasos hunters 2.0",
+        "type": "House Orlock",
+        "owner": "Viking12"
+      }
+    },
+    {
+      "id": "8b06a282-a28a-46dd-a2c6-d6f712a19c4a",
+      "name": "Big lad",
+      "type": "Arms Master",
+      "subtypes": [
+        "Champion"
+      ],
+      "cost": 380,
+      "xp": 4,
+      "kills": 0,
+      "status": "active",
+      "stats": {
+        "movement": 5,
+        "weapon_skill": 3,
+        "ballistic_skill": 3,
+        "strength": 3,
+        "toughness": 3,
+        "wounds": 2,
+        "initiative": 4,
+        "attacks": 2,
+        "leadership": 5,
+        "cool": 6,
+        "willpower": 6,
+        "intelligence": 6,
+        "save": null
+      },
+      "skills": [
+        "Nerves of Steel",
+        "Inspirational"
+      ],
+      "special_rules": [
+        "Gang Hierarchy (Champion)",
+        "Tools of the Trade",
+        "Group Activation (1)",
+        "Rule of Iron"
+      ],
+      "wargear": [
+        "Mesh armour",
+        "Cyber-mastiff",
+        "Cred sniffer"
+      ],
+      "weapons": [
+        {
+          "name": "Meltagun",
+          "profiles": [
+            {
+              "name": "Meltagun",
+              "range_short": "6\"",
+              "range_long": "12\"",
+              "acc_short": "+1",
+              "acc_long": "-",
+              "strength": "8",
+              "ap": "-4",
+              "damage": "3",
+              "ammo": "4+",
+              "traits": "Melta, Scarce"
+            }
+          ]
+        }
+      ],
+      "injuries": [],
+      "advancements": [],
+      "gang": {
+        "id": "51230387-8d54-4645-a24f-5264e8807b01",
+        "name": "Chasos hunters 2.0",
+        "type": "House Orlock",
+        "owner": "Viking12"
+      }
+    },
+    {
+      "id": "b618a2c2-5046-4c37-9a1d-8a40530721c4",
+      "name": "Cyber-mastiff",
+      "type": "Cyber-mastiff",
+      "subtypes": [
+        "Exotic Beast"
+      ],
+      "cost": 0,
+      "xp": 2,
+      "kills": 0,
+      "status": "active",
+      "stats": {
+        "movement": 5,
+        "weapon_skill": 3,
+        "ballistic_skill": 0,
+        "strength": 3,
+        "toughness": 3,
+        "wounds": 1,
+        "initiative": 4,
+        "attacks": 1,
+        "leadership": 7,
+        "cool": 6,
+        "willpower": 8,
+        "intelligence": 8,
+        "save": null
+      },
+      "skills": [],
+      "special_rules": [
+        "Watchdog",
+        "Loyal Protector"
+      ],
+      "wargear": [],
+      "weapons": [
+        {
+          "name": "Savage bite",
+          "profiles": [
+            {
+              "name": "Savage Bite",
+              "range_short": "-",
+              "range_long": "E",
+              "acc_short": "-",
+              "acc_long": "-",
+              "strength": "S",
+              "ap": "-2",
+              "damage": "1",
+              "ammo": "-",
+              "traits": "Disarm, Melee"
+            }
+          ]
+        }
+      ],
+      "injuries": [],
+      "advancements": [],
+      "gang": {
+        "id": "51230387-8d54-4645-a24f-5264e8807b01",
+        "name": "Chasos hunters 2.0",
+        "type": "House Orlock",
+        "owner": "Viking12"
+      }
+    },
+    {
+      "id": "079fc79d-658e-4ab5-b67b-54e2bee41b08",
+      "name": "Jumpman",
+      "type": "Wrecker",
+      "subtypes": [
+        "Prospect"
+      ],
+      "cost": 145,
+      "xp": 3,
+      "kills": 0,
+      "status": "recovery",
+      "stats": {
+        "movement": 5,
+        "weapon_skill": 5,
+        "ballistic_skill": 4,
+        "strength": 3,
+        "toughness": 3,
+        "wounds": 1,
+        "initiative": 3,
+        "attacks": 1,
+        "leadership": 9,
+        "cool": 8,
+        "willpower": 8,
+        "intelligence": 8,
+        "save": null
+      },
+      "skills": [
+        "Mighty Leap",
+        "Dodge"
+      ],
+      "special_rules": [
+        "Tools of the Trade",
+        "Gang Fighter (Prospect)",
+        "Promotion (Orlock Road Sergeant and Arms Master)",
+        "Hot-headed",
+        "Fast Learner"
+      ],
+      "wargear": [
+        "Jump booster",
+        "Flak armour"
+      ],
+      "weapons": [
+        {
+          "name": "Krak grenades",
+          "profiles": [
+            {
+              "name": "Krak grenades",
+              "range_short": "-",
+              "range_long": "Sx3",
+              "acc_short": "-",
+              "acc_long": "-1",
+              "strength": "6",
+              "ap": "-2",
+              "damage": "2",
+              "ammo": "4+",
+              "traits": "Demolitions, Grenade"
+            }
+          ]
+        },
+        {
+          "name": "Sawn-off shotgun",
+          "profiles": [
+            {
+              "name": "Sawn-off shotgun",
+              "range_short": "",
+              "range_long": "",
+              "acc_short": "",
+              "acc_long": "",
+              "strength": "",
+              "ap": "",
+              "damage": "",
+              "ammo": "",
+              "traits": ""
+            },
+            {
+              "name": "- scatter ammo",
+              "range_short": "4\"",
+              "range_long": "8\"",
+              "acc_short": "+2",
+              "acc_long": "-",
+              "strength": "3",
+              "ap": "-",
+              "damage": "1",
+              "ammo": "6+",
+              "traits": "Plentiful, Scattershot"
+            },
+            {
+              "name": "- solid ammo",
+              "range_short": "4\"",
+              "range_long": "8\"",
+              "acc_short": "-",
+              "acc_long": "-2",
+              "strength": "4",
+              "ap": "-",
+              "damage": "2",
+              "ammo": "6+",
+              "traits": "Knockback, Plentiful"
+            }
+          ]
+        },
+        {
+          "name": "Solid ammo (Sawn-off shotgun)",
+          "profiles": [
+            {
+              "name": "- solid ammo",
+              "range_short": "4\"",
+              "range_long": "8\"",
+              "acc_short": "-",
+              "acc_long": "-2",
+              "strength": "4",
+              "ap": "-",
+              "damage": "2",
+              "ammo": "6+",
+              "traits": "Knockback, Plentiful"
+            }
+          ]
+        },
+        {
+          "name": "Fighting knife",
+          "profiles": [
+            {
+              "name": "Fighting knife",
+              "range_short": "-",
+              "range_long": "E",
+              "acc_short": "-",
+              "acc_long": "-",
+              "strength": "S",
+              "ap": "-1",
+              "damage": "1",
+              "ammo": "-",
+              "traits": "Backstab, Melee"
+            }
+          ]
+        }
+      ],
+      "injuries": [
+        "Hobbled"
+      ],
+      "advancements": [],
+      "gang": {
+        "id": "51230387-8d54-4645-a24f-5264e8807b01",
+        "name": "Chasos hunters 2.0",
+        "type": "House Orlock",
+        "owner": "Viking12"
+      }
+    },
+    {
+      "id": "dda0ff47-27b9-4b66-9e34-2b917345d3cc",
+      "name": "Jump man 2.0",
+      "type": "Wrecker",
+      "subtypes": [
+        "Prospect"
+      ],
+      "cost": 110,
+      "xp": 2,
+      "kills": 0,
+      "status": "active",
+      "stats": {
+        "movement": 6,
+        "weapon_skill": 5,
+        "ballistic_skill": 4,
+        "strength": 3,
+        "toughness": 3,
+        "wounds": 1,
+        "initiative": 3,
+        "attacks": 1,
+        "leadership": 9,
+        "cool": 8,
+        "willpower": 8,
+        "intelligence": 8,
+        "save": null
+      },
+      "skills": [
+        "Mighty Leap"
+      ],
+      "special_rules": [
+        "Tools of the Trade",
+        "Gang Fighter (Prospect)",
+        "Promotion (Orlock Road Sergeant and Arms Master)",
+        "Hot-headed",
+        "Fast Learner"
+      ],
+      "wargear": [
+        "Jump booster",
+        "Flak armour"
+      ],
+      "weapons": [
+        {
+          "name": "Bolt pistol",
+          "profiles": [
+            {
+              "name": "Bolt pistol",
+              "range_short": "6”",
+              "range_long": "12”",
+              "acc_short": "+1",
+              "acc_long": "-",
+              "strength": "4",
+              "ap": "-1",
+              "damage": "2",
+              "ammo": "6+",
+              "traits": "Sidearm"
+            }
+          ]
+        }
+      ],
+      "injuries": [],
+      "advancements": [],
+      "gang": {
+        "id": "51230387-8d54-4645-a24f-5264e8807b01",
+        "name": "Chasos hunters 2.0",
+        "type": "House Orlock",
+        "owner": "Viking12"
+      }
+    },
+    {
+      "id": "c1c39a92-032a-4bb2-8222-c9942172d153",
+      "name": "Specs",
+      "type": "Gunner",
+      "subtypes": [
+        "Specialist"
+      ],
+      "cost": 80,
+      "xp": 1,
+      "kills": 0,
+      "status": "active",
+      "stats": {
+        "movement": 5,
+        "weapon_skill": 4,
+        "ballistic_skill": 4,
+        "strength": 3,
+        "toughness": 3,
+        "wounds": 1,
+        "initiative": 4,
+        "attacks": 1,
+        "leadership": 6,
+        "cool": 7,
+        "willpower": 7,
+        "intelligence": 7,
+        "save": null
+      },
+      "skills": [],
+      "special_rules": [
+        "Gang Fighter (Specialist)",
+        "Tools of the Trade"
+      ],
+      "wargear": [],
+      "weapons": [
+        {
+          "name": "Stub gun",
+          "profiles": [
+            {
+              "name": "Stub gun",
+              "range_short": "6\"",
+              "range_long": "12\"",
+              "acc_short": "+2",
+              "acc_long": "-",
+              "strength": "3",
+              "ap": "-",
+              "damage": "1",
+              "ammo": "4+",
+              "traits": "Plentiful, Sidearm"
+            }
+          ]
+        },
+        {
+          "name": "Frag grenades",
+          "profiles": [
+            {
+              "name": "Frag grenades",
+              "range_short": "-",
+              "range_long": "Sx3",
+              "acc_short": "-",
+              "acc_long": "-",
+              "strength": "3",
+              "ap": "-",
+              "damage": "1",
+              "ammo": "4+",
+              "traits": "Blast (3\"), Grenade, Knockback"
+            }
+          ]
+        }
+      ],
+      "injuries": [
+        "Critical Injury"
+      ],
+      "advancements": [],
+      "gang": {
+        "id": "51230387-8d54-4645-a24f-5264e8807b01",
+        "name": "Chasos hunters 2.0",
+        "type": "House Orlock",
+        "owner": "Viking12"
+      }
+    },
+    {
+      "id": "61921262-9865-4ed9-ab6f-e783aae0a2f2",
+      "name": "Shit house",
+      "type": "Gunner",
+      "subtypes": [
+        "Specialist"
+      ],
+      "cost": 45,
+      "xp": 1,
+      "kills": 0,
+      "status": "killed",
+      "stats": {
+        "movement": 5,
+        "weapon_skill": 4,
+        "ballistic_skill": 4,
+        "strength": 3,
+        "toughness": 3,
+        "wounds": 1,
+        "initiative": 4,
+        "attacks": 1,
+        "leadership": 6,
+        "cool": 7,
+        "willpower": 7,
+        "intelligence": 7,
+        "save": null
+      },
+      "skills": [],
+      "special_rules": [
+        "Gang Fighter (Specialist)",
+        "Tools of the Trade"
+      ],
+      "wargear": [],
+      "weapons": [],
+      "injuries": [],
+      "advancements": [],
+      "gang": {
+        "id": "51230387-8d54-4645-a24f-5264e8807b01",
+        "name": "Chasos hunters 2.0",
+        "type": "House Orlock",
+        "owner": "Viking12"
+      }
+    }
+  ]
+}

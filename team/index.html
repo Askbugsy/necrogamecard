@@ -1739,6 +1739,39 @@ function mmProgress(done, total) {
   document.getElementById("gangSub").textContent = "Loading fighters " + done + " of " + total + "…";
 }
 
+// ---- Saved campaign snapshot (data/campaign-d62f4efa.json) ----
+// Loading from the snapshot makes no Munda calls. Refresh from Munda still works for live data.
+const SNAP_URL = "../data/campaign-d62f4efa.json";
+let SNAP_CACHE = null;
+
+async function loadSnapshot() {
+  if (SNAP_CACHE) return SNAP_CACHE;
+  try {
+    const r = await fetch(SNAP_URL, { cache: "no-cache" });
+    if (!r.ok) return null;
+    SNAP_CACHE = await r.json();
+    return SNAP_CACHE;
+  } catch (e) {
+    return null; // file:// or offline: fall back to Munda
+  }
+}
+
+// Turns a snapshot fighter back into the Munda shape mmMapFighter already understands.
+function snapshotToMunda(sf) {
+  const effects = [
+    ...(sf.injuries || []).map(name => ({ category: "injuries", name })),
+    ...(sf.advancements || []).map(name => ({ category: "advancements", name }))
+  ];
+  return {
+    id: sf.id, name: sf.name, type: sf.type, subtypes: sf.subtypes || [],
+    cost: sf.cost, xp: sf.xp, kills: sf.kills,
+    killed: sf.status === "killed", retired: sf.status === "retired",
+    enslaved: sf.status === "enslaved", captured: sf.status === "captured", recovery: sf.status === "injured" ? "injured" : null,
+    stats: sf.stats, skills: sf.skills || [], special_rules: sf.special_rules || [],
+    weapons: sf.weapons || [], wargear_items: (sf.wargear || []).map(name => ({ name })), effects
+  };
+}
+
 async function apiLoadCampaign() {
   const btn = document.getElementById("apiCampaignBtn");
   const msg = document.getElementById("apiStatus");
@@ -1751,7 +1784,12 @@ async function apiLoadCampaign() {
   msg.className = "import-status";
   msg.textContent = "Finding gangs…";
   try {
-    mmGangs = mmFindGangs(await mmGet("campaigns", id));
+    const snap = await loadSnapshot();
+    if (snap && snap.campaign_id === id) {
+      mmGangs = snap.gangs.map(g => Object.assign({}, g, { source: "snapshot" }));
+    } else {
+      mmGangs = mmFindGangs(await mmGet("campaigns", id));
+    }
     const sel = document.getElementById("apiGangSelect");
     sel.innerHTML = "";
     mmGangs.forEach((g, i) => {
@@ -1782,6 +1820,19 @@ async function apiLoadCampaign() {
 async function apiLoadGang() {
   const g = mmGangs[document.getElementById("apiGangSelect").value];
   if (!g) return;
+  if (g.source === "snapshot") {
+    // No Munda calls: build the gang straight from the saved snapshot
+    const snap = SNAP_CACHE;
+    GANG = mmMapGang(g);
+    MM_SOURCE = { gangId: g.id, updatedAt: Date.parse(snap.crawled_at) || Date.now() };
+    ROSTER = snap.fighters.filter(f => f.gang.id === g.id).map(sf => mmMapFighter(snapshotToMunda(sf)));
+    state = { selectedId: null, round: 1, statuses: {}, ticks: {}, picks: {}, pickMax: 0, pickCr: 0, insane: {}, insaneRoll: {}, notes: {} };
+    showPlay();
+    ensureDefaults();
+    saveAll();
+    renderAll();
+    return;
+  }
   const btn = document.getElementById("apiGangBtn");
   const msg = document.getElementById("apiStatus");
   btn.disabled = true;
