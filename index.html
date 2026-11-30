@@ -909,6 +909,9 @@
           <select id="dlArmour" onchange="dlSetArmour(this.value)">
             <option value="none">None / Unarmoured</option>
             <option value="flak">Flak armour (6+)</option>
+            <option value="hardened-flak">Hardened flak armour (6+)</option>
+            <option value="layered">Layered flak armour (5+)</option>
+            <option value="hardened-layered">Hardened layered flak armour (5+)</option>
             <option value="hazard">Hazard suit (6+)</option>
             <option value="mesh">Mesh armour (5+)</option>
             <option value="light">Light carapace (4+)</option>
@@ -918,13 +921,14 @@
         </label>
         <div class="dl-toggles">
           <label><input type="checkbox" onchange="dlSetDef('undersuit', this.checked)"> Armoured undersuit (+1)</label>
-          <label><input type="checkbox" onchange="dlSetDef('shield', this.checked)"> Ceramite / Subjugator shield (+2 frontal)</label>
+          <label><input type="checkbox" id="dlShCer" onchange="dlSetShield('ceramite', this.checked)"> Ceramite shield (+2 front, ranged and melee)</label>
+          <label><input type="checkbox" id="dlShSub" onchange="dlSetShield('subjugator', this.checked)"> Subjugator / Vigilance shield (+2 melee, +1 ranged, front)</label>
           <label><input type="checkbox" onchange="dlSetDef('rear', this.checked)"> Attack from rear arc</label>
         </div>
         <div class="dl-stats" id="dlDefStats"></div>
         <div class="dl-toggles">
           <label><input type="checkbox" onchange="dlSetDef('parry', this.checked)"> Defender has Parry</label>
-          <label><input type="checkbox" onchange="dlSetDef('respirator', this.checked)"> Respirator (+1 vs Gas)</label>
+          <label><input type="checkbox" onchange="dlSetDef('respirator', this.checked)"> Respirator (Gas: +2 T, or +3 with hazard suit)</label>
           <label id="dlProneWrap"><input type="checkbox" onchange="dlSetDef('proneCover', this.checked)"> Prone in cover (+1 save, ranged)</label>
           <label>Field save
             <select onchange="dlSetDef('field', +this.value)" style="width:auto;margin-left:4px">
@@ -1789,7 +1793,7 @@ const dl = {
   field: 0,
   armour: "custom",   // none | flak | hazard | mesh | light | heavy | custom (uses the Sv stepper)
   undersuit: false,
-  shield: false,
+  shield: null,      // null | "ceramite" | "subjugator"
   rear: false,
   proneCover: false
 };
@@ -1829,12 +1833,16 @@ function dlWoundTarget(str, t) {
 }
 
 // Defender's armour save before AP. Armour sets the base, modifiers stack on top.
+// There is no cap before AP; the natural 1 rule is handled when the final save is shown.
 function dlBaseSave(w) {
-  const blastOrTemplate = dlHas(w.traits, "blast") || dlHas(w.traits, "template");
+  const tmpl = dlHas(w.traits, "template");
+  const blast = dlHas(w.traits, "blast");
+  const melee = dlIsMelee(w);
   let sv;
   switch (dl.armour) {
     case "none": sv = 7; break;
-    case "flak": sv = blastOrTemplate ? 5 : 6; break;
+    case "flak": case "hardened-flak": sv = blast || tmpl ? 5 : 6; break;
+    case "layered": case "hardened-layered": sv = blast || tmpl ? 4 : 5; break;
     case "hazard": sv = 6; break;
     case "mesh": sv = 5; break;
     case "light": sv = dl.rear ? 5 : 4; break;
@@ -1842,9 +1850,27 @@ function dlBaseSave(w) {
     default: sv = dl.def.Sv;
   }
   if (dl.undersuit) sv -= 1;
-  if (dl.shield && !dl.rear) sv -= 2;
-  if (!dlIsMelee(w) && dl.proneCover && !blastOrTemplate) sv -= 1;
-  return Math.max(2, sv);
+  // Shields are off when attacked from the rear arc or when prone
+  if (!dl.rear && !dl.proneCover) {
+    if (dl.shield === "ceramite") sv -= 2;
+    else if (dl.shield === "subjugator") sv -= melee ? 2 : 1;
+  }
+  if (!melee && dl.proneCover && !tmpl) sv -= 1;
+  return sv;
+}
+
+// Hardened armour cuts incoming AP by 1, never past -1 (AP -2 becomes -1, AP -1 stays -1).
+function dlEffectiveAP(w) {
+  const ap = dlNum(w.ap);
+  const hardened = dl.armour === "hardened-flak" || dl.armour === "hardened-layered";
+  return hardened && ap <= -2 ? ap + 1 : ap;
+}
+
+// Final save as shown: above 6 is no save; below 2 still needs a 2+ because a natural 1 always fails.
+function dlFormatSave(sv) {
+  if (sv > 6) return "NO SAVE";
+  if (sv < 2) return "2+";
+  return sv + "+";
 }
 
 // Reads armour from equipment names (case-insensitive). Ready for records that list wargear.
@@ -1855,9 +1881,13 @@ function dlArmourFromWargear(names) {
   if (has("heavy carapace")) armour = "heavy";
   else if (has("light carapace")) armour = "light";
   else if (has("mesh")) armour = "mesh";
+  else if (has("hardened layered flak")) armour = "hardened-layered";
+  else if (has("layered flak")) armour = "layered";
+  else if (has("hardened flak")) armour = "hardened-flak";
   else if (has("flak")) armour = "flak";
   else if (has("hazard")) armour = "hazard";
-  return { armour, undersuit: has("undersuit"), shield: has("ceramite shield") || has("subjugator shield") };
+  const shield = has("ceramite shield") ? "ceramite" : (has("subjugator shield") || has("vigilance") ? "subjugator" : null);
+  return { armour, undersuit: has("undersuit"), shield, respirator: has("respirator") };
 }
 
 // Munda does not apply skill effects to weapons. Combat Virtuoso gives Versatile to swords and stilettos,
@@ -1890,8 +1920,11 @@ function dlRender() {
   // Flesh Wounds lower Toughness for every wound, toxin and gas check
   const fw = d.fleshWounds || 0;
   const baseT = Math.max(1, d.T - fw);
-  const effT = Math.max(1, baseT - (melee && a.chem && toxin ? 1 : 0));
-  const gasT = effT + (dl.respirator || dl.armour === "hazard" ? 1 : 0);
+  const chemOn = a.chem && (toxin || gas);
+  const effT = Math.max(1, baseT - (chemOn ? 1 : 0));
+  // Gas: respirator +2 T, or +3 with a hazard suit (hazard suit alone adds nothing)
+  const gasBonus = dl.respirator && dl.armour === "hazard" ? 3 : dl.respirator ? 2 : 0;
+  const gasT = effT + gasBonus;
   const S = dlStrength(f, w, melee);
 
   // Card 1: hitting on
@@ -1915,22 +1948,28 @@ function dlRender() {
   const rendBadge = rend ? [`Rending: Natural ${rendThr === 6 ? "6" : rendThr + "+"} to wound deals +1 Damage (+1 Injury Die)`] : [];
   let wound;
   if (toxin) {
-    wound = { big: "TOXIN ROLL", small: `D6 + ${S} vs D6 + ${effT}. Attacker ≥ Defender succeeds.${melee && a.chem ? " Chem-Synth on: pass Int check first." : ""}` };
+    wound = { big: "TOXIN ROLL", small: `D6 + ${S} vs D6 + ${effT}. Attacker ≥ Defender succeeds.${a.chem ? " Chem-Synth on: pass Int check first." : ""}` };
   } else if (gas) {
-    wound = { big: "GAS CHECK", small: `Roll D6 ≥ ${gasT} (or natural 6) to inflict an injury roll. D6 below ${gasT} or natural 1 resists.` };
+    wound = { big: "GAS CHECK", small: `Roll D6 > ${gasT} (or natural 6) to suffer an injury roll. D6 ≤ ${gasT} or natural 1 resists.` };
   } else {
     wound = { big: `${dlWoundTarget(S, effT)}+`, small: shock ? "(Hit rolls of 6+ Auto-Wound)" : "" };
   }
   wound.small += dlBadges(rendBadge);
 
   // Card 3: defender save
-  const sv = dlBaseSave(w) - dlNum(w.ap);
-  const armour = sv > 6 ? "NO SAVE" : sv + "+";
-  const ignored = !melee && dl.proneCover && (dlHas(w.traits, "blast") || dlHas(w.traits, "template"));
+  const sv = dlBaseSave(w) - dlEffectiveAP(w);
+  const armourText = dlFormatSave(sv);
+  const immune = dl.armour === "hazard" && (dlHas(w.traits, "blaze") || dlHas(w.traits, "rad-phage"));
+  const notes = [];
+  if (dl.undersuit) notes.push("Natural 1 always fails");
+  if (dl.armour.startsWith("hardened") && dlEffectiveAP(w) !== dlNum(w.ap)) notes.push("Hardened: AP reduced by 1");
+  if (!melee && dl.proneCover && dlHas(w.traits, "template")) notes.push("Prone in cover ignored by Template");
+  if (dl.shield && (dl.rear || dl.proneCover)) notes.push("Shield inactive: rear arc or prone");
   let save;
   if (gas) save = { big: "NO ARMOUR SAVE", small: "Gas ignores armour" };
-  else if (dl.field) save = { big: `Armour: ${armour}`, small: `Field: ${dl.field}+` };
-  else save = { big: armour, small: ignored ? "Prone in cover ignored by Blast/Template" : "" };
+  else if (immune) save = { big: "IMMUNE", small: "Hazard suit: immune to Blaze and Rad-phage" };
+  else if (dl.field) save = { big: `Armour: ${armourText}`, small: `Field: ${dl.field}+` };
+  else save = { big: armourText, small: notes.join(" · ") };
 
   // Card 4: damage and injury
   const dice = dlNum(w.d) || 1;
@@ -1979,12 +2018,13 @@ function dlRenderToggles() {
     html = check("charging", "Charging (+1A)") +
       check("dual", unwieldy ? "Dual Weapons (+1A) — blocked by Unwieldy" : "Dual Weapons (+1A)", unwieldy) +
       check("backstab", "Backstab (+1S)") +
-      check("chem", "Chem-Synth Active (−1 Enemy T on Toxin)") +
+      (dlHas(w.traits, "toxin") || dlHas(w.traits, "gas") ? check("chem", "Chem-Synth Active (−1 Enemy T on Toxin / Gas)") : "") +
       `<label>Assists / Interference <input type="number" min="-2" max="3" value="${a.assists}" style="width:60px" onchange="dlSetAtk('assists', +this.value)"></label>`;
   } else {
     html = `<label><input type="radio" name="dlRange" ${a.range === "short" ? "checked" : ""} onchange="dlSetAtk('range', 'short')"> Short Range</label>` +
       `<label><input type="radio" name="dlRange" ${a.range === "long" ? "checked" : ""} onchange="dlSetAtk('range', 'long')"> Long Range</label>` +
       check("aim", "Aim (+1)") +
+      (dlHas(w.traits, "toxin") || dlHas(w.traits, "gas") ? check("chem", "Chem-Synth Active (−1 Enemy T on Toxin / Gas)") : "") +
       `<label>Cover <select onchange="dlSetAtk('cover', +this.value)" style="width:auto;margin-left:4px">
          <option value="0" ${a.cover === 0 ? "selected" : ""}>Open</option>
          <option value="1" ${a.cover === 1 ? "selected" : ""}>Partial Cover (-1)</option>
@@ -2122,9 +2162,12 @@ function dlRivalChanged() {
     dl.armour = auto.armour;
     dl.undersuit = auto.undersuit;
     dl.shield = auto.shield;
+    dl.respirator = auto.respirator;
     document.getElementById("dlArmour").value = auto.armour;
     document.querySelector('[onchange="dlSetDef(\'undersuit\', this.checked)"]').checked = auto.undersuit;
-    document.querySelector('[onchange="dlSetDef(\'shield\', this.checked)"]').checked = auto.shield;
+    document.getElementById("dlShCer").checked = auto.shield === "ceramite";
+    document.getElementById("dlShSub").checked = auto.shield === "subjugator";
+    document.querySelector('[onchange="dlSetDef(\'respirator\', this.checked)"]').checked = auto.respirator;
     dlRender();
     return;
   }
@@ -2150,6 +2193,14 @@ function dlSetAtk(key, value) {
 
 function dlSetDef(key, value) {
   dl[key] = value;
+  dlRender();
+}
+
+// Ceramite and Subjugator shields are mutually exclusive
+function dlSetShield(kind, on) {
+  dl.shield = on ? kind : null;
+  document.getElementById("dlShCer").checked = dl.shield === "ceramite";
+  document.getElementById("dlShSub").checked = dl.shield === "subjugator";
   dlRender();
 }
 
