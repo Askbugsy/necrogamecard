@@ -1758,18 +1758,55 @@ function openGlossary() {
 function closeGlossary() {
   document.getElementById("glossModal").style.display = "none";
 }
+// Reduce a rule name or a gang item to its base name, e.g. "Rapid Fire (1)" -> "rapid fire"
+function glossBase(s) {
+  return String(s || "").toLowerCase().replace(/\(.*?\)/g, "").replace(/[^a-z' -]/g, "").replace(/\s+/g, " ").trim();
+}
+// Every skill, special rule, wargear item and weapon trait the loaded gang uses
+function gangRuleKeys() {
+  const keys = new Set();
+  const add = s => { const b = glossBase(s); if (b.length >= 4) keys.add(b); };
+  ROSTER.forEach(f => {
+    (f.skills || []).forEach(add);
+    (f.rules || []).forEach(add);
+    (f.wargear || []).forEach(add);
+    (f.weapons || []).forEach(w => (w.traits || []).forEach(add));
+  });
+  return keys;
+}
+// Glossary entries that the loaded gang actually uses
+function gangGlossaryHits() {
+  if (!ROSTER.length) return [];
+  const keys = gangRuleKeys();
+  return GLOSSARY.filter(([, name]) => {
+    const base = glossBase(name);
+    return base.length >= 4 && keys.has(base);
+  });
+}
 function renderGlossary() {
   const q = document.getElementById("glossSearch").value.trim().toLowerCase();
   const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const rows = list => {
+    const sections = [...new Set(list.map(h => h[0]))];
+    return sections.map(sec => `
+        <h3 style="margin:14px 0 6px;font-size:14px;text-transform:uppercase;letter-spacing:.05em;color:#555">${esc(sec)}</h3>
+        ${list.filter(h => h[0] === sec).map(([, name, text]) =>
+          `<div style="margin-bottom:10px"><strong>${esc(name)}</strong><p style="margin:2px 0 0;line-height:1.4">${esc(text)}</p></div>`).join("")}`).join("");
+  };
   const hits = GLOSSARY.filter(([sec, name, text]) =>
     !q || (name + " " + text + " " + sec).toLowerCase().includes(q));
-  const sections = [...new Set(hits.map(h => h[0]))];
-  document.getElementById("glossList").innerHTML = hits.length
-    ? sections.map(sec => `
-        <h3 style="margin:14px 0 6px;font-size:14px;text-transform:uppercase;letter-spacing:.05em;color:#555">${esc(sec)}</h3>
-        ${hits.filter(h => h[0] === sec).map(([, name, text]) =>
-          `<div style="margin-bottom:10px"><strong>${esc(name)}</strong><p style="margin:2px 0 0;line-height:1.4">${esc(text)}</p></div>`).join("")}`).join("")
-    : `<p style="color:#555">No rules match "${esc(q)}".</p>`;
+  if (q) {
+    document.getElementById("glossList").innerHTML = hits.length ? rows(hits) : `<p style="color:#555">No rules match "${esc(q)}".</p>`;
+    return;
+  }
+  // No search: the gang's own rules come first, then the full glossary
+  const mine = gangGlossaryHits();
+  const mineBlock = mine.length
+    ? `<h2 style="margin:0 0 4px;font-size:16px;color:#111">Rules for your gang</h2>
+       <p style="margin:0 0 6px;color:#555;font-size:12px">Skills, rules, wargear and weapon traits on your fighters.</p>${rows(mine)}
+       <h2 style="margin:22px 0 4px;font-size:16px;color:#111">All rules</h2>`
+    : "";
+  document.getElementById("glossList").innerHTML = mineBlock + rows(GLOSSARY);
 }
 
 /* ---------- Munda Manager API: campaign -> gang -> fighters ---------- */
