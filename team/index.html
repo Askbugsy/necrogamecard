@@ -771,6 +771,11 @@
   .topbar > .nav-links { flex-basis: auto; justify-content: flex-start; margin-top: 4px; }
   .nav-icon { width: 36px; height: 36px; box-sizing: border-box; padding: 0; justify-content: center; font-size: 22px; line-height: 1; border-color: var(--gold-dim); }
   .nav-n23 { font-size: 13px; font-weight: 800; letter-spacing: 0.5px; color: var(--gold); }
+  /* Change team and New Turn stacked at the top right, as on My Game */
+  .topbar > .brand { margin-right: 110px; }
+  .topbar > .controls-group { margin-right: 110px; }
+  .topbar > .turn-stack { position: absolute; top: 15px; right: 14px; margin: 0; display: flex; flex-direction: column; gap: 6px; }
+  .turn-stack .btn { justify-content: center; min-width: 120px; }
 </style>
 </head>
 <body>
@@ -780,7 +785,7 @@
     <div class="brand-crest">👑</div>
     <div class="brand-title">
       <h1 id="gangTitle">Gang Tracker</h1>
-      <p id="gangSub">Load a Munda Manager PDF to start</p>
+      <p id="gangSub">Find your gang on Munda Manager to start</p>
     </div>
   </div>
   <div class="controls-group" id="controls" class="hidden">
@@ -790,10 +795,12 @@
       <button class="btn btn-sm btn-gold" onclick="nextRound()" aria-label="Next round">Next ▶</button>
       <button class="btn btn-sm" onclick="resetRound()" aria-label="Reset to round 1">↺</button>
     </div>
-    <button class="btn" onclick="newTurnReset()" aria-label="New turn">↺ New Turn</button>
-    <button class="btn" onclick="openImport()" aria-label="Load another PDF">📄 New PDF</button>
     <button class="btn hidden" id="refreshBtn" onclick="refreshFromMunda()">🔄 Refresh from Munda</button>
     <span class="import-status" id="refreshStatus" aria-live="polite"></span>
+  </div>
+  <div class="turn-stack">
+    <button class="btn" onclick="newTurnReset()" aria-label="New turn">↺ New Turn</button>
+    <button class="btn" onclick="openImport()" aria-label="Change team">🔁 Change team</button>
   </div>
   <div class="controls-group nav-links">
     <a class="btn nav-icon btn-active" href="index.html" title="Game Card" aria-label="Game Card">🃏</a>
@@ -815,12 +822,8 @@
   <select id="apiGangSelect" disabled></select>
   <button class="btn" id="apiGangBtn" onclick="apiLoadGang()" disabled>Load gang</button>
   <div class="import-status" id="apiStatus"></div>
-  <details>
-    <summary>Or load a PDF instead</summary>
-    <p>Choose the PDF exported from Munda Manager. It is read in your browser and saved only on this device. Nothing is uploaded.</p>
-    <input type="file" id="pdfInput" accept="application/pdf" />
-    <div class="import-status" id="importStatus"></div>
-  </details>
+  <input type="file" id="pdfInput" accept="application/pdf" hidden />
+  <div class="import-status" id="importStatus" hidden></div>
 </section>
 
 <div class="load-bar hidden" id="loadBar"><div id="loadBarFill"></div></div>
