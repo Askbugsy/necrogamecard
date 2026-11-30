@@ -41,6 +41,18 @@
 <div class="wrap">
   <h1 class="noprint">Campaign Crawl</h1>
   <p class="noprint">Reads every gang in a Munda Manager campaign, one request at a time, with pauses between batches. Progress is saved in this browser, so you can stop and resume. Check Munda's terms of use before running it.</p>
+  <details class="noprint" style="margin:12px 0">
+    <summary>Notes for the next crawl</summary>
+    <ol>
+      <li>Give players a cut-off date, so their Munda updates are finished before the crawl.</li>
+      <li>Check Munda's terms of use for bulk reads before running this page.</li>
+      <li>Set the pacing (requests per batch, pause, gap) and click <strong>Start crawl</strong>. Stop and resume are safe; saved progress is not refetched.</li>
+      <li>When it finishes, click <strong>Download JSON</strong>.</li>
+      <li>Replace <code>data/campaign-d62f4efa.json</code> with the new file, then rebuild the table: <code>python3 scripts/build_campaign_table.py data/campaign-d62f4efa.json data/campaign-d62f4efa.md</code>.</li>
+      <li>My Game and the Game Card read the snapshot from that file, so the new data is live once it's committed. Players can still use Refresh from Munda for live data.</li>
+      <li>The page shows the crawl date, so check it after each update.</li>
+    </ol>
+  </details>
 
   <div class="panel noprint">
     <div class="row">
