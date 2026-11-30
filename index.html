@@ -2151,7 +2151,8 @@ function dlRivalChanged() {
   if (!sf) return;
   const st = sf.stats || {};
   dl.def = { WS: st.weapon_skill, T: st.toughness, W: st.wounds, A: st.attacks, fleshWounds: 0 };
-  const auto = dlArmourFromWargear(sf.wargear || []);
+  // Munda lists some shields and armour as weapons (e.g. Vigilance pattern assault shield), so read both lists
+  const auto = dlArmourFromWargear([...(sf.wargear || []), ...(sf.weapons || []).map(w => w.name)]);
   dl.armour = auto.armour;
   dl.undersuit = auto.undersuit;
   dl.shield = auto.shield;
