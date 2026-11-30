@@ -853,6 +853,17 @@
       .dl-cols { grid-template-columns: 1fr; }
       .dl-cards { grid-template-columns: repeat(2, 1fr); }
     }
+  /* Hover label for header icons */
+  .nav-icon { position: relative; }
+  .nav-icon::after {
+    content: attr(data-tip);
+    position: absolute; top: calc(100% + 6px); left: 50%; transform: translateX(-50%);
+    background: var(--panel-3); color: var(--gold); border: 1px solid var(--gold-dim);
+    padding: 3px 7px; border-radius: 6px; font-size: 11px; font-weight: 700;
+    white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .15s;
+    z-index: 60; text-transform: none; letter-spacing: 0;
+  }
+  @media (hover: hover) { .nav-icon:hover::after, .nav-icon:focus-visible::after { opacity: 1; } }
 </style>
 </head>
 <body>
@@ -875,12 +886,12 @@
         <button class="btn btn-sm" onclick="resetRound()" title="Reset to Round 1" aria-label="Reset to round 1">↺</button>
       </div>
     </div>
-    <a class="btn nav-icon" href="myteam.html" title="My Team" aria-label="My Team"><img src="images/gangcrest.jpeg" alt=""></a>
-    <a class="btn nav-icon" href="tactics.html" title="Tactics" aria-label="Tactics">⚔️</a>
-    <a class="btn nav-icon" href="campaigns.html" title="Campaigns" aria-label="Campaigns">🗺️</a>
-    <a class="btn nav-icon" href="escher.html" title="Escher Rules" aria-label="Escher Rules"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 L9 15" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M9 15 C14 11 10 4 18 6 S22 12 17 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></a>
-    <a class="btn nav-icon nav-n23" href="n23.html" title="N23 Rules" aria-label="N23 Rules">N23</a>
-    <a class="btn nav-icon" href="reference.html" title="Reference" aria-label="Reference">📚</a>
+    <a class="btn nav-icon" href="myteam.html" title="My Team" aria-label="My Team" data-tip="My Team"><img src="images/gangcrest.jpeg" alt=""></a>
+    <a class="btn nav-icon" href="tactics.html" title="Tactics" aria-label="Tactics" data-tip="Tactics">⚔️</a>
+    <a class="btn nav-icon" href="campaigns.html" title="Campaigns" aria-label="Campaigns" data-tip="Campaigns">🗺️</a>
+    <a class="btn nav-icon" href="escher.html" title="Escher Rules" aria-label="Escher Rules" data-tip="Escher Rules"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 L9 15" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M9 15 C14 11 10 4 18 6 S22 12 17 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></a>
+    <a class="btn nav-icon nav-n23" href="n23.html" title="N23 Rules" aria-label="N23 Rules" data-tip="N23 Rules">N23</a>
+    <a class="btn nav-icon" href="reference.html" title="Reference" aria-label="Reference" data-tip="Reference">📚</a>
   </div>
   <a class="guest-btn" href="team/index.html" title="Guest" aria-label="Guest"><img src="images/guest-icon.jpg" alt="Guest"></a>
   <div class="turn-stack">
