@@ -2036,12 +2036,6 @@ async function refreshFromMunda() {
   }
 }
 
-/* ---------- Start ---------- */
-if (loadAll()) {
-  showPlay();
-} else {
-  openImport();
-}
 </script>
 <div id="glossModal" style="display:none;position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(0,0,0,.75);z-index:999;padding:16px">
   <div style="position:relative;height:100%;max-width:720px;margin:0 auto;background:#fff;color:#111;border-radius:6px;overflow:hidden;display:flex;flex-direction:column">
@@ -2493,6 +2487,13 @@ function dlStep(key, delta) {
   dlRender();
 }
 
+
+/* ---------- Start ---------- */
+if (loadAll()) {
+  showPlay();
+} else {
+  openImport();
+}
 </script>
 </body>
 </html>
