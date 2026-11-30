@@ -1359,7 +1359,7 @@ function toggleInsane(id) {
   if (!f) return;
   if (!state.insane[id] && hasMentalMastery(f)) return; // Mental Mastery: immune
   state.insane[id] = !state.insane[id];
-  if (!state.insane[id]) delete state.insaneRoll[id];
+  if (!state.insane[id]) { delete state.insaneRoll[id]; clearInsanityStatus(id); }
   saveState();
   renderAll();
 }
@@ -1378,9 +1378,15 @@ function setInsaneRoll(id, n) {
   saveState();
   renderAll();
 }
+// Curing or removing the marker returns a Broken or Betrayed fighter to Ready.
+// Unavailable (fled or Out of Action) is left alone, since the marker doesn't bring them back.
+function clearInsanityStatus(id) {
+  if (state.statuses[id] === "broken" || state.statuses[id] === "betrayed") state.statuses[id] = "ready";
+}
 function cureInsanity(id) {
   state.insane[id] = false;
   delete state.insaneRoll[id];
+  clearInsanityStatus(id);
   saveState();
   renderAll();
 }
