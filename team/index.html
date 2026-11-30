@@ -735,15 +735,45 @@
   }
   .notes-box:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
   .nav-card.nested { margin-left: 22px; border-left: 2px solid var(--gold-dim); padding-top: 6px; padding-bottom: 6px; }
+    /* Quick dice-roll lookup */
+    .dl-drawer { max-width: 1100px; margin: 0 auto 14px; background: var(--panel); border: 1px solid var(--border); border-radius: 10px; }
+    .dl-drawer > summary { cursor: pointer; padding: 12px 16px; color: var(--gold); font-weight: 700; list-style: none; }
+    .dl-drawer > summary::-webkit-details-marker { display: none; }
+    .dl-body { padding: 0 14px 14px; }
+    .dl-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .dl-panel { background: var(--panel-2); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }
+    .dl-panel h3 { font-size: 13px; color: var(--gold); margin-bottom: 6px; }
+    .dl-panel label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+    .dl-panel select { width: 100%; margin-top: 3px; padding: 6px; background: var(--panel); color: var(--text); border: 1px solid var(--gold-dim); border-radius: 6px; font-size: 14px; }
+    .dl-toggles label { display: inline-flex; align-items: center; gap: 4px; margin: 2px 10px 2px 0; font-size: 12px; color: var(--text); }
+    .dl-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin: 6px 0; }
+    .dl-stat { display: flex; justify-content: space-between; align-items: center; background: var(--panel); border: 1px solid var(--border); border-radius: 6px; padding: 4px 6px; font-size: 12px; color: var(--muted); }
+    .dl-stat strong { color: var(--gold); font-size: 14px; }
+    .dl-stat .btn { padding: 0 6px; min-width: 26px; }
+    .dl-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; }
+    .dl-card { background: var(--panel-2); border: 1px solid var(--gold-dim); border-radius: 8px; padding: 10px; text-align: center; }
+    .dl-title { font-size: 11px; letter-spacing: 0.6px; color: var(--muted); }
+    .dl-big { font-size: 24px; font-weight: 800; color: var(--gold); margin: 4px 0; }
+    .dl-sub { font-size: 12px; color: var(--text); }
+    .dl-card small { display: block; color: var(--muted); font-size: 11px; margin-top: 4px; }
+    .dl-badge { display: inline-block; font-size: 11px; color: var(--plum); border: 1px solid var(--plum); border-radius: 10px; padding: 2px 8px; margin: 4px 2px 0; }
+    .dl-reaction { margin-top: 8px; font-size: 12px; color: var(--text); background: var(--panel-2); border: 1px dashed var(--gold-dim); border-radius: 8px; padding: 8px 10px; }
+    .dl-note { font-size: 11px; color: var(--muted); margin-top: 8px; }
+    @media (max-width: 640px) {
+      .dl-cols { grid-template-columns: 1fr; }
+      .dl-cards { grid-template-columns: repeat(2, 1fr); }
+    }
+
+  /* Header layout and icon buttons, matching My Game */
+  .topbar { position: relative; min-height: 134px; }
+  .topbar > .brand { align-self: flex-start; }
+  .topbar > .controls-group { flex-basis: 100%; justify-content: flex-start; }
+  .topbar > .nav-links { flex-basis: auto; justify-content: flex-start; margin-top: 4px; }
+  .nav-icon { width: 36px; height: 36px; box-sizing: border-box; padding: 0; justify-content: center; font-size: 22px; line-height: 1; border-color: var(--gold-dim); }
+  .nav-n23 { font-size: 13px; font-weight: 800; letter-spacing: 0.5px; color: var(--gold); }
 </style>
 </head>
 <body>
-<nav class="team-nav" style="display:flex;gap:8px;flex-wrap:wrap;padding:12px">
-  <a class="btn btn-active" href="index.html">⚔️ Game Card</a>
-  <a class="btn" href="campaigns.html">🗺️ Campaigns</a>
-  <a class="btn" href="n23.html">📘 N23 Rules</a>
-  <a class="btn" href="reference.html">📚 Reference</a>
-</nav>
 
 <header class="topbar">
   <div class="brand">
@@ -751,8 +781,6 @@
     <div class="brand-title">
       <h1 id="gangTitle">Gang Tracker</h1>
       <p id="gangSub">Load a Munda Manager PDF to start</p>
-      <button id="refBtn" class="btn btn-sm" onclick="openGangRef()" disabled style="margin-top:6px">📚 Gang reference</button>
-      <button id="glossBtn" class="btn btn-sm" onclick="openGlossary()" style="margin-top:6px">📖 Rules glossary</button>
     </div>
   </div>
   <div class="controls-group" id="controls" class="hidden">
@@ -766,6 +794,14 @@
     <button class="btn" onclick="openImport()" aria-label="Load another PDF">📄 New PDF</button>
     <button class="btn hidden" id="refreshBtn" onclick="refreshFromMunda()">🔄 Refresh from Munda</button>
     <span class="import-status" id="refreshStatus" aria-live="polite"></span>
+  </div>
+  <div class="controls-group nav-links">
+    <a class="btn nav-icon btn-active" href="index.html" title="Game Card" aria-label="Game Card">🃏</a>
+    <a class="btn nav-icon" href="campaigns.html" title="Campaigns" aria-label="Campaigns">🗺️</a>
+    <a class="btn nav-icon nav-n23" href="n23.html" title="N23 Rules" aria-label="N23 Rules">N23</a>
+    <a class="btn nav-icon" href="reference.html" title="Reference" aria-label="Reference">📚</a>
+    <button id="refBtn" class="btn nav-icon" onclick="openGangRef()" disabled title="Gang reference" aria-label="Gang reference">📜</button>
+    <button id="glossBtn" class="btn nav-icon" onclick="openGlossary()" title="Rules glossary" aria-label="Rules glossary">📖</button>
   </div>
 </header>
 
@@ -789,6 +825,66 @@
 
 <div class="load-bar hidden" id="loadBar"><div id="loadBarFill"></div></div>
 <section class="gang-strip hidden" id="gangMetrics"></section>
+
+<details class="dl-drawer" id="dlDrawer">
+  <summary>🎲 Quick Dice-Roll Lookup</summary>
+  <div class="dl-body">
+    <div class="dl-cols">
+      <div class="dl-panel">
+        <h3>Attacker</h3>
+        <label>Fighter <select id="dlFighter" onchange="dlFighterChanged()"></select></label>
+        <label>Weapon <select id="dlWeapon" onchange="dlWeaponChanged()"></select></label>
+        <div class="dl-toggles" id="dlAtkToggles"></div>
+      </div>
+      <div class="dl-panel">
+        <h3>Defender</h3>
+        <label>Rival preset <select id="dlRival" onchange="dlRivalChanged()"></select></label>
+        <label>Armour
+          <select id="dlArmour" onchange="dlSetArmour(this.value)">
+            <option value="none">None / Unarmoured</option>
+            <option value="flak">Flak armour (6+)</option>
+            <option value="hardened-flak">Hardened flak armour (6+)</option>
+            <option value="layered">Layered flak armour (5+)</option>
+            <option value="hardened-layered">Hardened layered flak armour (5+)</option>
+            <option value="hazard">Hazard suit (6+)</option>
+            <option value="mesh">Mesh armour (5+)</option>
+            <option value="light">Light carapace (4+)</option>
+            <option value="heavy">Heavy carapace (3+)</option>
+            <option value="custom" selected>Other (set with +/−)</option>
+          </select>
+        </label>
+        <div class="dl-toggles">
+          <label><input type="checkbox" onchange="dlSetDef('undersuit', this.checked)"> Armoured undersuit (+1)</label>
+          <label><input type="checkbox" id="dlShCer" onchange="dlSetShield('ceramite', this.checked)"> Ceramite shield (+2 front, ranged and melee)</label>
+          <label><input type="checkbox" id="dlShSub" onchange="dlSetShield('subjugator', this.checked)"> Subjugator / Vigilance shield (+2 melee, +1 ranged, front)</label>
+          <label><input type="checkbox" onchange="dlSetDef('rear', this.checked)"> Attack from rear arc</label>
+        </div>
+        <div class="dl-stats" id="dlDefStats"></div>
+        <div class="dl-toggles">
+          <label><input type="checkbox" onchange="dlSetDef('parry', this.checked)"> Defender has Parry</label>
+          <label><input type="checkbox" onchange="dlSetDef('respirator', this.checked)"> Respirator (Gas: +2 T, or +3 with hazard suit)</label>
+          <label id="dlProneWrap">Stance
+            <select onchange="dlSetProne(this.value)" style="width:auto;margin-left:4px">
+              <option value="standing">Standing</option>
+              <option value="open">Prone (Open)</option>
+              <option value="cover">Prone (In Cover)</option>
+            </select>
+          </label>
+          <label>Field save
+            <select onchange="dlSetDef('field', +this.value)" style="width:auto;margin-left:4px">
+              <option value="0">None</option>
+              <option value="4">Displacer / Field 4+</option>
+              <option value="5">Field 5+</option>
+            </select>
+          </label>
+        </div>
+      </div>
+    </div>
+    <div class="dl-cards" id="dlCards"></div>
+    <div class="dl-reaction" id="dlReaction" hidden></div>
+    <p class="dl-note">Attacker stats and weapons come from the roster on this page. Rival presets are hard-coded. Check results against the rulebook before you roll.</p>
+  </div>
+</details>
 
 <main class="deck-layout hidden" id="deck">
   <aside class="sidebar">
@@ -1520,6 +1616,7 @@ function renderDetail() {
 }
 
 function renderAll() {
+  dlSync();
   renderMetrics();
   renderSidebar();
   renderDetail();
@@ -1947,5 +2044,441 @@ if (loadAll()) {
     <iframe id="refFrame" title="Gang reference" style="width:100%;height:100%;border:0"></iframe>
   </div>
 </div>
+<script>
+const dl = {
+  fighter: null,
+  weapon: 0,
+  atk: { range: "short", aim: false, cover: 0, charging: false, dual: false, backstab: false, chem: false, assists: 0, melta: false },
+  def: { WS: 4, T: 3, W: 1, A: 1, fleshWounds: 0 },
+  parry: false,
+  respirator: false,
+  field: 0,
+  armour: "custom",   // none | flak | hazard | mesh | light | heavy | custom (uses the Sv stepper)
+  undersuit: false,
+  shield: null,      // null | "ceramite" | "subjugator"
+  rear: false,
+  prone: "standing",  // standing | open | cover
+  proneCover: false
+};
+const dlNum = v => { const m = String(v ?? "").match(/-?\d+/); return m ? parseInt(m[0], 10) : 0; };
+const dlHas = (traits, word) => (traits || []).some(t => new RegExp(word, "i").test(t));
+const dlIsMelee = w => dlHas(w.traits, "melee") || String(w.rngS) === "-";
+const dlEsc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const dlBadges = list => list.map(b => `<br><span class="dl-badge">${dlEsc(b)}</span>`).join("");
+
+// Hit: base - weapon accuracy - Aim - Assists + Cover
+function dlHitRaw(f, w, melee) {
+  const a = dl.atk;
+  const base = dlNum(melee ? f.stats.WS : f.stats.BS);
+  const acc = dlNum(!melee && a.range === "long" ? w.accL : w.accS);
+  return base - acc - (!melee && a.aim ? 1 : 0) - (melee ? a.assists : 0) + (melee ? 0 : a.cover);
+}
+
+// Strength: fixed value, "S" (fighter's Strength), or "S+n". A "-" means the fighter's Strength.
+function dlStrength(f, w, melee) {
+  const S = dlNum(f.stats.S);
+  const s = String(w.str);
+  let v = S;
+  const plus = s.match(/S\s*\+\s*(\d+)/);
+  if (plus) v = S + parseInt(plus[1], 10);
+  else if (/^\d+$/.test(s)) v = parseInt(s, 10);
+  if (melee && dl.atk.backstab) v += 1;
+  return v;
+}
+
+// Wounding: compare Strength with Toughness. Boundaries are checked in this order.
+function dlWoundTarget(str, t) {
+  if (str >= 2 * t) return 2;
+  if (str > t) return 3;
+  if (str === t) return 4;
+  if (str <= t / 2) return 6;
+  return 5;
+}
+
+// Defender's armour save before AP. Armour sets the base, modifiers stack on top.
+// There is no cap before AP; the natural 1 rule is handled when the final save is shown.
+function dlBaseSave(w) {
+  const tmpl = dlHas(w.traits, "template");
+  const blast = dlHas(w.traits, "blast");
+  const melee = dlIsMelee(w);
+  let sv;
+  switch (dl.armour) {
+    case "none": sv = 7; break;
+    case "flak": case "hardened-flak": sv = blast || tmpl ? 5 : 6; break;
+    case "layered": case "hardened-layered": sv = blast || tmpl ? 4 : 5; break;
+    case "hazard": sv = 6; break;
+    case "mesh": sv = 5; break;
+    case "light": sv = dl.rear ? 5 : 4; break;
+    case "heavy": sv = dl.rear ? 4 : 3; break;
+    default: sv = dl.def.Sv;
+  }
+  if (dl.undersuit) sv -= 1;
+  // Shields are off when attacked from the rear arc or when prone
+  if (!dl.rear && dl.prone === "standing") {
+    if (dl.shield === "ceramite") sv -= 2;
+    else if (dl.shield === "subjugator") sv -= melee ? 2 : 1;
+  }
+  if (!melee && dl.proneCover && !tmpl) sv -= 1;
+  return sv;
+}
+
+// Hardened armour cuts incoming AP by 1, never past -1 (AP -2 becomes -1, AP -1 stays -1).
+function dlEffectiveAP(w) {
+  const ap = dlNum(w.ap);
+  const hardened = dl.armour === "hardened-flak" || dl.armour === "hardened-layered";
+  return hardened && ap <= -2 ? ap + 1 : ap;
+}
+
+// Final save as shown: above 6 is no save; below 2 still needs a 2+ because a natural 1 always fails.
+function dlFormatSave(sv) {
+  if (sv > 6) return "NO SAVE";
+  if (sv < 2) return "2+";
+  return sv + "+";
+}
+
+// Reads armour from equipment names (case-insensitive). Ready for records that list wargear.
+function dlArmourFromWargear(names) {
+  const list = (names || []).map(n => String(n).toLowerCase());
+  const has = s => list.some(n => n.includes(s));
+  let armour = "none";
+  if (has("heavy carapace")) armour = "heavy";
+  else if (has("light carapace")) armour = "light";
+  else if (has("mesh")) armour = "mesh";
+  else if (has("hardened layered flak")) armour = "hardened-layered";
+  else if (has("layered flak")) armour = "layered";
+  else if (has("hardened flak")) armour = "hardened-flak";
+  else if (has("flak")) armour = "flak";
+  else if (has("hazard")) armour = "hazard";
+  const shield = has("ceramite shield") ? "ceramite" : (has("subjugator shield") || has("vigilance") ? "subjugator" : null);
+  return { armour, undersuit: has("undersuit"), shield, respirator: has("respirator") };
+}
+
+// Munda does not apply skill effects to weapons. Combat Virtuoso gives Versatile to swords and stilettos,
+// with long range equal to the fighter's Strength, so the lookup adds it here.
+function dlEffectiveWeapon(f, w) {
+  const hasVirtuoso = (f.skills || []).some(s => /combat virtuoso/i.test(s));
+  if (!hasVirtuoso || !dlIsMelee(w) || dlHas(w.traits, "versatile")) return w;
+  if (!/sword|stiletto|chainsword|fighting knife|power knife/i.test(w.name)) return w;
+  return Object.assign({}, w, { traits: [...(w.traits || []), `Versatile ${dlNum(f.stats.S)}″`] });
+}
+
+function dlRender() {
+  const f = dl.fighter;
+  if (!f) return;
+  const w = dlEffectiveWeapon(f, f.weapons[dl.weapon] || f.weapons[0]);
+  const melee = dlIsMelee(w);
+  const d = dl.def;
+  const a = dl.atk;
+  const toxin = dlHas(w.traits, "toxin");
+  const gas = dlHas(w.traits, "gas");
+  const shock = dlHas(w.traits, "shock");
+  const versatile = dlHas(w.traits, "versatile");
+  const rf = (w.traits || []).map(t => t.match(/Rapid Fire\s*\((\d+)\)/i)).find(Boolean);
+  const rend = (w.traits || []).map(t => t.match(/Rending\s*(?:\((\d)\+?\))?/i)).find(Boolean);
+  const unwieldy = melee && dlHas(w.traits, "unwieldy");
+  const entangle = melee && dlHas(w.traits, "entangle");
+  const disarm = melee && dlHas(w.traits, "disarm");
+  const sidearm = melee && (dlHas(w.traits, "sidearm") || dlHas(w.traits, "pistol"));
+
+  // Flesh Wounds lower Toughness for every wound, toxin and gas check
+  const fw = d.fleshWounds || 0;
+  const baseT = Math.max(1, d.T - fw);
+  const chemOn = a.chem && (toxin || gas);
+  const effT = Math.max(1, baseT - (chemOn ? 1 : 0));
+  // Gas: respirator +2 T, or +3 with a hazard suit (hazard suit alone adds nothing)
+  const gasBonus = dl.respirator && dl.armour === "hazard" ? 3 : dl.respirator ? 2 : 0;
+  const gasT = effT + gasBonus;
+  const S = dlStrength(f, w, melee);
+
+  // Card 1: hitting on
+  const raw = dlHitRaw(f, w, melee);
+  const hit = raw < 2 ? "2+" : raw > 6 ? "6+ (Impossible / Natural 6 only)" : raw + "+";
+  const dual = a.dual && !unwieldy;
+  const attacks = melee ? dlNum(f.stats.A) + (a.charging ? 1 : 0) + (dual ? 1 : 0) : 1;
+  const volume = melee
+    ? `${attacks} Attacks`
+    : `1 BS Die${rf ? `<br>Roll ${rf[1]} Firepower dice (1–3 hits per die)` : ""}`;
+  const hitBadges = [];
+  if (versatile) hitBadges.push("Versatile 3″ (No Enemy Reaction Attacks if >1″ away)");
+  if (melee && dl.parry && !entangle) hitBadges.push("Defender Parry (Re-rolls 1 Hit)");
+  if (sidearm) hitBadges.push("Sidearm Cap: Max 1 attack may use this pistol profile (remaining attacks use Melee/Unarmed)");
+  if (unwieldy) hitBadges.push("Unwieldy: Cannot gain +1 Dual-Weapon attack");
+  if (disarm) hitBadges.push("Disarm: Natural 6 to hit forces defender to make Reaction Attacks unarmed");
+  if (entangle) hitBadges.push("Entangle: Cannot be Parried; negates Dodge saves");
+
+  // Card 2: wounding on
+  const rendThr = rend && rend[1] ? +rend[1] : 6;
+  const rendBadge = rend ? [`Rending: Natural ${rendThr === 6 ? "6" : rendThr + "+"} to wound deals +1 Damage (+1 Injury Die)`] : [];
+  let wound;
+  if (toxin) {
+    wound = { big: "TOXIN ROLL", small: `D6 + ${S} vs D6 + ${effT}. Attacker ≥ Defender succeeds.${a.chem ? " Chem-Synth on: pass Int check first." : ""}` };
+  } else if (gas) {
+    wound = { big: "GAS CHECK", small: `Roll D6 > ${gasT} (or natural 6) to suffer an injury roll. D6 ≤ ${gasT} or natural 1 resists.` };
+  } else {
+    wound = { big: `${dlWoundTarget(S, effT)}+`, small: shock ? "(Hit rolls of 6+ Auto-Wound)" : "" };
+  }
+  wound.small += dlBadges(rendBadge);
+
+  // Card 3: defender save
+  const sv = dlBaseSave(w) - dlEffectiveAP(w);
+  const armourText = dlFormatSave(sv);
+  const immune = dl.armour === "hazard" && (dlHas(w.traits, "blaze") || dlHas(w.traits, "rad-phage"));
+  const notes = [];
+  if (dl.undersuit) notes.push("Natural 1 always fails");
+  if (dl.armour.startsWith("hardened") && dlEffectiveAP(w) !== dlNum(w.ap)) notes.push("Hardened: AP reduced by 1");
+  if (!melee && dl.proneCover && dlHas(w.traits, "template")) notes.push("Prone in cover ignored by Template");
+  if (dl.shield && (dl.rear || dl.prone !== "standing")) notes.push("Shield inactive: rear arc or prone");
+  let save;
+  if (gas) save = { big: "NO ARMOUR SAVE", small: "Gas ignores armour" };
+  else if (immune) save = { big: "IMMUNE", small: "Hazard suit: immune to Blaze and Rad-phage" };
+  else if (dl.field) save = { big: `Armour: ${armourText}`, small: `Field: ${dl.field}+` };
+  else save = { big: armourText, small: notes.join(" · ") };
+
+  // Card 4: damage and injury
+  const dice = dlNum(w.d) || 1;
+  const dieWord = dice === 1 ? "Die" : "Dice";
+  const meltaOn = a.melta && dlHas(w.traits, "melta");
+  const ceramiteFront = dl.shield === "ceramite" && !dl.rear && dl.prone === "standing";
+  const meltaAuto = meltaOn && !ceramiteFront && !toxin && !gas;
+  let dmg;
+  if (toxin || gas) {
+    dmg = { big: "INSTANT INJURY DIE", small: `Bypasses ${d.W} Wounds!` };
+  } else if (meltaAuto) {
+    dmg = { big: "AUTO SERIOUS INJURY", small: "MELTA (Short Range): unsaved wound inflicts an automatic Serious Injury (or 2× Damage vs Vehicles)" };
+  } else {
+    dmg = { big: `${dice} Injury ${dieWord}`, small: "per unsaved wound." + (d.W > 1 ? ` Target has ${d.W} Wounds: first ${d.W - 1} unsaved wound(s) reduce Wounds; next wound rolls ${dice} Injury ${dieWord}.` : "") };
+    if (meltaOn && ceramiteFront) dmg.small += " Ceramite Shield blocks Melta (resolves as normal Damage).";
+  }
+  if (!meltaAuto) dmg.small += " Injury: 1–2 Flesh Wound: −1 T &amp; Pinned · 3–5 Serious Injury: Down +1 Flesh Wound · 6 Out of Action.";
+
+  const card = (title, c) => `<div class="dl-card"><div class="dl-title">${title}</div><div class="dl-big">${c.big}</div><div class="dl-sub">${c.small || ""}</div></div>`;
+  document.getElementById("dlCards").innerHTML =
+    card("DICE &amp; HITTING ON", { big: hit, small: `${volume}${dlBadges(hitBadges)}` }) +
+    card("WOUNDING ON", wound) +
+    card("DEFENDER SAVE", save) +
+    card("DAMAGE &amp; INJURY", dmg);
+
+  document.getElementById("dlProneWrap").hidden = melee;
+
+  const reaction = document.getElementById("dlReaction");
+  if (melee) {
+    reaction.hidden = false;
+    reaction.innerHTML = `<strong>↩ Defender reaction attacks:</strong> ${versatile ? "NONE — out of the defender's melee reach" : `defender hits back on ${d.WS}+ (with ${d.A} base attack${d.A === 1 ? "" : "s"})`}`;
+  } else {
+    reaction.hidden = true;
+  }
+
+  // Defender stats. Save is shown only when Armour is "Other", since the armour choice sets it otherwise.
+  const steps = [["WS", "WS", "+"], ["T", "T", ""], ["FW", "fleshWounds", ""], ["W", "W", ""], ["A", "A", ""]];
+  if (dl.armour === "custom") steps.splice(4, 0, ["Sv", "Sv", "+"]);
+  document.getElementById("dlDefStats").innerHTML = steps.map(([label, key, suffix]) =>
+    `<div class="dl-stat"><span>${label}</span><span><button class="btn btn-sm" onclick="dlStep('${key}', -1)" aria-label="Decrease ${label}">−</button> <strong>${d[key]}${suffix}</strong> <button class="btn btn-sm" onclick="dlStep('${key}', 1)" aria-label="Increase ${label}">+</button></span></div>`
+  ).join("") + (fw > 0 ? `<div class="dl-badge">Effective T: ${baseT} (-${fw} FW)</div>` : "");
+}
+
+function dlRenderToggles() {
+  const f = dl.fighter;
+  const w = f.weapons[dl.weapon] || f.weapons[0];
+  const a = dl.atk;
+  const check = (key, label, disabled) => `<label><input type="checkbox" ${a[key] ? "checked" : ""} ${disabled ? "disabled" : ""} onchange="dlSetAtk('${key}', this.checked)"> ${label}</label>`;
+  let html;
+  if (dlIsMelee(w)) {
+    const unwieldy = dlHas(w.traits, "unwieldy");
+    html = check("charging", "Charging (+1A)") +
+      check("dual", unwieldy ? "Dual Weapons (+1A) — blocked by Unwieldy" : "Dual Weapons (+1A)", unwieldy) +
+      check("backstab", "Backstab (+1S)") +
+      (dlHas(w.traits, "toxin") || dlHas(w.traits, "gas") ? check("chem", "Chem-Synth Active (−1 Enemy T on Toxin / Gas)") : "") +
+      `<label>Assists / Interference <input type="number" min="-2" max="3" value="${a.assists}" style="width:60px" onchange="dlSetAtk('assists', +this.value)"></label>`;
+  } else {
+    html = `<label><input type="radio" name="dlRange" ${a.range === "short" ? "checked" : ""} onchange="dlSetAtk('range', 'short')"> Short Range</label>` +
+      `<label><input type="radio" name="dlRange" ${a.range === "long" ? "checked" : ""} onchange="dlSetAtk('range', 'long')"> Long Range</label>` +
+      check("aim", "Aim (+1)") +
+      (dlHas(w.traits, "melta") ? check("melta", "Within Short Range (Melta)") : "") +
+      (dlHas(w.traits, "toxin") || dlHas(w.traits, "gas") ? check("chem", "Chem-Synth Active (−1 Enemy T on Toxin / Gas)") : "") +
+      `<label>Cover <select onchange="dlSetAtk('cover', +this.value)" style="width:auto;margin-left:4px">
+         <option value="0" ${a.cover === 0 ? "selected" : ""}>Open</option>
+         <option value="1" ${a.cover === 1 ? "selected" : ""}>Partial Cover (-1)</option>
+         <option value="2" ${a.cover === 2 ? "selected" : ""}>Full Cover (-2)</option>
+       </select></label>`;
+  }
+  document.getElementById("dlAtkToggles").innerHTML = html;
+}
+
+// ---- Campaign snapshot (data/campaign-d62f4efa.json) ----
+// The attacker is your gang and the defender is any other gang's fighter. "My gang" is saved in this browser.
+const MY_GANG_KEY = "mm-my-gang";
+const DEFAULT_MY_GANG = "67be136f-26c2-4476-978f-5cd46d4b9394"; // Blades of the Crown
+const MM_STAT_KEYS = [["M", "movement", '"'], ["WS", "weapon_skill", "+"], ["BS", "ballistic_skill", "+"], ["S", "strength", ""],
+  ["T", "toughness", ""], ["W", "wounds", ""], ["I", "initiative", "+"], ["A", "attacks", ""], ["Ld", "leadership", "+"],
+  ["Cl", "cool", "+"], ["Wil", "willpower", "+"], ["Int", "intelligence", "+"]];
+let SNAP = null;
+let DL_ATTACKERS = ROSTER;
+
+async function loadSnap() {
+  if (!SNAP) SNAP = await loadSnapshot();
+  return SNAP;
+}
+
+function snapTraits(s) {
+  return String(s || "").split(/\s*,\s*(?![^(]*\))/).map(x => x.trim()).filter(Boolean);
+}
+
+// Maps a snapshot fighter to the roster shape the lookup uses.
+function snapToRoster(sf) {
+  const src = sf.stats || {};
+  const stats = {};
+  MM_STAT_KEYS.forEach(([short, key, suffix]) => { stats[short] = src[key] == null ? "-" : src[key] + suffix; });
+  const weapons = [];
+  (sf.weapons || []).forEach(w => {
+    (w.profiles && w.profiles.length ? w.profiles : [{}]).forEach((p, i) => {
+      weapons.push({
+        name: i === 0 ? w.name : (p.name || w.name),
+        rngS: p.range_short || "-", rngL: p.range_long || "-",
+        accS: p.acc_short || "-", accL: p.acc_long || "-",
+        str: p.strength || "-", ap: p.ap || "-", d: p.damage || "-", am: p.ammo || "-",
+        traits: snapTraits(p.traits)
+      });
+    });
+  });
+  return {
+    id: sf.id, name: sf.name, role: [sf.type, ...(sf.subtypes || [])].join(" • "),
+    stats, skills: sf.skills || [], weapons,
+    wargear: sf.wargear || [], rules: sf.special_rules || [],
+    injuries: sf.injuries || [], advancements: sf.advancements || []
+  };
+}
+
+// Guest page: "my gang" is whichever gang is loaded on this page
+function myGangId() {
+  return (MM_SOURCE && MM_SOURCE.gangId) || null;
+}
+
+function dlPopulateMyGang() {}
+
+// Attackers are the chosen gang's living fighters from the snapshot. Falls back to the built-in roster.
+function dlPopulateAttackers() {
+  // Guest page: attackers are the fighters loaded on this page
+  DL_ATTACKERS = ROSTER.filter(f => f.stats);
+  document.getElementById("dlFighter").innerHTML = DL_ATTACKERS.map(f => `<option value="${dlEsc(f.id)}">${dlEsc(f.name)}</option>`).join("");
+}
+
+// Defenders are every other gang's living fighters, grouped by gang, plus the generic presets.
+function dlPopulateRivals() {
+  const sel = document.getElementById("dlRival");
+  if (!SNAP) {
+    sel.innerHTML = `<option>Campaign snapshot not loaded</option>`;
+    sel.disabled = true;
+    return;
+  }
+  sel.disabled = false;
+  const mine = myGangId();
+  sel.innerHTML = SNAP.gangs.filter(g => g.id !== mine).map(g => {
+    const opts = SNAP.fighters.filter(f => f.gang.id === g.id && f.status !== "killed")
+      .map(f => `<option value="f:${dlEsc(f.id)}">${dlEsc(f.name)}</option>`).join("");
+    return opts ? `<optgroup label="${dlEsc(g.name)} (${dlEsc(g.owner)})">${opts}</optgroup>` : "";
+  }).join("");
+}
+
+function dlMyGangChanged() {
+  localStorage.setItem(MY_GANG_KEY, document.getElementById("dlMyGang").value);
+  dlPopulateAttackers();
+  dlPopulateRivals();
+  dlFighterChanged();
+}
+
+// Re-reads the loaded gang and the snapshot whenever the roster changes
+let DL_ROSTER_KEY = null;
+async function dlSync() {
+  const key = ROSTER.map(f => f.id).join(",") + "|" + ((MM_SOURCE && MM_SOURCE.gangId) || "");
+  if (key === DL_ROSTER_KEY) return;
+  DL_ROSTER_KEY = key;
+  await loadSnap();
+  dlPopulateAttackers();
+  dlPopulateRivals();
+  dlFighterChanged();
+}
+
+function dlFighterChanged() {
+  dl.fighter = DL_ATTACKERS.find(f => f.id === document.getElementById("dlFighter").value) || DL_ATTACKERS[0];
+  if (!dl.fighter) {
+    document.getElementById("dlCards").innerHTML = `<p class="dl-note">Load your gang above to use the lookup. Defenders come from the saved campaign.</p>`;
+    return;
+  }
+  dl.weapon = 0;
+  document.getElementById("dlWeapon").innerHTML = dl.fighter.weapons.map((w, i) => `<option value="${i}">${dlEsc(w.name)}</option>`).join("");
+  Object.assign(dl.atk, { range: "short", aim: false, cover: 0, charging: false, dual: false, backstab: false, chem: false, assists: 0, melta: false });
+  dlRenderToggles();
+  dlRender();
+}
+
+function dlWeaponChanged() {
+  dl.weapon = +document.getElementById("dlWeapon").value;
+  dlRenderToggles();
+  dlRender();
+}
+
+function dlRivalChanged() {
+  const v = document.getElementById("dlRival").value;
+  if (!v.startsWith("f:") || !SNAP) return;
+  // A snapshot fighter: stats, armour, shield, undersuit and respirator come from the record
+  const sf = SNAP.fighters.find(f => f.id === v.slice(2));
+  if (!sf) return;
+  const st = sf.stats || {};
+  dl.def = { WS: st.weapon_skill, T: st.toughness, W: st.wounds, A: st.attacks, fleshWounds: 0 };
+  // Munda lists some shields and armour as weapons (e.g. Vigilance pattern assault shield), so read both lists
+  const auto = dlArmourFromWargear([...(sf.wargear || []), ...(sf.weapons || []).map(w => w.name)]);
+  dl.armour = auto.armour;
+  dl.undersuit = auto.undersuit;
+  dl.shield = auto.shield;
+  dl.respirator = auto.respirator;
+  document.getElementById("dlArmour").value = auto.armour;
+  document.querySelector('[onchange="dlSetDef(\'undersuit\', this.checked)"]').checked = auto.undersuit;
+  document.getElementById("dlShCer").checked = auto.shield === "ceramite";
+  document.getElementById("dlShSub").checked = auto.shield === "subjugator";
+  document.querySelector('[onchange="dlSetDef(\'respirator\', this.checked)"]').checked = auto.respirator;
+  dlRender();
+}
+
+// Armour sets the defender's base save. "Other" uses the Sv stepper.
+function dlSetArmour(value) {
+  dl.armour = value;
+  dlRender();
+}
+
+
+
+function dlSetAtk(key, value) {
+  dl.atk[key] = value;
+  dlRender();
+}
+
+function dlSetDef(key, value) {
+  dl[key] = value;
+  dlRender();
+}
+
+// Ceramite and Subjugator shields are mutually exclusive
+// Prone (Open) and Prone (In Cover) both switch shields off. Only In Cover gives the ranged +1 save.
+function dlSetProne(value) {
+  dl.prone = value;
+  dl.proneCover = value === "cover";
+  dlRender();
+}
+
+function dlSetShield(kind, on) {
+  dl.shield = on ? kind : null;
+  document.getElementById("dlShCer").checked = dl.shield === "ceramite";
+  document.getElementById("dlShSub").checked = dl.shield === "subjugator";
+  dlRender();
+}
+
+function dlStep(key, delta) {
+  const limits = { WS: [2, 6], T: [1, 8], fleshWounds: [0, 4], W: [1, 5], Sv: [2, 7], A: [0, 5] };
+  const [min, max] = limits[key];
+  dl.def[key] = Math.min(max, Math.max(min, dl.def[key] + delta));
+  dlRender();
+}
+
+</script>
 </body>
 </html>
