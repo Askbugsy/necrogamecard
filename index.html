@@ -1772,22 +1772,12 @@ function renderAll() {
 }
 
 /* ---------- Quick dice-roll lookup ---------- */
-const DL_RIVALS = [
-  { name: "Moebian / Outcast Gang Leader", WS: 3, T: 3, W: 2, Sv: 5, A: 1 },
-  { name: "Moebian / Outcast Ganger", WS: 4, T: 3, W: 1, Sv: 6, A: 1 },
-  { name: "Goliath Forge Tyrant / Bruiser", WS: 3, T: 4, W: 2, Sv: 4, A: 1 },
-  { name: "Ironhead Squat Prospector", WS: 4, T: 4, W: 2, Sv: 4, A: 1 },
-  { name: "Van Saar Prime / Tek", WS: 4, T: 3, W: 2, Sv: 4, A: 1 },
-  { name: "Cawdor / Helot Brethren", WS: 4, T: 3, W: 1, Sv: 6, A: 1 },
-  { name: "Delaque Nacht-Ghul / Ghost", WS: 3, T: 3, W: 2, Sv: 5, A: 1 },
-  { name: "Palanite Enforcer / Subjugator", WS: 4, T: 3, W: 1, Sv: 4, A: 1 },
-  { name: "Ogre / Brute / Ambull", WS: 3, T: 5, W: 3, Sv: 4, A: 1 }
-];
+// Defenders come only from the campaign snapshot. Until it loads, the lookup starts from a neutral placeholder.
 const dl = {
   fighter: null,
   weapon: 0,
   atk: { range: "short", aim: false, cover: 0, charging: false, dual: false, backstab: false, chem: false, assists: 0 },
-  def: Object.assign({}, DL_RIVALS[0], { fleshWounds: 0 }),
+  def: { WS: 4, T: 3, W: 1, A: 1, fleshWounds: 0 },
   parry: false,
   respirator: false,
   field: 0,
@@ -2109,15 +2099,18 @@ function dlPopulateAttackers() {
 // Defenders are every other gang's living fighters, grouped by gang, plus the generic presets.
 function dlPopulateRivals() {
   const sel = document.getElementById("dlRival");
-  const presets = `<optgroup label="Generic presets">${DL_RIVALS.map((r, i) => `<option value="${i}">${dlEsc(r.name)}</option>`).join("")}</optgroup>`;
-  if (!SNAP) { sel.innerHTML = presets; return; }
+  if (!SNAP) {
+    sel.innerHTML = `<option>Campaign snapshot not loaded</option>`;
+    sel.disabled = true;
+    return;
+  }
+  sel.disabled = false;
   const mine = myGangId();
-  const groups = SNAP.gangs.filter(g => g.id !== mine).map(g => {
+  sel.innerHTML = SNAP.gangs.filter(g => g.id !== mine).map(g => {
     const opts = SNAP.fighters.filter(f => f.gang.id === g.id && f.status !== "killed")
       .map(f => `<option value="f:${dlEsc(f.id)}">${dlEsc(f.name)}</option>`).join("");
     return opts ? `<optgroup label="${dlEsc(g.name)} (${dlEsc(g.owner)})">${opts}</optgroup>` : "";
   }).join("");
-  sel.innerHTML = groups + presets;
 }
 
 function dlMyGangChanged() {
@@ -2152,29 +2145,22 @@ function dlWeaponChanged() {
 
 function dlRivalChanged() {
   const v = document.getElementById("dlRival").value;
-  if (v.startsWith("f:") && SNAP) {
-    // A snapshot fighter: stats, armour, shield and undersuit come from the record, so nothing needs typing
-    const sf = SNAP.fighters.find(f => f.id === v.slice(2));
-    if (!sf) return;
-    const st = sf.stats || {};
-    dl.def = { WS: st.weapon_skill, T: st.toughness, W: st.wounds, A: st.attacks, fleshWounds: 0 };
-    const auto = dlArmourFromWargear(sf.wargear || []);
-    dl.armour = auto.armour;
-    dl.undersuit = auto.undersuit;
-    dl.shield = auto.shield;
-    dl.respirator = auto.respirator;
-    document.getElementById("dlArmour").value = auto.armour;
-    document.querySelector('[onchange="dlSetDef(\'undersuit\', this.checked)"]').checked = auto.undersuit;
-    document.getElementById("dlShCer").checked = auto.shield === "ceramite";
-    document.getElementById("dlShSub").checked = auto.shield === "subjugator";
-    document.querySelector('[onchange="dlSetDef(\'respirator\', this.checked)"]').checked = auto.respirator;
-    dlRender();
-    return;
-  }
-  dl.def = Object.assign({}, DL_RIVALS[+v], { fleshWounds: 0 });
-  // A preset sets its own save, so the armour choice becomes "Other" until the user picks armour again
-  dl.armour = "custom";
-  document.getElementById("dlArmour").value = "custom";
+  if (!v.startsWith("f:") || !SNAP) return;
+  // A snapshot fighter: stats, armour, shield, undersuit and respirator come from the record
+  const sf = SNAP.fighters.find(f => f.id === v.slice(2));
+  if (!sf) return;
+  const st = sf.stats || {};
+  dl.def = { WS: st.weapon_skill, T: st.toughness, W: st.wounds, A: st.attacks, fleshWounds: 0 };
+  const auto = dlArmourFromWargear(sf.wargear || []);
+  dl.armour = auto.armour;
+  dl.undersuit = auto.undersuit;
+  dl.shield = auto.shield;
+  dl.respirator = auto.respirator;
+  document.getElementById("dlArmour").value = auto.armour;
+  document.querySelector('[onchange="dlSetDef(\'undersuit\', this.checked)"]').checked = auto.undersuit;
+  document.getElementById("dlShCer").checked = auto.shield === "ceramite";
+  document.getElementById("dlShSub").checked = auto.shield === "subjugator";
+  document.querySelector('[onchange="dlSetDef(\'respirator\', this.checked)"]').checked = auto.respirator;
   dlRender();
 }
 
