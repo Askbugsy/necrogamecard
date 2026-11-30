@@ -1,6 +1,6 @@
 # Campaign reference: d62f4efa-08f9-4ca0-a596-226919f47325
 
-Source: campaign crawl, `crawled_at` 2026-11-29T18:48:09.231Z. Generated from `data/campaign-d62f4efa.json`. Regenerate when a new crawl is uploaded.
+Source: campaign crawl, `crawled_at` 2026-11-29T18:48:09.231Z. Generated from the crawl JSON by scripts/build_campaign_table.py. Regenerate when a new crawl is uploaded.
 
 Armour column is derived from wargear text only. Verify against the rules before relying on it. Munda's save field is null in every record.
 
