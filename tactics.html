@@ -378,18 +378,22 @@
     text-align: left; width: 100%; font: inherit; color: var(--text);
     background: var(--panel); border: 1px solid var(--border); border-radius: 11px;
     padding: 13px 15px; cursor: pointer; transition: 0.15s;
+    display: flex; flex-direction: column;
   }
   .tac:hover { border-color: var(--gold-dim); }
   .tac:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
-  .tac-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 6px; }
+  /* Title block, tag and state share one top row, with a fixed height so every card lines up */
+  .tac-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; min-height: 60px; margin-bottom: 6px; }
+  .tac-top > div { min-width: 0; }
   .tac-name { font-size: 14.5px; font-weight: 800; color: #fff; }
   .tac-tag { font-size: 10.5px; font-weight: 800; color: var(--gold); text-transform: uppercase; letter-spacing: 0.4px; margin-top: 2px; }
   .tac-state {
     font-size: 10.5px; font-weight: 800; padding: 2px 7px; border-radius: 999px;
     border: 1px solid var(--gold-dim); color: var(--gold); white-space: nowrap;
   }
-  .tac-timing { font-size: 12px; color: var(--muted); margin-bottom: 5px; }
-  .tac-effect { font-size: 13px; color: #e0d8e8; line-height: 1.45; }
+  /* Fixed space sized for the longest timing and effect text, so the cards line up */
+  .tac-timing { font-size: 12px; line-height: 1.4; color: var(--muted); margin-bottom: 5px; min-height: 54px; }
+  .tac-effect { font-size: 13px; color: #e0d8e8; line-height: 1.45; min-height: 96px; }
   .tac[aria-pressed="true"] { opacity: 0.45; border-color: var(--crimson); }
   .tac[aria-pressed="true"] .tac-name { text-decoration: line-through; }
   .tac[aria-pressed="true"] .tac-state { border-color: var(--crimson); color: #ff8c99; }
