@@ -439,10 +439,14 @@
   <div class="card deck-bar">
     <div>
       <h2>🃏 Lost Dome 10-Card Escher Tactics Deck</h2>
-      <p style="margin-bottom:0;font-size:12px;color:var(--muted);">Tap a card to mark it used. Marks are saved on this device until you reset.</p>
+      <p style="margin-bottom:0;font-size:12px;color:var(--muted);">Each card has a number. Match it to the number on your physical card. Tap a card to mark it played. Marks are saved on this device until you reset.</p>
     </div>
     <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
       <span class="pill" id="deckCount">0 / 10 used</span>
+      <span class="pill" id="handCount">Hand: 0 / 3</span>
+      <button class="btn" onclick="drawHand()">🎲 Draw Random Hand</button>
+      <button class="btn" id="selectHandBtn" onclick="toggleSelectMode()">✋ Select Hand</button>
+      <button class="btn" onclick="clearHand()">Clear Hand</button>
       <button class="btn" onclick="resetDeck()">↺ Reset Deck</button>
     </div>
   </div>
@@ -911,7 +915,46 @@ const DECK = [
     effect: "Steal the Priority Marker from your opponent for this round. Use it on Round 2 or 3 when Black Widow is staged 7″ away for a lethal charge." }
 ];
 const DECK_KEY = 'escher-tactics-used';
+const HAND_KEY = 'escher-tactics-hand';
+const HAND_SIZE = 3;
 let usedCards = loadUsedCards();
+let handCards = loadHand();
+let selectMode = false;
+
+function loadHand() {
+  try { return (JSON.parse(localStorage.getItem(HAND_KEY)) || []).filter(id => !usedCards.includes(id)); } catch (e) { return []; }
+}
+function saveHand() {
+  try { localStorage.setItem(HAND_KEY, JSON.stringify(handCards)); } catch (e) { /* storage unavailable */ }
+}
+function drawHand() {
+  const pool = DECK.map(c => c.id).filter(id => !usedCards.includes(id));
+  const picked = [];
+  while (picked.length < HAND_SIZE && pool.length) {
+    picked.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
+  }
+  handCards = picked;
+  saveHand();
+  renderDeck();
+}
+function clearHand() {
+  handCards = [];
+  saveHand();
+  renderDeck();
+}
+function toggleSelectMode() {
+  selectMode = !selectMode;
+  renderDeck();
+}
+function selectForHand(id) {
+  if (handCards.includes(id)) {
+    handCards = handCards.filter(x => x !== id);
+  } else if (handCards.length < HAND_SIZE && !usedCards.includes(id)) {
+    handCards = [...handCards, id];
+  }
+  saveHand();
+  renderDeck();
+}
 
 function loadUsedCards() {
   try { return JSON.parse(localStorage.getItem(DECK_KEY)) || []; } catch (e) { return []; }
@@ -920,24 +963,34 @@ function saveUsedCards() {
   try { localStorage.setItem(DECK_KEY, JSON.stringify(usedCards)); } catch (e) { /* storage unavailable: marks last this visit only */ }
 }
 function toggleCard(id) {
+  if (selectMode) return selectForHand(id);
   usedCards = usedCards.includes(id) ? usedCards.filter(x => x !== id) : [...usedCards, id];
+  handCards = handCards.filter(x => !usedCards.includes(x));
   saveUsedCards();
+  saveHand();
   renderDeck();
 }
 function resetDeck() {
   usedCards = [];
+  handCards = [];
   saveUsedCards();
+  saveHand();
   renderDeck();
 }
 function renderDeck() {
   document.getElementById('deckCount').textContent = `${usedCards.length} / ${DECK.length} used`;
+  document.getElementById('handCount').textContent = `Hand: ${handCards.length} / ${HAND_SIZE}`;
+  const sel = document.getElementById('selectHandBtn');
+  sel.classList.toggle('btn-gold', selectMode);
+  sel.textContent = selectMode ? '✋ Selecting hand (tap cards)' : '✋ Select Hand';
   document.getElementById('deckGrid').innerHTML = DECK.map(c => {
     const used = usedCards.includes(c.id);
+    const inHand = handCards.includes(c.id);
     return `
-      <button class="tac" aria-pressed="${used}" onclick="toggleCard(${c.id})">
+      <button class="tac" aria-pressed="${used}" onclick="toggleCard(${c.id})" style="${inHand ? 'border-color:var(--gold);' : ''}">
         <div class="tac-top">
-          <div><div class="tac-name">${c.name}</div><div class="tac-tag">${c.tag}</div></div>
-          <span class="tac-state">${used ? 'USED' : 'Tap to mark used'}</span>
+          <div><div class="tac-name"><span style="color:var(--gold)">#${c.id}</span> ${c.name}</div><div class="tac-tag">${c.tag}</div></div>
+          <span class="tac-state">${used ? 'USED' : inHand ? 'IN HAND' : selectMode ? 'Tap to hold' : 'Tap to mark used'}</span>
         </div>
         <div class="tac-timing"><strong>Timing:</strong> ${c.timing}</div>
         <div class="tac-effect"><strong>Effect:</strong> ${c.effect}</div>
