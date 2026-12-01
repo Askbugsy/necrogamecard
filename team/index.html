@@ -1886,6 +1886,19 @@ function mmMapFighter(f) {
       });
     });
   });
+  // Combat Virtuoso: swords and stilettos gain Versatile with reach equal to Strength.
+  // Munda does not apply it, so the card shows it with a * on the weapon name.
+  const sNum = parseInt(stats.S, 10);
+  if ((f.skills || []).some(s => /combat virtuoso/i.test(s)) && !isNaN(sNum)) {
+    weapons.forEach(w => {
+      const isMelee = (w.traits || []).some(tr => /^melee$/i.test(tr));
+      if (isMelee && /sword|stiletto|chainsword|fighting knife|power knife/i.test(w.name) && !/\*$/.test(w.name)) {
+        w.name = w.name + " *";
+        w.rngL = sNum + "″";
+        if (!(w.traits || []).some(tr => /^versatile/i.test(tr))) w.traits = [...(w.traits || []), `Versatile ${sNum}″ *`];
+      }
+    });
+  }
   const effects = f.effects || [];
   const status = (f.killed || f.retired || f.enslaved || f.captured) ? "unavailable" : (f.recovery ? "injured" : "ready");
   return {
