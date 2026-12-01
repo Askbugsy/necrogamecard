@@ -864,6 +864,10 @@
     z-index: 60; text-transform: none; letter-spacing: 0;
   }
   @media (hover: hover) { .nav-icon:hover::after, .nav-icon:focus-visible::after { opacity: 1; } }
+  .cheat-card summary { cursor: pointer; font-weight: 800; color: var(--gold); list-style: none; }
+  .cheat-card summary::-webkit-details-marker { display: none; }
+  .cheat-list { margin: 8px 0 0; padding-left: 18px; font-size: 13px; line-height: 1.45; }
+  .cheat-list li { margin-bottom: 5px; }
 </style>
 </head>
 <body>
@@ -1614,6 +1618,73 @@ function renderSidebar() {
   }).join("");
 }
 
+// Activation Cheat Cards: three quick triggers per fighter, tailored to their loadout
+const CHEAT = {
+  hermajesty: {
+    pos: `Stay within 12" in cover. Old Battle Wound makes her a priority target.`,
+    pre: `Slingshot allies with Group Activation (2) and Overseer (Double), or fire the Boltgun (Rapid Fire 1, D2).`,
+    key: `Overseer (Double): a friendly fighter within 6" can make 2 actions straight away.`
+  },
+  blackwidow: {
+    pos: `Cross lanes behind cover. Displacer Field scatters hits, so watch ledges.`,
+    pre: `Pass Int 7+ for Chem-Synth (-1 enemy Toughness) before striking.`,
+    key: `Combat Virtuoso: 3" Versatile reach for zero reaction attacks.`
+  },
+  copperhead: {
+    pos: `Avoid unrailed edges. Hold the high ground with cover.`,
+    pre: `If Pinned, pass Init 2+ for Spring Up (free stand), then Aim (+1) and shoot the Heavy Stubber.`,
+    key: `Suspensors: Shoot becomes a Basic action. Rapid Fire (2).`
+  },
+  misswhips: {
+    pos: `Guard Her Majesty on walkways and bridges.`,
+    pre: `Strike with the Shock Whip at 3" Versatile.`,
+    key: `Shock: a natural 6 to hit auto-wounds, with zero reaction attacks.`
+  },
+  nightshade: {
+    pos: `Hold mid-tier cover within 18".`,
+    pre: `Fire Plentiful (2+) Lasguns at enemy heavy weapons.`,
+    key: `+1 Short Acc to pin dangerous enemy guns.`
+  },
+  mamba: {
+    pos: `Hold mid-tier cover within 18".`,
+    pre: `Fire Plentiful (2+) Lasguns at enemy heavy weapons.`,
+    key: `+1 Short Acc to pin dangerous enemy guns.`
+  },
+  scorpio: {
+    pos: `Hold mid-tier cover within 18".`,
+    pre: `Fire Plentiful (2+) Lasguns at enemy heavy weapons.`,
+    key: `+1 Short Acc to pin dangerous enemy guns.`
+  },
+  vixen: {
+    pos: `Run objectives on the secondary ladders.`,
+    pre: `Pass Init 3+ to move, or finish a Pinned target with the Toxin Stiletto Knives.`,
+    key: `Fast Learner: no extra XP cost on a characteristic already improved.`
+  },
+  fang: {
+    pos: `Run objectives on the secondary ladders.`,
+    pre: `Pass Init 3+ to move, or finish a Pinned target with the Toxin Stiletto Knives.`,
+    key: `Fast Learner: no extra XP cost on a characteristic already improved.`
+  },
+  talon: {
+    pos: `Run objectives on the secondary ladders.`,
+    pre: `Pass Init 3+ to move, or finish a Pinned target with the Toxin Stiletto Knives.`,
+    key: `Fast Learner: no extra XP cost on a characteristic already improved.`
+  }
+};
+function cheatCardHtml(f) {
+  const c = CHEAT[f.id];
+  if (!c) return `<p>${f.tactics}</p>`;
+  return `
+    <details class="cheat-card" open>
+      <summary>⚡ Activation Cheat Card</summary>
+      <ul class="cheat-list">
+        <li><strong>Positioning / Cover:</strong> ${c.pos}</li>
+        <li><strong>Pre-Attack / Gear Trigger:</strong> ${c.pre}</li>
+        <li><strong>Key Rule Reminder:</strong> ${c.key}</li>
+      </ul>
+    </details>`;
+}
+
 function renderDetail() {
   const f = ROSTER.find(x => x.id === state.selectedId) || ROSTER[0];
   const st = state.statuses[f.id] || "ready";
@@ -1721,7 +1792,7 @@ function renderDetail() {
 
         <div class="info-box">
           <h4>🎯 Vertical & Tabletop Role</h4>
-          <p>${f.tactics}</p>
+          ${cheatCardHtml(f)}
         </div>
 
         ${f.injuries.length ? `
