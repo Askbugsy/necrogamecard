@@ -1004,6 +1004,9 @@ function showTab(id) {
   document.querySelectorAll('.tab-bar .sub-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === id));
 }
 
+// Open on Battle Plan by default
+showTab('plan');
+
 // Initial render
 renderDeck();
 renderSidebar();
