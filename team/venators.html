@@ -1,6 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<link rel="manifest" href="../manifest.webmanifest" />
+<meta name="theme-color" content="#140c1c" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<link rel="apple-touch-icon" href="../apple-touch-icon.png" />
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Blades of the Crown — Venators</title>
@@ -504,5 +508,12 @@
   <p><strong>Venator Specialist:</strong> uses the same stat line and credit cost as a standard Hunter, chosen from House Hunter Profiles 1–4, Ogryn, Squat, Ratling or Beastman. It gains the Specialist subtype and the Primary 1 and Secondary 2 and 3 skill access shown in the Skill Access table.</p>
 </section>
 </main>
+<script>
+if ('serviceWorker' in navigator) {
+  const manifestUrl = new URL(document.querySelector('link[rel="manifest"]').getAttribute('href'), location.href);
+  const root = new URL('./', manifestUrl);
+  navigator.serviceWorker.register(new URL('sw.js', root), { scope: root.pathname }).catch(() => {});
+}
+</script>
 </body>
 </html>

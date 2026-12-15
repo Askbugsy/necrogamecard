@@ -38,6 +38,10 @@
   .backstory p { font-size: 13px; line-height: 1.5; color: var(--muted); margin: 6px 0; }
   a { color: var(--gold); }
 </style>
+<link rel="manifest" href="manifest.webmanifest" />
+<meta name="theme-color" content="#140c1c" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
 </head>
 <body>
 <h1>Munda Manager gang test</h1>
@@ -302,6 +306,13 @@ function renderFighter(f) {
     card.appendChild(p);
   });
   return card;
+}
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  const manifestUrl = new URL(document.querySelector('link[rel="manifest"]').getAttribute('href'), location.href);
+  const root = new URL('./', manifestUrl);
+  navigator.serviceWorker.register(new URL('sw.js', root), { scope: root.pathname }).catch(() => {});
 }
 </script>
 </body>

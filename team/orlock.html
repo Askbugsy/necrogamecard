@@ -1,6 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<link rel="manifest" href="../manifest.webmanifest" />
+<meta name="theme-color" content="#140c1c" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<link rel="apple-touch-icon" href="../apple-touch-icon.png" />
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Blades of the Crown — House Orlock</title>
@@ -507,5 +511,12 @@
   <p><strong>Outrider Quad:</strong> a fighter with one gains the Mounted subtype and a Movement of 7″. On a Dash action it adds 5″ to its Movement, in place of its Initiative. It comes with an Outrider harpoon launcher, and can swap it for an Outrider heavy bolter (+30 Cr) when added to the roster or in a post-cycle sequence.</p>
 </main>
 
+<script>
+if ('serviceWorker' in navigator) {
+  const manifestUrl = new URL(document.querySelector('link[rel="manifest"]').getAttribute('href'), location.href);
+  const root = new URL('./', manifestUrl);
+  navigator.serviceWorker.register(new URL('sw.js', root), { scope: root.pathname }).catch(() => {});
+}
+</script>
 </body>
 </html>
