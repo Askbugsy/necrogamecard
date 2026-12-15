@@ -12,6 +12,10 @@
   pre { white-space: pre-wrap; word-break: break-all; background: #140e1f; border: 1px solid #2d2140; padding: 12px; border-radius: 8px; font-size: 13px; }
   .ok { color: #7ee2a8; } .bad { color: #ff8fa3; }
 </style>
+<link rel="manifest" href="manifest.webmanifest" />
+<meta name="theme-color" content="#140c1c" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
 </head>
 <body>
 <h1>Munda Manager browser check</h1>
@@ -45,6 +49,13 @@ async function runCheck() {
     result.className = "bad";
     result.textContent = "Blocked or failed: " + err.message + ". This usually means the site is not allowed to read the data (CORS).";
   }
+}
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  const manifestUrl = new URL(document.querySelector('link[rel="manifest"]').getAttribute('href'), location.href);
+  const root = new URL('./', manifestUrl);
+  navigator.serviceWorker.register(new URL('sw.js', root), { scope: root.pathname }).catch(() => {});
 }
 </script>
 </body>

@@ -22,6 +22,10 @@
   td.num { text-align: right; }
   .ok { color: #7ee2a8; } .bad { color: #ff8fa3; }
 </style>
+<link rel="manifest" href="manifest.webmanifest" />
+<meta name="theme-color" content="#140c1c" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
 </head>
 <body>
 <h1>Munda Manager API test</h1>
@@ -204,6 +208,13 @@ function render(gang, fighters) {
   wrap.className = "scroll";
   wrap.appendChild(table);
   out.appendChild(wrap);
+}
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  const manifestUrl = new URL(document.querySelector('link[rel="manifest"]').getAttribute('href'), location.href);
+  const root = new URL('./', manifestUrl);
+  navigator.serviceWorker.register(new URL('sw.js', root), { scope: root.pathname }).catch(() => {});
 }
 </script>
 </body>

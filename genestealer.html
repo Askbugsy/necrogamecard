@@ -1,6 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<link rel="manifest" href="manifest.webmanifest" />
+<meta name="theme-color" content="#140c1c" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Blades of the Crown — Genestealer Cults</title>
@@ -508,5 +512,12 @@
   <p>Six Clan Houses and the Palanite Enforcers can be corrupted by a Genestealer Cult. Their members lose most special rules but keep Starting Skills and Skill Access. The Leader may be upgraded to a Wyrd for +35 Cr. Corrupted gangs may add up to two Aberrants and two Abominants, and may buy one Psychic Familiar for each Leader or Champion. Brute, Hanger-on and Pet fighters from their own gang list are not available.</p>
 </section>
 </main>
+<script>
+if ('serviceWorker' in navigator) {
+  const manifestUrl = new URL(document.querySelector('link[rel="manifest"]').getAttribute('href'), location.href);
+  const root = new URL('./', manifestUrl);
+  navigator.serviceWorker.register(new URL('sw.js', root), { scope: root.pathname }).catch(() => {});
+}
+</script>
 </body>
 </html>

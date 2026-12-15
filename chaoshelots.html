@@ -1,6 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<link rel="manifest" href="manifest.webmanifest" />
+<meta name="theme-color" content="#140c1c" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Blades of the Crown — Chaos Helots</title>
@@ -506,5 +510,12 @@
   <p>The six Clan Houses and the Palanite Enforcers can be Chaos Corrupted. Their members lose most special rules but keep Starting Skills and Skill Access. The gang picks one Chaos god at creation, may perform both Lead Ritual and Ritual Focus, and may add any number of Cult Witches and up to one Chaos Spawn. Leaders and Champions may take a Chaos Familiar each. Brute, Hanger-on and Pet fighters from the gang's own list are not available.</p>
 </section>
 </main>
+<script>
+if ('serviceWorker' in navigator) {
+  const manifestUrl = new URL(document.querySelector('link[rel="manifest"]').getAttribute('href'), location.href);
+  const root = new URL('./', manifestUrl);
+  navigator.serviceWorker.register(new URL('sw.js', root), { scope: root.pathname }).catch(() => {});
+}
+</script>
 </body>
 </html>

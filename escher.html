@@ -1,6 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<link rel="manifest" href="manifest.webmanifest" />
+<meta name="theme-color" content="#140c1c" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Blades of the Crown — House Escher</title>
@@ -537,5 +541,12 @@
   <p><strong>Escher Cutter:</strong> a fighter with one gains the Mounted and Flying subtypes and a Movement of 9″. On a Dash action it adds 5″ to its Movement, in place of its Initiative. The Cutter carries Cutter grenade launchers with frag and krak grenades. It can swap them for Cutter heavy stubbers (+10 Cr) or Cutter plasma guns (+15 Cr), when added to the roster or in any post-cycle sequence.</p>
 </main>
 
+<script>
+if ('serviceWorker' in navigator) {
+  const manifestUrl = new URL(document.querySelector('link[rel="manifest"]').getAttribute('href'), location.href);
+  const root = new URL('./', manifestUrl);
+  navigator.serviceWorker.register(new URL('sw.js', root), { scope: root.pathname }).catch(() => {});
+}
+</script>
 </body>
 </html>
