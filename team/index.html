@@ -1234,6 +1234,7 @@ function nextRound() {
   state.round += 1;
   state.markers = {};
   ROSTER.forEach(f => { if (state.statuses[f.id] === "done") state.statuses[f.id] = "ready"; });
+  clearAssists();
   saveAll(); renderAll();
 }
 function resetRound() { if (!confirm("Reset the round counter to Round 1?")) return; state.round = 1; saveAll(); renderAll(); }
@@ -1241,6 +1242,7 @@ function newTurnReset() {
   if (!confirm("Start a new turn? Activated fighters go back to Ready.")) return;
   state.markers = {};
   ROSTER.forEach(f => { if (state.statuses[f.id] === "done") state.statuses[f.id] = "ready"; });
+  clearAssists();
   saveAll(); renderAll();
 }
 /* ---------- Spyre Hunters: Ready markers (Reflex Enhancers gives each Spyrer two per round) ---------- */
@@ -1394,6 +1396,7 @@ function statusMeta(st) {
 const TICK_GROUPS = [
   { key: "W", label: "Wounds" },
   { key: "FW", label: "Flesh wounds" },
+  { key: "AS", label: "Assists" },
   { key: "SI", label: "Serious injury" },
   { key: "OOA", label: "Out of action" }
 ];
@@ -1404,11 +1407,16 @@ function tickMax(f, key) {
   const w = parseInt(f.stats.W, 10), t = parseInt(f.stats.T, 10);
   if (key === "W") return Math.max(0, (isNaN(w) ? 0 : w) - 1);
   if (key === "FW") return Math.max(0, (isNaN(t) ? 0 : t) - 1);
+  if (key === "AS") return 6;   // assists in this round, helping pinned fighters
   if (key === "SI") return 6;
   if (key === "OOA") return 7;
   return 0;
 }
 
+// Assists are counted per round, so clear them whenever the round or turn advances
+function clearAssists() {
+  Object.keys(state.ticks || {}).forEach(id => { if (state.ticks[id]) state.ticks[id].AS = 0; });
+}
 function setTick(id, key, i) {
   const ft = state.ticks[id] || {};
   const current = ft[key] || 0;
