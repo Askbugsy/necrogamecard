@@ -938,7 +938,7 @@ const FOOTER_RE = /^(SI|OOA|R\s*\/\s*A|Ld\s*\/\s*Ch|Misc|Participation)\b/;
 let MM_SOURCE = null; // { gangId, updatedAt } when the gang came from the Munda API (not the PDF)
 let GANG = null;      // { title, house, credits, rating, wealth, reputation }
 let ROSTER = [];      // parsed fighters
-let state = { selectedId: null, round: 1, statuses: {}, ticks: {}, picks: {}, pickMax: 0, pickCr: 0, insane: {}, insaneRoll: {}, notes: {} };
+let state = { selectedId: null, round: 1, statuses: {}, ticks: {}, picks: {}, pickMax: 0, pickCr: 0, insane: {}, insaneRoll: {}, notes: {}, markers: {} };
 
 /* ---------- PDF reading ---------- */
 
@@ -1232,15 +1232,60 @@ document.getElementById("pdfInput").addEventListener("change", async (e) => {
 function changeRound(d) { state.round = Math.max(1, state.round + d); saveAll(); renderAll(); }
 function nextRound() {
   state.round += 1;
+  state.markers = {};
   ROSTER.forEach(f => { if (state.statuses[f.id] === "done") state.statuses[f.id] = "ready"; });
   saveAll(); renderAll();
 }
 function resetRound() { if (!confirm("Reset the round counter to Round 1?")) return; state.round = 1; saveAll(); renderAll(); }
 function newTurnReset() {
   if (!confirm("Start a new turn? Activated fighters go back to Ready.")) return;
+  state.markers = {};
   ROSTER.forEach(f => { if (state.statuses[f.id] === "done") state.statuses[f.id] = "ready"; });
   saveAll(); renderAll();
 }
+/* ---------- Spyre Hunters: Ready markers (Reflex Enhancers gives each Spyrer two per round) ---------- */
+function isSpyreGang() {
+  return /spyre/i.test((GANG && GANG.house) || "");
+}
+function readyMarkers(id) {
+  const m = state.markers && state.markers[id];
+  return typeof m === "number" ? m : 2;
+}
+function setMarkers(id, n) {
+  state.markers = state.markers || {};
+  state.markers[id] = Math.max(0, Math.min(2, n));
+  saveAll(); renderAll();
+}
+// Each activation uses one Ready marker. When the last one is used the fighter is Activated.
+function useMarker(id) {
+  const n = readyMarkers(id);
+  if (n <= 0) return;
+  state.markers = state.markers || {};
+  state.markers[id] = n - 1;
+  if (n - 1 === 0) state.statuses[id] = "done";
+  saveAll(); renderAll();
+}
+// An effect that removes a Ready marker only takes one away
+function removeMarker(id) {
+  const n = readyMarkers(id);
+  state.markers = state.markers || {};
+  state.markers[id] = Math.max(0, n - 1);
+  if (state.markers[id] === 0) state.statuses[id] = "done";
+  saveAll(); renderAll();
+}
+function markerBlockHtml(f) {
+  const n = readyMarkers(f.id);
+  const dots = [0, 1].map(i => `<span style="display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:4px;background:${i < n ? "var(--emerald)" : "transparent"};border:1px solid var(--emerald)"></span>`).join("");
+  return `
+    <div class="marker-block" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+      <span style="font-size:12px;color:var(--muted)">Ready markers:</span>${dots}
+      <span style="font-size:12px;color:var(--muted)">${n} of 2</span>
+      <button class="st-btn" onclick="useMarker('${f.id}')" ${n <= 0 ? "disabled" : ""}>Activate (use 1)</button>
+      <button class="st-btn" onclick="removeMarker('${f.id}')" ${n <= 0 ? "disabled" : ""} title="An effect removes one marker">Remove 1</button>
+      <button class="st-btn" onclick="setMarkers('${f.id}', 2)" title="Reset to two markers">Reset</button>
+    </div>`;
+}
+
 function setStatus(id, st) { state.statuses[id] = st; saveAll(); renderAll(); }
 
 /* ---------- Insanity (a condition, separate from status) and notes ---------- */
@@ -1583,6 +1628,7 @@ function renderDetail() {
     </div>
 
     <div class="action-strip">
+      ${isSpyreGang() ? markerBlockHtml(f) : ""}
       <div class="status-buttons">
         <button class="st-btn ${st==='ready'?'active':''}" data-st="ready" onclick="setStatus('${f.id}','ready')">Ready</button>
         <button class="st-btn ${st==='done'?'active':''}" data-st="done" onclick="setStatus('${f.id}','done')">Activated</button>
